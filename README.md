@@ -148,3 +148,7 @@ The plugin boundary is `TrackingSource` in `source/api`. A website-scraped carri
 frequency in a Jetpack/Multiplatform DataStore `Preferences` file. **Keys are stored
 unencrypted, by design** — this is a v1 personal-use app with no server component; there is no
 keychain/keystore integration. Do not put production or shared credentials in the app.
+
+## License
+
+Ship Happens is open source under the [Apache License 2.0](LICENSE).
