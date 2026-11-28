@@ -15,3 +15,5 @@ captures/
 .claude/settings.local.json
 .claude/worktrees/
 .superpowers/
+*.jks
+*.keystore
