@@ -8,7 +8,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import kotlin.math.roundToInt
@@ -42,9 +41,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.dgmltn.shiphappens.design.ShipColors
-import com.dgmltn.shiphappens.design.monoFamily
+import com.dgmltn.shiphappens.design.ShipTheme
 import com.dgmltn.shiphappens.geo.GeoAssets
 import com.dgmltn.shiphappens.geo.GeoBounds
 import com.dgmltn.shiphappens.geo.LandOutline
@@ -135,8 +133,7 @@ internal fun RouteMapContent(
                 Text(
                     it,
                     color = ShipColors.muted,
-                    fontSize = 10.sp,
-                    fontFamily = monoFamily(),
+                    style = ShipTheme.typography.caption,
                     modifier = Modifier
                         .align(Alignment.BottomStart)
                         .padding(12.dp)
@@ -169,9 +166,9 @@ private fun RouteCallout(stop: StopUi, anchor: Offset) {
             .background(Color.White.copy(alpha = .94f))
             .padding(horizontal = 9.dp, vertical = 6.dp),
     ) {
-        Text(stop.name, color = ShipColors.ink, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        Text(stop.name, color = ShipColors.ink, style = ShipTheme.typography.captionStrong)
         for (line in calloutLines(stop)) {
-            Text(line, color = ShipColors.muted, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(line, color = ShipColors.muted, style = ShipTheme.typography.caption, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

@@ -10,9 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.dgmltn.shiphappens.ui.list.ToastUi
 import com.dgmltn.shiphappens.design.ShipColors
 import com.dgmltn.shiphappens.design.ShipTheme
@@ -26,9 +24,9 @@ fun ToastOverlay(toast: ToastUi?, onUndo: () -> Unit, modifier: Modifier = Modif
             .padding(start = 18.dp, end = 14.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(toast.message, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Text(toast.message, color = Color.White, style = ShipTheme.typography.labelStrong)
         if (toast.showUndo) {
-            Text("Undo", color = Color(0xFFF2A15A), fontWeight = FontWeight.ExtraBold, fontSize = 14.sp,
+            Text("Undo", color = Color(0xFFF2A15A), style = ShipTheme.typography.labelStrong,
                 modifier = Modifier.clickable(onClick = onUndo).padding(horizontal = 4.dp, vertical = 2.dp))
         }
     }

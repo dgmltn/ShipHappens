@@ -24,6 +24,13 @@ kotlin {
             implementation(compose.material3)
             implementation(compose.ui)
             implementation(compose.components.resources)
+            implementation(libs.compose.ui.tooling.preview)
+        }
+        getByName("androidMain") {
+            dependencies {
+                // ComposeViewAdapter for Android Studio's @Preview renderer; Android-only.
+                implementation(libs.compose.ui.tooling)
+            }
         }
     }
 }

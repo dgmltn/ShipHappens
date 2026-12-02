@@ -41,9 +41,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.dgmltn.shiphappens.design.*
 import com.dgmltn.shiphappens.ui.components.DelayNote
 import com.dgmltn.shiphappens.ui.StatusBarIconsForHeader
@@ -76,26 +74,26 @@ fun DetailContent(
                 .padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 24.dp),
         ) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text("‹ Back", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp,
+                Text("‹ Back", color = Color.White, style = ShipTheme.typography.labelStrong,
                     modifier = Modifier.clip(RoundedCornerShape(11.dp)).background(Color.White.copy(alpha = .16f))
                         .clickable(onClick = onBack).padding(horizontal = 14.dp, vertical = 8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (state.refreshing) {
                         CircularProgressIndicator(Modifier.size(12.dp), color = Color.White.copy(alpha = .9f), strokeWidth = 1.5.dp)
                     }
-                    Text(state.carrierLabel, color = Color.White.copy(alpha = .9f), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+                    Text(state.carrierLabel, color = Color.White.copy(alpha = .9f), style = ShipTheme.typography.captionStrong)
                 }
             }
             Spacer(Modifier.height(20.dp))
             EditableTitle(state.name, onRename)
             Spacer(Modifier.height(9.dp))
-            Text(state.headline, color = Color.White.copy(alpha = .92f), fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(state.headline, color = Color.White.copy(alpha = .92f), style = ShipTheme.typography.bodyStrong)
         }
 
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 34.dp)) {
             DetailCard {
                 CardLabel(state.windowLabel)
-                Text(state.windowText, color = ShipColors.ink, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, fontFamily = hankenFamily())
+                Text(state.windowText, color = ShipColors.ink, style = ShipTheme.typography.heading)
             }
             // Directly under the ETA it qualifies: the date stays the headline, the delay
             // explains it, rather than one replacing the other.
@@ -112,7 +110,7 @@ fun DetailContent(
                     RouteMap(route, accent, state.locationText)
                 } else {
                     Box(Modifier.align(Alignment.Center).size(20.dp).clip(CircleShape).background(accent))
-                    Text(state.locationText ?: "package location", color = ShipColors.muted, fontSize = 10.sp, fontFamily = monoFamily(),
+                    Text(state.locationText ?: "package location", color = ShipColors.muted, style = ShipTheme.typography.caption,
                         modifier = Modifier.align(Alignment.BottomStart).padding(12.dp)
                             .clip(RoundedCornerShape(6.dp)).background(Color.White.copy(alpha = .72f)).padding(horizontal = 7.dp, vertical = 3.dp))
                 }
@@ -143,14 +141,13 @@ fun DetailContent(
                             if (i < state.timeline.lastIndex) Modifier.heightIn(min = 45.dp).padding(bottom = 4.dp)
                             else Modifier.padding(bottom = 4.dp)
                         ) {
-                            Text(step.label, fontSize = 14.sp,
-                                fontWeight = if (step.state == StepState.TODO) FontWeight.SemiBold else FontWeight.Bold,
+                            Text(step.label, style = ShipTheme.typography.labelStrong,
                                 color = if (step.state == StepState.TODO) Color(0xFFB4AFA5) else ShipColors.ink)
-                            step.time?.let { Text(it, fontSize = 12.sp, color = ShipColors.faint) }
+                            step.time?.let { Text(it, style = ShipTheme.typography.caption, color = ShipColors.faint) }
                             step.scans.forEach { scan ->
                                 Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Text(scan.text, fontSize = 12.sp, color = ShipColors.muted, modifier = Modifier.weight(1f, fill = false))
-                                    scan.carrier?.let { Text(it, fontSize = 10.sp, color = ShipColors.faint, fontWeight = FontWeight.Bold) }
+                                    Text(scan.text, style = ShipTheme.typography.caption, color = ShipColors.muted, modifier = Modifier.weight(1f, fill = false))
+                                    scan.carrier?.let { Text(it, style = ShipTheme.typography.captionStrong, color = ShipColors.faint) }
                                 }
                             }
                         }
@@ -177,8 +174,8 @@ fun DetailContent(
                         .clickable(onClick = onOpenWeb).padding(horizontal = 18.dp, vertical = 16.dp),
                     horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("More details on $name", color = ShipColors.ink, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                    Text("›", color = ShipColors.faint, fontSize = 16.sp)
+                    Text("More details on $name", color = ShipColors.ink, style = ShipTheme.typography.labelStrong)
+                    Text("›", color = ShipColors.faint, style = ShipTheme.typography.body)
                 }
             }
         }
@@ -194,7 +191,7 @@ private fun TrackingNumberText(number: String) {
     @Suppress("DEPRECATION") val clipboard = LocalClipboardManager.current
     val haptics = LocalHapticFeedback.current
     Text(
-        number, color = ShipColors.ink, fontFamily = monoFamily(), fontSize = 14.sp,
+        number, color = ShipColors.ink, style = ShipTheme.typography.mono,
         modifier = Modifier.combinedClickable(
             interactionSource = remember { MutableInteractionSource() },
             indication = null,
@@ -209,10 +206,7 @@ private fun TrackingNumberText(number: String) {
 
 /** Idle title and edit field share one style, so committing an edit never shifts the header. */
 private val titleTextStyle: TextStyle
-    @Composable get() = TextStyle(
-        color = Color.White, fontSize = 25.sp,
-        fontWeight = FontWeight.ExtraBold, fontFamily = hankenFamily(),
-    )
+    @Composable get() = ShipTheme.typography.title.copy(color = Color.White)
 
 /**
  * The header title, renamed in place by tapping it. The draft lives here rather than in
@@ -256,7 +250,7 @@ private fun TitleText(name: String, onClick: () -> Unit, modifier: Modifier = Mo
         Text(name, style = titleTextStyle, modifier = Modifier.weight(1f, fill = false))
         // A glyph, not a vector asset — matches the header's "‹ Back" and the add card's ✓/✕.
         // The only tappable text on this header, so the hint carries the whole affordance.
-        Text("✎", color = Color.White.copy(alpha = .55f), fontSize = 17.sp)
+        Text("✎", color = Color.White.copy(alpha = .55f), style = ShipTheme.typography.body)
     }
 }
 
@@ -318,8 +312,7 @@ private fun DetailCard(content: @Composable ColumnScope.() -> Unit) {
 
 @Composable
 private fun CardLabel(text: String) {
-    Text(text.uppercase(), color = ShipColors.faint, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 1.sp, modifier = Modifier.padding(bottom = 6.dp))
+    SectionLabel(text, Modifier.padding(bottom = 6.dp))
 }
 
 /** Both title states render white-on-accent, so the previews supply a carrier header behind them. */

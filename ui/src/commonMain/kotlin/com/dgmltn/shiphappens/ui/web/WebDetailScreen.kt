@@ -16,10 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.dgmltn.shiphappens.design.ShipColors
 import com.dgmltn.shiphappens.design.ShipTheme
 import com.dgmltn.shiphappens.design.colorFromHex
@@ -53,7 +51,7 @@ fun WebDetailScreen(parcelId: String, onBack: () -> Unit) {
         if (s.showLoginHint) {
             Text(
                 "Sign in on this page for delivery photos and precise windows — Ship Happens remembers the session.",
-                color = ShipColors.muted, fontSize = 12.sp,
+                color = ShipColors.muted, style = ShipTheme.typography.caption,
                 modifier = Modifier.fillMaxWidth().background(ShipColors.card).padding(horizontal = 18.dp, vertical = 10.dp),
             )
         }
@@ -90,11 +88,11 @@ fun WebDetailHeader(
                 .padding(start = 20.dp, end = 12.dp, top = 9.dp, bottom = 9.dp),
             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("‹ Back", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp,
+            Text("‹ Back", color = Color.White, style = ShipTheme.typography.labelStrong,
                 modifier = Modifier.clip(RoundedCornerShape(11.dp)).background(Color.White.copy(alpha = .16f))
                     .clickable(onClick = onBack).padding(horizontal = 14.dp, vertical = 8.dp))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(carrierName, color = Color.White.copy(alpha = .9f), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+                Text(carrierName, color = Color.White.copy(alpha = .9f), style = ShipTheme.typography.captionStrong)
                 if (onOpenInBrowser != null) {
                     Icon(
                         painterResource(Res.drawable.ic_open_in_new),

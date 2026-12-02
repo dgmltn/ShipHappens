@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dgmltn.shiphappens.data.settings.RefreshFrequency
@@ -79,17 +78,17 @@ fun SettingsContent(
                     .padding(start = 20.dp, end = 20.dp, top = 26.dp, bottom = 16.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("‹", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = ShipColors.ink,
+                Text("‹", style = ShipTheme.typography.heading, color = ShipColors.ink,
                     modifier = Modifier.clip(RoundedCornerShape(13.dp)).border(1.dp, ShipColors.hairlineStrong, RoundedCornerShape(13.dp))
                         .clickable(onClick = onBack).padding(horizontal = 16.dp, vertical = 6.dp))
-                Text("Settings", fontSize = 29.sp, fontWeight = FontWeight.ExtraBold, color = ShipColors.ink, fontFamily = hankenFamily())
+                Text("Settings", style = ShipTheme.typography.display, color = ShipColors.ink)
             }
 
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 34.dp)) {
-                SectionLabel("Direct carrier APIs")
+                SectionLabel("Direct carrier APIs", Modifier.padding(start = 4.dp, bottom = 10.dp))
                 state.carriers.forEach { SourceCard(it, onToggle, onSignIn, onSignOut) }
                 Spacer(Modifier.height(10.dp))
-                SectionLabel("Sync")
+                SectionLabel("Sync", Modifier.padding(start = 4.dp, bottom = 10.dp))
                 SyncCard(state.autoImport, state.frequency, onAutoImport, onFrequency)
                 DailyUpdateCard(
                     enabled = state.dailyUpdateEnabled,
@@ -101,7 +100,7 @@ fun SettingsContent(
                 )
                 Text(
                     "Signing in to a carrier is stored on this device only and used to fetch live tracking status from that carrier's website.",
-                    color = ShipColors.faint, fontSize = 12.sp, lineHeight = 18.sp,
+                    color = ShipColors.faint, style = ShipTheme.typography.caption,
                     modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 16.dp),
                 )
             }
@@ -113,12 +112,6 @@ fun SettingsContent(
                 .padding(bottom = 28.dp),
         )
     }
-}
-
-@Composable
-private fun SectionLabel(text: String) {
-    Text(text.uppercase(), color = ShipColors.faint, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold,
-        letterSpacing = 1.2.sp, modifier = Modifier.padding(start = 4.dp, bottom = 10.dp))
 }
 
 @Composable
@@ -143,10 +136,10 @@ private fun SourceCard(
             androidx.compose.foundation.layout.Box(
                 Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(accent),
                 contentAlignment = Alignment.Center,
-            ) { Text("📦", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 15.sp) }
+            ) { Text("📦", fontSize = 15.sp) }
             Column(Modifier.weight(1f)) {
-                Text(card.name, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, color = ShipColors.ink, fontFamily = hankenFamily())
-                Text(card.statusText, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = colorFromHex(card.statusColorHex))
+                Text(card.name, style = ShipTheme.typography.bodyStrong, color = ShipColors.ink)
+                Text(card.statusText, style = ShipTheme.typography.captionStrong, color = colorFromHex(card.statusColorHex))
             }
             Switch(
                 checked = card.enabled, onCheckedChange = { onToggle(card.id) },
@@ -155,7 +148,7 @@ private fun SourceCard(
         }
         if (card.webCapable && card.enabled) {
             TextButton(onClick = { if (card.signedIn) onSignOut(card.id) else onSignIn(card.id) }) {
-                Text(if (card.signedIn) "Sign out of ${card.name}" else "Sign in to ${card.name}", fontSize = 13.sp)
+                Text(if (card.signedIn) "Sign out of ${card.name}" else "Sign in to ${card.name}")
             }
         }
     }
@@ -171,19 +164,19 @@ private fun SyncCard(
     SettingsCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Auto-import from clipboard", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = ShipColors.ink)
-                Text("Detect tracking numbers when you open the app", fontSize = 12.sp, color = ShipColors.muted)
+                Text("Auto-import from clipboard", style = ShipTheme.typography.bodyStrong, color = ShipColors.ink)
+                Text("Detect tracking numbers when you open the app", style = ShipTheme.typography.caption, color = ShipColors.muted)
             }
             Switch(checked = autoImport, onCheckedChange = onAutoImport,
                 colors = SwitchDefaults.colors(checkedTrackColor = ShipColors.ink, uncheckedTrackColor = ShipColors.toggleOff))
         }
         Spacer(Modifier.height(15.dp))
-        Text("Refresh frequency", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = ShipColors.ink)
+        Text("Refresh frequency", style = ShipTheme.typography.bodyStrong, color = ShipColors.ink)
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf(RefreshFrequency.FIFTEEN_MIN to "15 min", RefreshFrequency.ONE_HOUR to "1 hour", RefreshFrequency.MANUAL to "Manual").forEach { (f, label) ->
                 val active = frequency == f
-                Text(label, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+                Text(label, style = ShipTheme.typography.labelStrong,
                     color = if (active) Color.White else Color(0xFF6B665C),
                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     modifier = Modifier.weight(1f).clip(RoundedCornerShape(11.dp))
@@ -208,10 +201,10 @@ private fun DailyUpdateCard(
     SettingsCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Daily update", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = ShipColors.ink)
+                Text("Daily update", style = ShipTheme.typography.bodyStrong, color = ShipColors.ink)
                 Text(
                     "Check undelivered packages every morning and notify you when something changes",
-                    fontSize = 12.sp, color = ShipColors.muted,
+                    style = ShipTheme.typography.caption, color = ShipColors.muted,
                 )
             }
             Switch(checked = enabled, onCheckedChange = onEnabled,
@@ -225,16 +218,16 @@ private fun DailyUpdateCard(
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Check at", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = ShipColors.ink,
+                Text("Check at", style = ShipTheme.typography.labelStrong, color = ShipColors.ink,
                     modifier = Modifier.weight(1f))
-                Text(time.designTime(is24Hour), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = ShipColors.ink)
+                Text(time.designTime(is24Hour), style = ShipTheme.typography.labelStrong, color = ShipColors.ink)
             }
         }
         if (blocked) {
             Spacer(Modifier.height(10.dp))
             Text(
                 "Notifications are turned off for Ship Happens. Turn them on in system settings to get daily updates.",
-                fontSize = 12.sp, lineHeight = 17.sp, color = ShipColors.faint,
+                style = ShipTheme.typography.caption, color = ShipColors.faint,
             )
         }
     }

@@ -37,14 +37,13 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.dgmltn.shiphappens.design.ShipColors
+import com.dgmltn.shiphappens.design.ShipTheme
 import com.dgmltn.shiphappens.design.ShipPreview
 import com.dgmltn.shiphappens.design.res.Res
 import com.dgmltn.shiphappens.design.res.ic_box_closed
@@ -179,9 +178,9 @@ fun SwipeActionRow(
             if (isStartToEnd) {
                 Icon(painterResource(icon), action.label, tint = Color.White, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(action.label, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                Text(action.label, color = Color.White, style = ShipTheme.typography.labelStrong)
             } else {
-                Text(action.label, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+                Text(action.label, color = Color.White, style = ShipTheme.typography.labelStrong)
                 Spacer(Modifier.width(8.dp))
                 Icon(painterResource(icon), action.label, tint = Color.White, modifier = Modifier.size(22.dp))
             }

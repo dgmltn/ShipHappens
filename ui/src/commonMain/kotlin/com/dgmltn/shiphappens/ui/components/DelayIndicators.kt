@@ -20,11 +20,10 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.dgmltn.shiphappens.design.ShipColors
+import com.dgmltn.shiphappens.design.ShipTheme
 import com.dgmltn.shiphappens.design.ShipPreview
 
 /**
@@ -91,10 +90,10 @@ fun DelayNote(note: String, modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             DelayIcon(tint = ShipColors.delayed, contentDescription = null)
-            Text("Delayed", color = ShipColors.delayed, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            Text("Delayed", color = ShipColors.delayed, style = ShipTheme.typography.labelStrong)
         }
         if (body != null) {
-            Text(body, color = ShipColors.ink, fontSize = 13.sp)
+            Text(body, color = ShipColors.ink, style = ShipTheme.typography.label)
         }
     }
 }

@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dgmltn.shiphappens.design.ShipColors
 import com.dgmltn.shiphappens.design.ShipPreview
-import com.dgmltn.shiphappens.design.hankenFamily
+import com.dgmltn.shiphappens.design.ShipTheme
 
 @Composable
 fun DaysRing(
@@ -82,13 +82,12 @@ fun DaysRing(
             Text(
                 text = text,
                 color = textColor,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.ExtraBold,
-                fontFamily = hankenFamily()
+                style = ShipTheme.typography.bodyStrong,
             )
             Text(
                 text = label,
                 color = textColor.copy(alpha = 0.5f),
+                // Below the type ramp's floor: nothing larger fits inside the ring.
                 fontSize = 8.sp,
                 fontWeight = FontWeight.Bold
             )

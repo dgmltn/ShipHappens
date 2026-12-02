@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -30,7 +31,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -42,18 +42,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.dgmltn.shiphappens.design.SectionLabel
 import com.dgmltn.shiphappens.design.ShipColors
 import com.dgmltn.shiphappens.design.ShipTheme
 import com.dgmltn.shiphappens.design.colorFromHex
-import com.dgmltn.shiphappens.design.hankenFamily
-import com.dgmltn.shiphappens.design.monoFamily
 import com.dgmltn.shiphappens.ui.components.DaysRing
 import com.dgmltn.shiphappens.ui.components.DelayIcon
 import com.dgmltn.shiphappens.ui.components.ProhibitionIcon
@@ -180,28 +178,23 @@ private fun Header(state: ListUiState, onOpenSettings: () -> Unit) {
         verticalAlignment = Alignment.Top,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(
-                state.dateLabel.uppercase(), color = ShipColors.faint,
-                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 2.sp)
-            )
+            SectionLabel(state.dateLabel)
             Text(
                 "Ship Happens",
                 color = ShipColors.brand,
-                fontSize = 31.sp,
-                fontWeight = FontWeight.ExtraBold,
-                fontFamily = hankenFamily()
+                style = ShipTheme.typography.display,
             )
             Text(
                 state.headerSub,
                 color = ShipColors.muted,
-                style = MaterialTheme.typography.bodyMedium
+                style = ShipTheme.typography.label,
             )
         }
         OutlinedIconButton(
             onClick = onOpenSettings, shape = RoundedCornerShape(13.dp),
             border = androidx.compose.foundation.BorderStroke(1.dp, ShipColors.hairlineStrong),
             colors = IconButtonDefaults.outlinedIconButtonColors(containerColor = ShipColors.card),
-        ) { Text("⚙", fontSize = 17.sp) }
+        ) { Text("⚙", style = ShipTheme.typography.body) }
     }
 }
 
@@ -216,8 +209,7 @@ private fun Tabs(tab: ListTab, onSelect: (ListTab) -> Unit) {
             Text(
                 label, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 color = if (selected) ShipColors.ink else ShipColors.muted,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
-                fontFamily = hankenFamily(),
+                style = if (selected) ShipTheme.typography.bodyStrong else ShipTheme.typography.body,
                 modifier = Modifier.weight(1f).clip(RoundedCornerShape(11.dp))
                     .background(if (selected) ShipColors.card else Color.Transparent)
                     .clickable { onSelect(t) }.padding(vertical = 9.dp),
@@ -262,11 +254,9 @@ private fun ParcelRow(
                 Text(
                     card.name,
                     color = ShipColors.ink,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp,
+                    style = ShipTheme.typography.bodyStrong,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    fontFamily = hankenFamily()
                 )
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -275,8 +265,7 @@ private fun ParcelRow(
                     Text(
                         card.carrierName,
                         color = colorFromHex(card.accentHex),
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold
+                        style = ShipTheme.typography.captionStrong,
                     )
                     if (card.sourceless) {
                         ProhibitionIcon(
@@ -288,7 +277,7 @@ private fun ParcelRow(
                     Text(
                         card.statusText,
                         color = ShipColors.muted,
-                        fontSize = 12.sp,
+                        style = ShipTheme.typography.caption,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
@@ -311,8 +300,7 @@ private fun ParcelRow(
                 card.delivered -> Text(
                     "Delivered",
                     color = ShipColors.delivered,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
+                    style = ShipTheme.typography.captionStrong,
                     modifier = Modifier
                         .clip(RoundedCornerShape(9.dp))
                         .background(ShipColors.deliveredBg)
@@ -373,7 +361,7 @@ private fun SmallActionButton(
         Text(
             label,
             color = if (outlined) ShipColors.faint else Color.White,
-            fontWeight = FontWeight.ExtraBold
+            style = ShipTheme.typography.bodyStrong,
         )
     }
 }
@@ -385,24 +373,20 @@ private fun CardTextField(
     placeholder: String,
     mono: Boolean = false
 ) {
+    val typography = ShipTheme.typography
     BasicTextField(
         value = value, onValueChange = onChange, singleLine = true,
-        textStyle = MaterialTheme.typography.bodyLarge.copy(
-            color = ShipColors.ink,
-            fontFamily = if (mono) monoFamily() else hankenFamily(),
-            fontWeight = if (mono) FontWeight.Normal else FontWeight.Bold,
-            fontSize = if (mono) 12.sp else 16.sp,
-        ),
+        textStyle = (if (mono) typography.mono else typography.bodyStrong).copy(color = ShipColors.ink),
         decorationBox = { inner ->
-            Box {
+            Box(contentAlignment = Alignment.CenterStart) {
                 if (value.isEmpty()) Text(
                     placeholder,
                     color = ShipColors.faint,
-                    fontSize = if (mono) 12.sp else 16.sp
+                    style = if (mono) typography.mono else typography.body,
                 ); inner()
             }
         },
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 24.dp),
     )
 }
 
@@ -417,13 +401,10 @@ private fun PendingImportCard(
     DashedCard(accent) {
         CarrierBadge(p.accentHex, size = 44)
         Column(Modifier.weight(1f)) {
-            Text(
-                "FROM CLIPBOARD · ${p.carrierName.uppercase()}", color = accent, fontSize = 10.sp,
-                fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp
-            )
+            SectionLabel("From clipboard · ${p.carrierName}", color = accent)
             CardTextField(p.name, onName, "Name this package")
             Text(
-                p.tracking, color = ShipColors.muted, fontFamily = monoFamily(), fontSize = 11.sp,
+                p.tracking, color = ShipColors.muted, style = ShipTheme.typography.mono,
                 maxLines = 1, overflow = TextOverflow.Ellipsis
             )
         }
@@ -449,7 +430,7 @@ private fun ManualAddCard(
                 ) {
                     Text(
                         if (m.effectiveCarrierName != null) "📦" else "+", color = Color.White,
-                        fontSize = 20.sp, fontWeight = FontWeight.Bold
+                        style = ShipTheme.typography.heading,
                     )
                 }
                 DropdownMenu(expanded = m.pickerOpen, onDismissRequest = onPickerToggle) {
@@ -468,17 +449,16 @@ private fun ManualAddCard(
                                         )
                                 )
                             },
-                            text = { Text(opt.label, fontWeight = FontWeight.SemiBold) },
+                            text = { Text(opt.label) },
                             onClick = { onPick(opt.code) },
                         )
                     }
                 }
             }
             Column(Modifier.weight(1f)) {
-                Text(
-                    m.effectiveCarrierName?.let { "NEW · ${it.uppercase()}" } ?: "ADD A PACKAGE",
+                SectionLabel(
+                    text = m.effectiveCarrierName?.let { "New · $it" } ?: "Add a package",
                     color = if (m.effectiveCarrierName != null) accent else ShipColors.faint,
-                    fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp,
                 )
                 CardTextField(m.name, onName, "Package name")
                 CardTextField(m.tracking, onTracking, "Tracking number", mono = true)
@@ -507,8 +487,8 @@ private fun EmptyState(text: String, modifier: Modifier = Modifier) {
         ) { Text("📦", fontSize = 24.sp) }
         Spacer(Modifier.height(16.dp))
         Text(
-            text, color = ShipColors.faint, fontSize = 14.sp,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center, lineHeight = 21.sp
+            text, color = ShipColors.faint, style = ShipTheme.typography.label,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
         )
     }
 }

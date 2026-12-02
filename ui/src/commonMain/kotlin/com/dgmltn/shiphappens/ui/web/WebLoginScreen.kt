@@ -13,10 +13,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.dgmltn.shiphappens.design.ShipColors
+import com.dgmltn.shiphappens.design.ShipTheme
 import com.dgmltn.shiphappens.design.colorFromHex
 import com.dgmltn.shiphappens.ui.StatusBarIconsForHeader
 import org.koin.compose.viewmodel.koinViewModel
@@ -37,10 +36,10 @@ fun WebLoginScreen(sourceId: String, onBack: () -> Unit) {
                 .padding(horizontal = 20.dp, vertical = 14.dp),
             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("‹ Cancel", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp,
+            Text("‹ Cancel", color = Color.White, style = ShipTheme.typography.labelStrong,
                 modifier = Modifier.clip(RoundedCornerShape(11.dp)).background(Color.White.copy(alpha = .16f))
                     .clickable(onClick = onBack).padding(horizontal = 14.dp, vertical = 8.dp))
-            Text("Sign in to ${s.name}", color = Color.White.copy(alpha = .9f), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+            Text("Sign in to ${s.name}", color = Color.White.copy(alpha = .9f), style = ShipTheme.typography.captionStrong)
         }
         val spec = s.spec
         if (spec != null) {
