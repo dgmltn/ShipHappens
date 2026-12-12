@@ -45,6 +45,9 @@ data class TimelineStepUi(val label: String, val time: String?, val state: StepS
 /** The number the parcel travels under with the carrier it was handed to. */
 data class SecondaryNumberUi(val carrierName: String, val trackingNumber: String)
 
+/** The carrier holds back detail until it gets the recipient's phone digits for this parcel. */
+data class PhoneDigitsUi(val carrierName: String, val rejected: Boolean)
+
 data class StopEventUi(val whenText: String, val description: String)
 
 /** [events] are newest first. */
@@ -76,6 +79,8 @@ data class DetailUiState(
     val refreshing: Boolean = false,
     /** Null when no scan location resolved; the card then keeps its placeholder. */
     val route: RouteUi? = null,
+    /** Null unless the carrier wants the recipient's phone digits; the card asks for them. */
+    val phoneDigits: PhoneDigitsUi? = null,
 )
 
 class DetailViewModel(
@@ -115,6 +120,10 @@ class DetailViewModel(
      */
     fun onRename(name: String) {
         viewModelScope.launch { repository.rename(parcelId, name) }
+    }
+
+    fun onSubmitPhoneLast4(digits: String) {
+        viewModelScope.launch { repository.setPhoneLast4(parcelId, digits) }
     }
 
     private fun Parcel.toDetail(refreshing: Boolean, coords: Map<String, LatLng>): DetailUiState {
@@ -185,6 +194,7 @@ class DetailViewModel(
             webCarrierName = webCarrierNames[carrier.code],
             refreshing = refreshing,
             route = routeUi(coords, delivered, tz, is24Hour),
+            phoneDigits = if (wantsPhoneLast4) PhoneDigitsUi(carrier.displayName, rejected = phoneLast4 != null) else null,
         )
     }
 

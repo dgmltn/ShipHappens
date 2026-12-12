@@ -69,7 +69,7 @@ object BridgeScripts {
      * comes, well inside the scraper's own 30s timeout, and the `finished` guard keeps it to one
      * post.
      */
-    fun extractionRunner(spec: WebProviderSpec): String {
+    fun extractionRunner(spec: WebProviderSpec, phoneLast4: String? = null): String {
         val markerArray = spec.challengeMarkers.joinToString(",") { jsString(it.lowercase()) }
         return """
 (function() {
@@ -88,6 +88,7 @@ object BridgeScripts {
     var bodyText = (document.body && document.body.innerText) || '';
     var page = {
       bodyText: bodyText,
+      phoneLast4: ${phoneLast4?.let { jsString(it) } ?: "null"},
       pageText: bodyText.replace(/\s+/g, ' ').slice(0, 400),
       todayIso: (function() {
         var d = new Date();

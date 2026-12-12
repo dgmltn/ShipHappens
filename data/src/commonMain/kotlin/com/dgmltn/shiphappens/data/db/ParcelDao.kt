@@ -41,6 +41,9 @@ interface ParcelDao {
     @Query("UPDATE parcels SET name = :name WHERE id = :id")
     suspend fun rename(id: String, name: String)
 
+    @Query("UPDATE parcels SET phoneLast4 = :digits WHERE id = :id")
+    suspend fun setPhoneLast4(id: String, digits: String?)
+
     @Query("UPDATE parcels SET isArchived = 1, archivedAt = :at WHERE id = :id")
     suspend fun archive(id: String, at: Long)
 

@@ -40,4 +40,6 @@ data class TrackingSnapshot(
     val delayNote: String? = null,
     /** The handoff the source saw on the page or in the API; null when it named none. */
     val handoff: Handoff? = null,
+    /** True when the carrier holds back detail until it gets the recipient's phone digits. */
+    val wantsPhoneLast4: Boolean = false,
 )

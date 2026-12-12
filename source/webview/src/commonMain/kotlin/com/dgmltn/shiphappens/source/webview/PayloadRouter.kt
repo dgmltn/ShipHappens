@@ -112,6 +112,10 @@ fun isAllowedHopUrl(url: String, domain: String): Boolean {
 class PayloadRouter(private val spec: WebProviderSpec) {
     private val json = Json { ignoreUnknownKeys = true }
 
+    /** The payload's kind ('api' or 'dom'), or null when it isn't a bridge payload. */
+    fun kindOf(payloadJson: String): String? =
+        runCatching { json.decodeFromString<BridgePayload>(payloadJson) }.getOrNull()?.kind
+
     fun route(payloadJson: String): RouteResult {
         val payload = runCatching { json.decodeFromString<BridgePayload>(payloadJson) }.getOrNull()
             ?: return RouteResult.Unparsed

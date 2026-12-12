@@ -76,6 +76,7 @@ object WebSessions {
         onPayload: (String) -> Unit,
         onEvent: (PageEvent) -> Unit,
         tracer: ScrapeTracer = NoOpScrapeTracer,
+        phoneLast4: String? = null,
     ) {
         webView.settings.javaScriptEnabled = true
         webView.settings.domStorageEnabled = true
@@ -118,7 +119,7 @@ object WebSessions {
                 mainHandler.postDelayed({
                     // The view may be destroyed (headless teardown) before this fires; there is no
                     // public "is destroyed" check, so runCatching absorbs the post-destroy call.
-                    runCatching { view.evaluateJavascript(BridgeScripts.extractionRunner(spec), null) }
+                    runCatching { view.evaluateJavascript(BridgeScripts.extractionRunner(spec, phoneLast4), null) }
                 }, spec.settle.inWholeMilliseconds)
             }
 

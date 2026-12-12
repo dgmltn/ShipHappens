@@ -35,6 +35,13 @@ data class Parcel(
     val latestLocation: String? = null,
     /** The carrier this parcel was handed to, once its own carrier has named one. */
     val handoff: Handoff? = null,
+    /** The last four digits of the recipient's phone, given for this parcel; some carriers want them. */
+    val phoneLast4: String? = null,
+    /**
+     * True when the latest report held detail back for want of [phoneLast4]. Still true after
+     * digits were given means the carrier didn't accept them.
+     */
+    val wantsPhoneLast4: Boolean = false,
     val isArchived: Boolean = false,
     val createdAt: Instant,
     val lastRefreshedAt: Instant? = null,

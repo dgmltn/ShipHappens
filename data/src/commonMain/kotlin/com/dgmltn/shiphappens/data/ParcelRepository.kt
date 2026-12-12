@@ -95,6 +95,15 @@ class ParcelRepository(
         if (trimmed.isNotEmpty()) dao.rename(id, trimmed)
     }
 
+    /**
+     * Remembers the recipient's phone digits for this parcel, or forgets them when [digits] is
+     * null, then refreshes so the carrier is asked again with them. Returns the refresh's result.
+     */
+    suspend fun setPhoneLast4(id: String, digits: String?): Boolean {
+        dao.setPhoneLast4(id, digits)
+        return refresh(id)
+    }
+
     suspend fun archive(id: String) = dao.archive(id, clock.now().toEpochMilliseconds())
     suspend fun restore(id: String) = dao.restore(id)
     suspend fun delete(id: String) = dao.deleteParcel(id)
@@ -167,6 +176,9 @@ class ParcelRepository(
             // (UNKNOWN, no note) leaves the stored note alone.
             delayNote = snapshot.delayNote
                 ?: row.parcel.delayNote.takeIf { snapshot.status == TrackingStatus.UNKNOWN },
+            // A scrape that learned nothing can't say whether the carrier still wants digits.
+            wantsPhoneLast4 = primary.wantsPhoneLast4 ||
+                (row.parcel.wantsPhoneLast4 && primary.status == TrackingStatus.UNKNOWN),
             sourceId = sourceId,
             lastRefreshedAt = clock.now().toEpochMilliseconds(),
         ).withHandoff(handoff)
@@ -243,7 +255,7 @@ class ParcelRepository(
         try {
             // Guard against a misbehaving source implementation throwing instead of returning
             // SourceResult.Failure — see TrackingSource.track KDoc.
-            val result = runCatching { source.track(parcel.trackingNumber, parcel.carrier) }
+            val result = runCatching { source.track(parcel.trackingNumber, parcel.carrier, parcel.phoneLast4) }
                 .getOrElse { SourceResult.Failure(FailureReason.UNKNOWN, it.message) }
             return when (result) {
                 is SourceResult.Failure -> RefreshOutcome.Failed(result.reason, source.descriptor.id)

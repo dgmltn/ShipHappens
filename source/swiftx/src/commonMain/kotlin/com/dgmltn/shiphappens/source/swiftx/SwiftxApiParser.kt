@@ -19,9 +19,23 @@ import kotlin.time.Instant
 @Serializable private data class SwiftxResult(
     val success: Boolean? = null,
     val message: String? = null,
+    val unlockStatus: String? = null,
     val statusUpdatedAt: String? = null,
     val statusUpdatedGmtOffset: String? = null,
     val basicEventList: List<SwiftxBasicEvent>? = null,
+    val basicEventOmitted: Boolean? = null,
+    val trackingEventList: List<SwiftxEvent>? = null,
+)
+
+@Serializable private data class SwiftxEvent(
+    val event: String? = null,
+    val description: String? = null,
+    val localTime: String? = null,
+    val localGmtOffset: String? = null,
+    val location: String? = null,
+    val iso3166Cc: String? = null,
+    val iso3166Sc: String? = null,
+    val cityUppercase: String? = null,
 )
 
 @Serializable private data class SwiftxBasicEvent(
@@ -34,7 +48,10 @@ import kotlin.time.Instant
  * [TrackingSnapshot]. Without the recipient's phone digits the site only unlocks the "basic"
  * view: the steps reached, newest first, with no times or places, plus the time of the newest
  * step. So the newest step is the one event, and older steps are left out rather than given
- * invented times.
+ * invented times; the snapshot says the digits would show more.
+ *
+ * With the digits the result carries `trackingEventList`, each scan with its local time and
+ * place, newest first.
  */
 object SwiftxApiParser {
     private val json = Json { ignoreUnknownKeys = true }
@@ -44,6 +61,14 @@ object SwiftxApiParser {
 
     fun parse(body: String): TrackingSnapshot? {
         val result = result(body)?.takeIf { it.success == true } ?: return null
+        val scans = result.trackingEventList.orEmpty().mapNotNull { it.toTrackingEvent() }
+        if (scans.isNotEmpty()) {
+            return assembleSnapshot(
+                vocabulary = SWIFTX_VOCABULARY,
+                headline = scans.maxBy { it.timestamp }.description,
+                events = scans,
+            )
+        }
         val newest = result.basicEventList.orEmpty().firstOrNull { !it.description.isNullOrBlank() }
         val updatedAt = parseUpdatedAt(result.statusUpdatedAt, result.statusUpdatedGmtOffset)
         val events = listOfNotNull(
@@ -60,7 +85,34 @@ object SwiftxApiParser {
             headline = newest?.description,
             events = events,
             statusFallback = newest?.classify(),
+        ).copy(wantsPhoneLast4 = result.unlockStatus == "BASIC" && result.basicEventOmitted == true)
+    }
+
+    private fun SwiftxEvent.toTrackingEvent(): TrackingEvent? {
+        val text = description?.takeIf { it.isNotBlank() } ?: return null
+        return TrackingEvent(
+            timestamp = parseUpdatedAt(localTime, localGmtOffset) ?: return null,
+            description = text,
+            location = place(),
+            status = SWIFTX_VOCABULARY.classify(text) ?: event?.let { SWIFTX_VOCABULARY.classifyToken(it) },
         )
+    }
+
+    /**
+     * "San Diego, CA" from the city and region, the country standing in for a missing region.
+     * A scan the system made rather than a facility (the label) names its city "SYSTEM".
+     */
+    private fun SwiftxEvent.place(): String? {
+        if (cityUppercase.equals("SYSTEM", ignoreCase = true)) return null
+        val city = cityUppercase?.trim()?.takeIf { it.isNotEmpty() }
+            ?.lowercase()?.split(' ')?.joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
+        val region = iso3166Sc?.trim()?.substringAfter('-')?.takeIf { it.isNotEmpty() }
+            ?: iso3166Cc?.trim()?.takeIf { it.isNotEmpty() }
+        return when {
+            city != null && region != null -> "$city, $region"
+            city != null -> city
+            else -> location?.trim()?.takeIf { it.isNotEmpty() }
+        }
     }
 
     private fun result(body: String): SwiftxResult? =

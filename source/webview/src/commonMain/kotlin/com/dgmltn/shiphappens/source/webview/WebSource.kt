@@ -38,22 +38,24 @@ class WebSource(
     override fun detectCarrier(trackingNumber: String): Carrier? =
         webSpec.carrier.takeIf { it.claims(normalizeTracking(trackingNumber)) }
 
-    override suspend fun track(trackingNumber: String, carrier: Carrier?): SourceResult<TrackingSnapshot> {
+    override suspend fun track(trackingNumber: String, carrier: Carrier?, phoneLast4: String?): SourceResult<TrackingSnapshot> {
         val name = webSpec.carrier.displayName
         if (!scraper.isAvailable) {
             return SourceResult.Failure(FailureReason.UNKNOWN, "$name web tracking isn't available on this platform yet")
         }
-        return when (val result = scraper.scrape(webSpec, trackingNumber)) {
+        return when (val result = scraper.scrape(webSpec, trackingNumber, phoneLast4)) {
             is ScrapeResult.Payloads -> {
                 val router = PayloadRouter(webSpec)
                 val routed = result.payloads.map(router::route)
+                val apiFlags = result.payloads.map { router.kindOf(it) == "api" }
                 // A goto hop's embedded coarse tracking is the designed fallback when the hop's target
                 // page never produced a rich extraction (design spec §1) — and it outranks the error
                 // ladder because the page that emitted it was already past login and order lookup. It
                 // also backfills a rich result that landed on an impoverished tracker page (UNKNOWN,
                 // no ETA), so that page can't blank an ETA the order page already knew.
                 val coarse = routed.firstCoarseTracking()
-                routed.firstRichTracking()?.let { return SourceResult.Success(it.backfilledFrom(coarse)) }
+                (routed.richestApiTracking(apiFlags) ?: routed.firstRichTracking())
+                    ?.let { return SourceResult.Success(it.backfilledFrom(coarse)) }
                 coarse?.let { return SourceResult.Success(it) }
                 when {
                     routed.has<RouteResult.LoginWall>() ->
@@ -88,6 +90,23 @@ fun webSourceModule(spec: WebProviderSpec): Module = module {
  * (failure_taxonomy_mapping, iosSimulatorArm64 only — the JVM target is fine). Plain iterator loops
  * compile correctly. Revisit when the Kotlin version is bumped; see WebSourceTest.
  */
+
+/**
+ * Of the trackings read from captured API responses, the one with the most events, the first
+ * on a tie. A page can ask its API twice, the second time with more to go on (SwiftX, once given
+ * the recipient's phone digits), and the fuller answer is the one to keep.
+ */
+private fun List<RouteResult>.richestApiTracking(apiFlags: List<Boolean>): TrackingSnapshot? {
+    var best: TrackingSnapshot? = null
+    for (i in indices) {
+        val r = this[i]
+        if (apiFlags[i] && r is RouteResult.Tracking) {
+            val current = best
+            if (current == null || r.snapshot.events.size > current.events.size) best = r.snapshot
+        }
+    }
+    return best
+}
 
 private fun List<RouteResult>.firstRichTracking(): TrackingSnapshot? {
     for (r in this) if (r is RouteResult.Tracking) return r.snapshot

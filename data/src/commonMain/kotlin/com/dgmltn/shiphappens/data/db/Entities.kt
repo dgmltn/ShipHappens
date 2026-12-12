@@ -20,6 +20,8 @@ data class ParcelEntity(
     val latestLocation: String?,
     val handoffCarrierCode: String?,    // resolved through WellKnownCarriers at read time
     val handoffTrackingNumber: String?,
+    val phoneLast4: String?,            // recipient's phone digits the user gave for this parcel
+    @ColumnInfo(defaultValue = "0") val wantsPhoneLast4: Boolean,
     val isArchived: Boolean,
     val archivedAt: Long?,      // epoch millis, for archived-tab ordering
     val createdAt: Long,

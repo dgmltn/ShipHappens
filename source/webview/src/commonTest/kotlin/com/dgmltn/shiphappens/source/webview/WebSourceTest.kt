@@ -15,7 +15,11 @@ import kotlin.test.assertTrue
 
 private class FakeScraper(private val result: ScrapeResult) : WebScraper {
     override val isAvailable = true
-    override suspend fun scrape(spec: WebProviderSpec, trackingNumber: String) = result
+    var lastPhoneLast4: String? = null
+    override suspend fun scrape(spec: WebProviderSpec, trackingNumber: String, phoneLast4: String?): ScrapeResult {
+        lastPhoneLast4 = phoneLast4
+        return result
+    }
 }
 
 private fun dom(page: String) = """{"kind":"dom","body":"{\"page\":\"$page\"}"}"""
@@ -51,6 +55,30 @@ class WebSourceTest {
         assertTrue(available.descriptor.implemented)
         assertEquals("test", available.descriptor.id)
         assertFalse(WebSource(testSpec(), NoWebScraper).descriptor.implemented)
+    }
+
+    @Test fun phone_digits_reach_the_scraper() = runTest {
+        val scraper = FakeScraper(ScrapeResult.Unavailable)
+        WebSource(testSpec(), scraper).track("1Z1", null, phoneLast4 = "4821")
+        assertEquals("4821", scraper.lastPhoneLast4)
+    }
+
+    @Test fun the_api_answer_with_the_most_events_wins() = runTest {
+        val event = { d: String -> com.dgmltn.shiphappens.domain.TrackingEvent(kotlin.time.Instant.parse("2026-12-11T15:00:00Z"), d) }
+        val spec = testSpec(parseApi = { _, body ->
+            when (body) {
+                "basic" -> TrackingSnapshot(TrackingStatus.IN_TRANSIT, events = listOf(event("a")))
+                "full" -> TrackingSnapshot(TrackingStatus.IN_TRANSIT, events = listOf(event("a"), event("b"), event("c")))
+                else -> null
+            }
+        })
+        val payloads = listOf(
+            """{"kind":"api","url":"u","body":"basic"}""",
+            """{"kind":"api","url":"u","body":"full"}""",
+            """{"kind":"api","url":"u","body":"basic"}""",
+        )
+        val result = assertIs<SourceResult.Success<TrackingSnapshot>>(WebSource(spec, FakeScraper(ScrapeResult.Payloads(payloads))).track("1Z1", null))
+        assertEquals(3, result.value.events.size)
     }
 
     @Test fun tracking_payload_becomes_success() = runTest {

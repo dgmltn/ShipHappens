@@ -54,7 +54,7 @@ fun DetailScreen(parcelId: String, onBack: () -> Unit, onOpenWeb: () -> Unit = {
     val vm: DetailViewModel = koinViewModel(key = parcelId) { parametersOf(parcelId) }
     val s by vm.state.collectAsState()
     StatusBarIconsForHeader(colorFromHex(s.accentHex))
-    DetailContent(s, onBack, onOpenWeb, vm::onRename)
+    DetailContent(s, onBack, onOpenWeb, vm::onRename, vm::onSubmitPhoneLast4)
 }
 
 @Composable
@@ -63,6 +63,7 @@ fun DetailContent(
     onBack: () -> Unit = {},
     onOpenWeb: () -> Unit = {},
     onRename: (String) -> Unit = {},
+    onSubmitPhoneLast4: (String) -> Unit = {},
 ) {
     val accent = colorFromHex(state.accentHex)
 
@@ -153,6 +154,16 @@ fun DetailContent(
                         }
                     }
                 }
+            }
+            state.phoneDigits?.let { ask ->
+                Spacer(Modifier.height(14.dp))
+                PhoneDigitsCard(
+                    carrierName = ask.carrierName,
+                    rejected = ask.rejected,
+                    submitting = state.refreshing,
+                    accent = accent,
+                    onSubmit = onSubmitPhoneLast4,
+                )
             }
             Spacer(Modifier.height(14.dp))
             DetailCard {
@@ -370,6 +381,34 @@ private fun Preview_DetailContent_InTransit() {
                     TimelineStepUi("Out for delivery", null, StepState.TODO),
                     TimelineStepUi("Delivered", null, StepState.TODO),
                 ),
+            ),
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun Preview_DetailContent_WantsPhoneDigits() {
+    ShipTheme {
+        DetailContent(
+            DetailUiState(
+                loaded = true,
+                name = "Sneakers",
+                carrierName = "SwiftX",
+                carrierLabel = "SwiftX",
+                accentHex = "#4A40A8",
+                headline = "Out for delivery",
+                windowLabel = "Estimated delivery",
+                windowText = "—",
+                trackingNumber = "SWX123456789012345678",
+                timeline = listOf(
+                    TimelineStepUi("Label created", null, StepState.DONE),
+                    TimelineStepUi("Shipped", null, StepState.DONE),
+                    TimelineStepUi("In transit", null, StepState.DONE),
+                    TimelineStepUi("Out for delivery", "Fri, Dec 11 · latest update", StepState.CURRENT),
+                    TimelineStepUi("Delivered", null, StepState.TODO),
+                ),
+                phoneDigits = PhoneDigitsUi(carrierName = "SwiftX", rejected = false),
             ),
         )
     }

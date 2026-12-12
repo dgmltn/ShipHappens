@@ -126,6 +126,31 @@ class DetailViewModelTest {
         assertEquals("Baseball cap", awaitState { it.name == "Baseball cap" }.name)
     }
 
+    @Test fun asks_for_phone_digits_only_while_the_carrier_wants_them() = runTest {
+        val p = base(TrackingStatus.OUT_FOR_DELIVERY, null).copy(wantsPhoneLast4 = true)
+        vm(p)
+        db.parcelDao().upsertParcel(p.toEntity())
+        assertEquals(PhoneDigitsUi("FedEx", rejected = false), awaitState { it.loaded }.phoneDigits)
+
+        db.parcelDao().upsertParcel(p.copy(phoneLast4 = "0000").toEntity())
+        assertEquals(PhoneDigitsUi("FedEx", rejected = true), awaitState { it.phoneDigits?.rejected == true }.phoneDigits)
+
+        db.parcelDao().upsertParcel(p.copy(phoneLast4 = "4821", wantsPhoneLast4 = false).toEntity())
+        assertNull(awaitState { it.phoneDigits == null }.phoneDigits)
+    }
+
+    @Test fun submitted_phone_digits_are_saved_on_the_parcel() = runTest {
+        val p = base(TrackingStatus.OUT_FOR_DELIVERY, null).copy(wantsPhoneLast4 = true)
+        val v = vm(p)
+        db.parcelDao().upsertParcel(p.toEntity())
+        awaitState { it.loaded }
+        v.onSubmitPhoneLast4("4821")
+        advanceUntilIdle()
+        withContext(Dispatchers.Default) {
+            withTimeout(10_000) { while (db.parcelDao().getById("p1")?.parcel?.phoneLast4 != "4821") kotlinx.coroutines.delay(20) }
+        }
+    }
+
     @Test fun window_with_both_bounds_renders_a_range() = runTest {
         val p = base(TrackingStatus.OUT_FOR_DELIVERY, LocalDate(2026, 7, 11))
             .copy(etaWindowStart = LocalTime(15, 0), etaWindowEnd = LocalTime(17, 0))

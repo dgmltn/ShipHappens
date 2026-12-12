@@ -14,6 +14,7 @@ fun Parcel.toEntity(archivedAt: Long? = null) = ParcelEntity(
     delayNote = delayNote,
     latestLocation = latestLocation,
     handoffCarrierCode = handoff?.carrier?.code, handoffTrackingNumber = handoff?.trackingNumber,
+    phoneLast4 = phoneLast4, wantsPhoneLast4 = wantsPhoneLast4,
     isArchived = isArchived, archivedAt = archivedAt,
     createdAt = createdAt.toEpochMilliseconds(), lastRefreshedAt = lastRefreshedAt?.toEpochMilliseconds(),
 )
@@ -46,6 +47,7 @@ fun ParcelWithEvents.toDomain(): Parcel = Parcel(
     latestLocation = parcel.latestLocation,
     handoff = parcel.handoffCarrierCode?.let(WellKnownCarriers::byCode)
         ?.let { c -> parcel.handoffTrackingNumber?.let { Handoff(c, it) } },
+    phoneLast4 = parcel.phoneLast4, wantsPhoneLast4 = parcel.wantsPhoneLast4,
     isArchived = parcel.isArchived,
     createdAt = Instant.fromEpochMilliseconds(parcel.createdAt),
     lastRefreshedAt = parcel.lastRefreshedAt?.let(Instant::fromEpochMilliseconds),

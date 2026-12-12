@@ -10,7 +10,7 @@ import androidx.room3.migration.AutoMigrationSpec
 
 @Database(
     entities = [ParcelEntity::class, TrackingEventEntity::class, GeoCacheEntity::class],
-    version = 5,
+    version = 6,
     autoMigrations = [
         AutoMigration(from = 1, to = 2, spec = ShipHappensDb.MoveEtaTimeToWindowEnd::class),
         // v2 -> v3 adds the nullable `delayNote` column (a delay is a modifier on the status,
@@ -23,6 +23,8 @@ import androidx.room3.migration.AutoMigrationSpec
         // v4 -> v5 adds the nullable handoff columns on `parcels` and `carrierCode` on
         // `tracking_events`; plain column adds, nothing recreated.
         AutoMigration(from = 4, to = 5),
+        // v5 -> v6 adds `phoneLast4` and `wantsPhoneLast4` on `parcels`; plain column adds.
+        AutoMigration(from = 5, to = 6),
     ],
 )
 @ConstructedBy(ShipHappensDbConstructor::class)

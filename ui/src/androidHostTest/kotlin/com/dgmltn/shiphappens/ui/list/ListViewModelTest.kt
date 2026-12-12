@@ -48,7 +48,7 @@ private class FakeSource(
     var gate: kotlinx.coroutines.CompletableDeferred<Unit>? = null
     override val descriptor = SourceDescriptor("fake", "Fake")
     override fun detectCarrier(trackingNumber: String): Carrier? = WellKnownCarriers.UPS
-    override suspend fun track(trackingNumber: String, carrier: Carrier?): SourceResult<TrackingSnapshot> {
+    override suspend fun track(trackingNumber: String, carrier: Carrier?, phoneLast4: String?): SourceResult<TrackingSnapshot> {
         gate?.await()
         return SourceResult.Success(snapshot)
     }

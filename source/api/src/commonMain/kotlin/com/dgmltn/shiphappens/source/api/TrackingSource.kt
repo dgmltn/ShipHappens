@@ -24,7 +24,13 @@ interface TrackingSource {
     fun detectCarrier(trackingNumber: String): Carrier?
     /**
      * Implementations should return [SourceResult.Failure] rather than throwing; the repository
-     * additionally guards against thrown exceptions.
+     * additionally guards against thrown exceptions. [phoneLast4] is the recipient's phone
+     * digits when the user gave them for this parcel; a source whose carrier has no use for them
+     * ignores them.
      */
-    suspend fun track(trackingNumber: String, carrier: Carrier?): SourceResult<TrackingSnapshot>
+    suspend fun track(
+        trackingNumber: String,
+        carrier: Carrier?,
+        phoneLast4: String? = null,
+    ): SourceResult<TrackingSnapshot>
 }

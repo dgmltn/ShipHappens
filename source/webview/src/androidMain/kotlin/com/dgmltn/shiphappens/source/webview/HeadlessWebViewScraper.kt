@@ -40,15 +40,17 @@ class HeadlessWebViewScraper(
     private fun isDomPayload(payload: String): Boolean =
         runCatching { json.decodeFromString<BridgePayload>(payload).kind }.getOrNull() == "dom"
 
-    override suspend fun scrape(spec: WebProviderSpec, trackingNumber: String): ScrapeResult = mutex.withLock {
+    override suspend fun scrape(spec: WebProviderSpec, trackingNumber: String, phoneLast4: String?): ScrapeResult = mutex.withLock {
         val url = spec.trackingUrl(trackingNumber)
+        // Different digits can unlock a different answer from the same page.
+        val cacheKey = if (phoneLast4 == null) url else "$url#phone=$phoneLast4"
         tracer.scrapeStarted(spec.sourceId, url)
-        throttle.cached(url)?.let {
+        throttle.cached(cacheKey)?.let {
             tracer.cacheHit(spec.sourceId, url)
             return it
         }
         val result = withContext(Dispatchers.Main.immediate) {
-            withTimeoutOrNull(SCRAPE_TIMEOUT_MS) { runScrape(spec, url) } ?: ScrapeResult.Timeout
+            withTimeoutOrNull(SCRAPE_TIMEOUT_MS) { runScrape(spec, url, phoneLast4) } ?: ScrapeResult.Timeout
         }
         // Only cache genuine tracking results (spec §7) — a login-wall, bot-challenge, or
         // not-found "dom" payload is still a ScrapeResult.Payloads but must NOT be cached,
@@ -59,7 +61,7 @@ class HeadlessWebViewScraper(
             // A Goto with embedded coarse tracking is a genuine result (WebSource will
             // surface it), so it gets the same politeness caching as a rich extraction.
             if (routed.any { it is RouteResult.Tracking || (it is RouteResult.Goto && it.coarse != null) }) {
-                throttle.record(url, result)
+                throttle.record(cacheKey, result)
                 "${result.payloads.size} payload(s), TRACKING found — cached"
             } else {
                 "${result.payloads.size} payload(s), NO tracking — routed=${routed.map { it::class.simpleName }}"
@@ -71,7 +73,7 @@ class HeadlessWebViewScraper(
         result
     }
 
-    private suspend fun runScrape(spec: WebProviderSpec, url: String): ScrapeResult {
+    private suspend fun runScrape(spec: WebProviderSpec, url: String, phoneLast4: String?): ScrapeResult {
         val webView = WebView(context)
         return try {
             // Give the detached view a plausible viewport so the page lays out and runs scripts.
@@ -91,7 +93,18 @@ class HeadlessWebViewScraper(
                     // result routes to Unparsed and must NOT complete the scrape: the DOM extractor
                     // frequently runs before the tracking XHR lands, so completing on empty would
                     // discard the API capture that arrives moments later.
-                    when (val routed = router.route(payload)) {
+                    val routed = router.route(payload)
+                    // With phone digits to type in, the page's first answer is the one it gives
+                    // without them; only the extractor knows when it has used them and the page
+                    // has answered again, so its dom payload is what ends the scrape.
+                    if (phoneLast4 != null) {
+                        if (isDomPayload(payload)) {
+                            completeWithPayloads()
+                            return@configure
+                        }
+                        if (routed is RouteResult.Tracking) return@configure
+                    }
+                    when (routed) {
                         is RouteResult.Tracking, is RouteResult.LoginWall,
                         is RouteResult.Challenge, is RouteResult.NotFound -> completeWithPayloads()
                         is RouteResult.Goto ->
@@ -123,6 +136,7 @@ class HeadlessWebViewScraper(
                     if (event is PageEvent.LoadFailed) done.complete(ScrapeResult.LoadError(event.message))
                 },
                 tracer = tracer,
+                phoneLast4 = phoneLast4,
             )
             webView.loadUrl(url)
             done.await()

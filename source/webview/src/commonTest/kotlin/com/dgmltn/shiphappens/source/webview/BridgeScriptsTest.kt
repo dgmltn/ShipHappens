@@ -28,6 +28,11 @@ class BridgeScriptsTest {
         assertFalse(js.contains("\${"))                          // no unresolved Kotlin templates
     }
 
+    @Test fun extraction_runner_hands_the_extractor_any_phone_digits() {
+        assertContains(BridgeScripts.extractionRunner(testSpec(), phoneLast4 = "4821"), "phoneLast4: \"4821\"")
+        assertContains(BridgeScripts.extractionRunner(testSpec()), "phoneLast4: null")
+    }
+
     @Test fun extraction_runner_passes_page_helpers_then_finish() {
         val js = BridgeScripts.extractionRunner(testSpec())
         assertContains(js, "var page = {")

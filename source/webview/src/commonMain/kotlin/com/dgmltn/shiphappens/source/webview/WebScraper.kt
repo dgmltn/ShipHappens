@@ -11,13 +11,18 @@ sealed interface ScrapeResult {
 
 interface WebScraper {
     val isAvailable: Boolean
-    suspend fun scrape(spec: WebProviderSpec, trackingNumber: String): ScrapeResult
+
+    /**
+     * [phoneLast4] is handed to the extractor as `page.phoneLast4` for a page that wants the
+     * recipient's phone digits typed in before it shows everything.
+     */
+    suspend fun scrape(spec: WebProviderSpec, trackingNumber: String, phoneLast4: String? = null): ScrapeResult
 }
 
 /** Platforms without a WebView implementation (iOS/JVM for now; Android until Phase 2). */
 object NoWebScraper : WebScraper {
     override val isAvailable = false
-    override suspend fun scrape(spec: WebProviderSpec, trackingNumber: String) = ScrapeResult.Unavailable
+    override suspend fun scrape(spec: WebProviderSpec, trackingNumber: String, phoneLast4: String?) = ScrapeResult.Unavailable
 }
 
 /** Page lifecycle signals shared by the visible WebView composable and the headless scraper. */
