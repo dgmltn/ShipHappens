@@ -31,6 +31,7 @@ kotlin {
             implementation(projects.source.amazon)
             implementation(projects.source.amzl)
             implementation(projects.source.dhlecs)
+            implementation(projects.source.swiftx)
             implementation(projects.source.fedex)
             implementation(projects.source.webview)
             implementation(compose.runtime)

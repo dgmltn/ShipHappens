@@ -15,6 +15,8 @@ object BridgeScripts {
     /**
      * Installed at document start: taps window.fetch and XMLHttpRequest; response bodies whose
      * request URL matches any pattern are posted as {kind:'api', url, body} bridge payloads.
+     * URLs are resolved against the page first, so a host-anchored pattern also matches a page
+     * that fetches a relative path.
      */
     fun captureScript(apiUrlPatterns: List<String>): String {
         val patternArray = apiUrlPatterns.joinToString(",") { "new RegExp(${jsString(it)})" }
@@ -23,6 +25,7 @@ object BridgeScripts {
   if (window.__shipCaptureInstalled) return;
   window.__shipCaptureInstalled = true;
   var patterns = [$patternArray];
+  function absolute(url) { try { return new URL(url, location.href).href; } catch (e) { return '' + url; } }
   function matches(url) { try { return patterns.some(function(p) { return p.test(url); }); } catch (e) { return false; } }
   function post(kind, url, body) {
     try { $BRIDGE_NAME.postMessage(JSON.stringify({kind: kind, url: url, body: body})); } catch (e) {}
@@ -30,7 +33,7 @@ object BridgeScripts {
   var origFetch = window.fetch;
   if (origFetch) {
     window.fetch = function(input, init) {
-      var url = (typeof input === 'string') ? input : ((input && input.url) || '');
+      var url = absolute((input && typeof input === 'object' && 'url' in input) ? input.url : input);
       var p = origFetch.apply(this, arguments);
       if (matches(url)) {
         p.then(function(resp) { try { resp.clone().text().then(function(t) { post('api', url, t); }); } catch (e) {} });
@@ -39,7 +42,7 @@ object BridgeScripts {
     };
   }
   var origOpen = XMLHttpRequest.prototype.open;
-  XMLHttpRequest.prototype.open = function(method, url) { this.__shipUrl = '' + url; return origOpen.apply(this, arguments); };
+  XMLHttpRequest.prototype.open = function(method, url) { this.__shipUrl = absolute(url); return origOpen.apply(this, arguments); };
   var origSend = XMLHttpRequest.prototype.send;
   XMLHttpRequest.prototype.send = function() {
     var xhr = this;

@@ -30,7 +30,10 @@ object WellKnownCarriers {
     // carrier. Only the 420+ZIP-prefixed IMpb form — the bare 22-digit body stays USPS's, whose
     // pattern claims it (USPS does the last mile and tracks it too). 2026-09-03.
     val DHL_ECOMMERCE = Carrier("dhlecs", "DHL eCommerce", "#B3040D", Regex("^420\\d{5}9\\d{21,25}$"))
-    val all = listOf(UPS, USPS, FEDEX, AMAZON, AMAZON_LOGISTICS, DHL_ECOMMERCE)
+    // SwiftX violet (#5E51D3) darkened likewise. Its own placeholder shows SWX + 15 digits; a live
+    // label had 18. 2026-12-12.
+    val SWIFTX = Carrier("swiftx", "SwiftX", "#4A40A8", Regex("^SWX\\d{12,21}$"))
+    val all = listOf(UPS, USPS, FEDEX, AMAZON, AMAZON_LOGISTICS, DHL_ECOMMERCE, SWIFTX)
     fun byCode(code: String): Carrier? = all.firstOrNull { it.code == code.trim().lowercase() }
 
     /** The first well-known carrier whose pattern claims [raw] once normalized; null below ten characters. */

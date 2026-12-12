@@ -65,6 +65,14 @@ class CarrierDetectionTest {
         assertNull(detect("42030001" + "9" + "1".repeat(26))) // tail beyond 26 digits
     }
 
+    @Test fun detects_swiftx() {
+        assertEquals(WellKnownCarriers.SWIFTX, detect("SWX123456789012345"))
+        assertEquals(WellKnownCarriers.SWIFTX, detect("swx 123456789012345678"))
+        assertNull(detect("SWX12345678901"))              // 11 digits: too short
+        assertNull(detect("SWX" + "1".repeat(22)))        // 22 digits: too long
+        assertNull(detect("SWZ123456789012345"))
+    }
+
     @Test fun rejects_short_and_garbage() {
         assertNull(detect("123"))
         assertNull(detect("hello world, meeting at 3pm"))
@@ -76,6 +84,6 @@ class CarrierDetectionTest {
     }
 
     @Test fun carrier_codes_are_persistence_keys_and_stay_stable() {
-        assertEquals(listOf("ups", "usps", "fedex", "amazon", "amzl", "dhlecs"), WellKnownCarriers.all.map { it.code })
+        assertEquals(listOf("ups", "usps", "fedex", "amazon", "amzl", "dhlecs", "swiftx"), WellKnownCarriers.all.map { it.code })
     }
 }

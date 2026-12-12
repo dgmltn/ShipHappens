@@ -94,7 +94,7 @@ class AppModulesTest {
         // unqualified collection SourceRegistry is built from. Checked before checkModules(),
         // whose (deprecated) implementation closes the Koin instance afterward and clears the
         // instance registry, which would make any getAll() called after it return empty.
-        assertEquals(6, app.koin.getAll<TrackingSource>().size)
+        assertEquals(7, app.koin.getAll<TrackingSource>().size)
         app.checkModules()
     }
 }

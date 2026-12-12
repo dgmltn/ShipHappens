@@ -1,9 +1,9 @@
 # Adding a carrier source
 
-A *source* is anything that can turn a tracking number into a `TrackingSnapshot`. Six ship today
-(UPS, USPS, FedEx, Amazon orders, Amazon Logistics, DHL eCommerce), and all six are the same
+A *source* is anything that can turn a tracking number into a `TrackingSnapshot`. Seven ship today
+(UPS, USPS, FedEx, Amazon orders, Amazon Logistics, DHL eCommerce, SwiftX), and all seven are the same
 thing: one `WebProviderSpec` that tells the shared WebView machinery how to read the carrier's own
-website. This document is the recipe for the seventh.
+website. This document is the recipe for the eighth.
 
 The short version: **declare the carrier, write one spec file, write one contract test, register
 the module.** Everything that decides anything lives in shared Kotlin under `source/webview`, so a
@@ -88,7 +88,7 @@ val all = listOf(UPS, USPS, FEDEX, AMAZON, AMAZON_LOGISTICS, DHL_ECOMMERCE, DHL_
 - `numberPattern` is matched against the *normalized* number: whitespace and hyphens stripped,
   uppercased (`normalizeTracking`). Detection everywhere (clipboard import, add screen, source
   resolution) derives from this one regex.
-- Patterns must be mutually exclusive with the existing six. If a new shape overlaps an old one,
+- Patterns must be mutually exclusive with the existing ones. If a new shape overlaps an old one,
   exclude it in the pattern itself (FedEx does this with a negative lookahead for USPS prefixes)
   rather than relying on list order.
 - Add a `detects_<name>` case to `CarrierDetectionTest` with the shapes it claims and the

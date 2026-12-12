@@ -6,6 +6,7 @@ import com.dgmltn.shiphappens.source.amazon.amazonSourceModule
 import com.dgmltn.shiphappens.source.amzl.amzlSourceModule
 import com.dgmltn.shiphappens.source.dhlecs.dhlEcsSourceModule
 import com.dgmltn.shiphappens.source.fedex.fedexSourceModule
+import com.dgmltn.shiphappens.source.swiftx.swiftxSourceModule
 import com.dgmltn.shiphappens.source.ups.upsSourceModule
 import com.dgmltn.shiphappens.source.usps.uspsSourceModule
 import com.dgmltn.shiphappens.source.webview.di.platformWebModule
@@ -38,6 +39,7 @@ fun appModules(): List<Module> = listOf(
     amazonSourceModule,
     amzlSourceModule,
     dhlEcsSourceModule,
+    swiftxSourceModule,
     fedexSourceModule,
     uiModule,
 )

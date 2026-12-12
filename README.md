@@ -37,6 +37,7 @@ source/
   amazon/      Amazon orders source (amazon.com order pages, login required).
   amzl/        Amazon Logistics source (track.amazon.com, anonymous TBA tracking).
   dhlecs/      DHL eCommerce source (webtrack.dhlecs.com, anonymous API + locale-file vocabulary).
+  swiftx/      SwiftX source (swiftx-express.com, anonymous GraphQL lookup, basic steps only).
 ui/            Compose Multiplatform screens (list, detail, settings), Navigation 3, ViewModels,
                and appModules() — the single place all Koin modules are assembled.
 app-android/   Android application shell: MainActivity, Koin bootstrap with androidContext.
@@ -88,14 +89,15 @@ gitignored and recreated by `xcodegen generate`, while `app-ios/ShipHappens/Info
 ```bash
 ./gradlew :domain:jvmTest :data:jvmTest :source:api:jvmTest :source:ups:jvmTest \
           :source:usps:jvmTest :source:fedex:jvmTest :source:amazon:jvmTest \
-          :source:amzl:jvmTest :source:dhlecs:jvmTest :source:webview:jvmTest \
+          :source:amzl:jvmTest :source:dhlecs:jvmTest :source:swiftx:jvmTest \
+          :source:webview:jvmTest \
           :ui:testAndroidHostTest --console=plain
 ```
 
 Note `:ui`'s task is `testAndroidHostTest`, not `testDebugUnitTest` — the UI module's unit tests
-run on the Android-host test source set. Current suite: 509 tests across 11 modules (domain 32,
-data 99, api 2, ups 24, usps 27, fedex 33, amazon 55, amzl 20, dhlecs 26, webview 125, ui 66),
-all passing.
+run on the Android-host test source set. Current suite: 633 tests across 12 modules (domain 40,
+data 147, api 2, ups 30, usps 27, fedex 33, amazon 75, amzl 22, dhlecs 29, swiftx 13, webview 127,
+ui 88), all passing.
 
 ## Daily update
 
