@@ -96,13 +96,13 @@ class ParcelRepository(
     }
 
     /**
-     * Remembers the recipient's phone digits for this parcel, or forgets them when [digits] is
-     * null, then refreshes so the carrier is asked again with them. Returns the refresh's result.
+     * Asks the carrier again with the recipient's phone [digits] and keeps them on the parcel,
+     * saved in the same write as the answer they got. Until that answer lands the parcel still
+     * reads as it did, so stored digits next to `wantsPhoneLast4` always mean the carrier saw
+     * them and declined. A failed refresh keeps nothing. Returns the refresh's result.
      */
-    suspend fun setPhoneLast4(id: String, digits: String?): Boolean {
-        dao.setPhoneLast4(id, digits)
-        return refresh(id)
-    }
+    suspend fun submitPhoneLast4(id: String, digits: String): Boolean =
+        refreshRow(id, digits) is RefreshOutcome.Success
 
     suspend fun archive(id: String) = dao.archive(id, clock.now().toEpochMilliseconds())
     suspend fun restore(id: String) = dao.restore(id)
@@ -152,7 +152,13 @@ class ParcelRepository(
      * complete and replaces the stored rows outright — leaving replacement to whichever
      * carriers happened to survive dedup let stale twins linger.
      */
-    private suspend fun applyAndDiff(id: String, primary: TrackingSnapshot, secondary: TrackingSnapshot?, sourceId: String): ParcelChange? {
+    private suspend fun applyAndDiff(
+        id: String,
+        primary: TrackingSnapshot,
+        secondary: TrackingSnapshot?,
+        sourceId: String,
+        phoneLast4: String? = null,
+    ): ParcelChange? {
         val row = dao.getById(id) ?: return null
         val handoff = handoffFor(row.toDomain(), primary)
         val snapshot = if (handoff == null) primary else foldSecondary(row.toDomain(), primary, secondary, handoff)
@@ -179,6 +185,7 @@ class ParcelRepository(
             // A scrape that learned nothing can't say whether the carrier still wants digits.
             wantsPhoneLast4 = primary.wantsPhoneLast4 ||
                 (row.parcel.wantsPhoneLast4 && primary.status == TrackingStatus.UNKNOWN),
+            phoneLast4 = phoneLast4 ?: row.parcel.phoneLast4,
             sourceId = sourceId,
             lastRefreshedAt = clock.now().toEpochMilliseconds(),
         ).withHandoff(handoff)
@@ -247,7 +254,8 @@ class ParcelRepository(
         data class Failed(val reason: FailureReason, val sourceId: String?) : RefreshOutcome
     }
 
-    private suspend fun refreshRow(id: String): RefreshOutcome {
+    /** [phoneLast4] stands in for the parcel's stored digits, and is kept only if the refresh succeeds. */
+    private suspend fun refreshRow(id: String, phoneLast4: String? = null): RefreshOutcome {
         val row = dao.getById(id) ?: return RefreshOutcome.Failed(FailureReason.UNKNOWN, null)
         val parcel = row.toDomain()
         val source = registry.sourceFor(parcel) ?: return RefreshOutcome.NoSource
@@ -255,13 +263,13 @@ class ParcelRepository(
         try {
             // Guard against a misbehaving source implementation throwing instead of returning
             // SourceResult.Failure — see TrackingSource.track KDoc.
-            val result = runCatching { source.track(parcel.trackingNumber, parcel.carrier, parcel.phoneLast4) }
+            val result = runCatching { source.track(parcel.trackingNumber, parcel.carrier, phoneLast4 ?: parcel.phoneLast4) }
                 .getOrElse { SourceResult.Failure(FailureReason.UNKNOWN, it.message) }
             return when (result) {
                 is SourceResult.Failure -> RefreshOutcome.Failed(result.reason, source.descriptor.id)
                 is SourceResult.Success -> {
                     val secondary = handoffFor(parcel, result.value)?.let { trackSecondary(it) }
-                    RefreshOutcome.Success(applyAndDiff(id, result.value, secondary, source.descriptor.id), source.descriptor.id)
+                    RefreshOutcome.Success(applyAndDiff(id, result.value, secondary, source.descriptor.id, phoneLast4), source.descriptor.id)
                 }
             }
         } finally {

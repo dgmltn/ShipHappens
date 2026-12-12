@@ -86,7 +86,7 @@ class ParcelRepositoryTest {
         assertTrue(r.observeParcel(first.parcel.id).first()!!.wantsPhoneLast4)
 
         src.trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.OUT_FOR_DELIVERY))
-        assertTrue(r.setPhoneLast4(first.parcel.id, "4821"))
+        assertTrue(r.submitPhoneLast4(first.parcel.id, "4821"))
         val unlocked = r.observeParcel(first.parcel.id).first()!!
         assertEquals("4821", unlocked.phoneLast4)
         assertFalse(unlocked.wantsPhoneLast4)
@@ -95,6 +95,41 @@ class ParcelRepositoryTest {
         r.refresh(second.parcel.id)
         assertNull(src.trackedPhoneDigits.last())
         assertNull(r.observeParcel(second.parcel.id).first()!!.phoneLast4)
+    }
+
+    @Test fun submitted_digits_stay_unsaved_until_the_carrier_has_answered_them() = runTest {
+        val scope = CoroutineScope(coroutineContext + SupervisorJob())
+        lateinit var r: ParcelRepository
+        var seenWhileTracking: Parcel? = null
+        val src = object : TrackingSource {
+            override val descriptor = SourceDescriptor("u", "U")
+            override fun detectCarrier(trackingNumber: String) = WellKnownCarriers.UPS
+            override suspend fun track(trackingNumber: String, carrier: Carrier?, phoneLast4: String?): SourceResult<TrackingSnapshot> {
+                seenWhileTracking = r.observeParcels(archived = false).first().single()
+                return SourceResult.Success(TrackingSnapshot(TrackingStatus.IN_TRANSIT, wantsPhoneLast4 = true))
+            }
+        }
+        r = repo(scope, src)
+        settings.setSourceConfig("u", SourceConfig(enabled = true))
+        val added = r.addParcel("Keyboard", "1Z999AA10123456784", null) as AddResult.Added
+        r.refresh(added.parcel.id)
+        r.submitPhoneLast4(added.parcel.id, "0000")
+        assertNull(seenWhileTracking!!.phoneLast4)
+        assertEquals("0000", r.observeParcel(added.parcel.id).first()!!.phoneLast4)
+    }
+
+    @Test fun digits_from_a_failed_refresh_are_not_saved() = runTest {
+        val scope = CoroutineScope(coroutineContext + SupervisorJob())
+        val src = FakeSource("u", detects = WellKnownCarriers.UPS,
+            trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.IN_TRANSIT, wantsPhoneLast4 = true)))
+        val r = repo(scope, src)
+        settings.setSourceConfig("u", SourceConfig(enabled = true))
+        val added = r.addParcel("Keyboard", "1Z999AA10123456784", null) as AddResult.Added
+        r.refresh(added.parcel.id)
+        src.trackResult = SourceResult.Failure(FailureReason.NETWORK, "offline")
+        assertFalse(r.submitPhoneLast4(added.parcel.id, "4821"))
+        assertEquals("4821", src.trackedPhoneDigits.last())
+        assertNull(r.observeParcel(added.parcel.id).first()!!.phoneLast4)
     }
 
     @Test fun a_refresh_that_learned_nothing_keeps_the_wish_for_digits() = runTest {

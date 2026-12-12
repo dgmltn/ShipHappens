@@ -123,7 +123,7 @@ class DetailViewModel(
     }
 
     fun onSubmitPhoneLast4(digits: String) {
-        viewModelScope.launch { repository.setPhoneLast4(parcelId, digits) }
+        viewModelScope.launch { repository.submitPhoneLast4(parcelId, digits) }
     }
 
     private fun Parcel.toDetail(refreshing: Boolean, coords: Map<String, LatLng>): DetailUiState {

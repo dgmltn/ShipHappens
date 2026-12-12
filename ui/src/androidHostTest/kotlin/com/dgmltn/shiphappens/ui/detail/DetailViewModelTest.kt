@@ -139,16 +139,16 @@ class DetailViewModelTest {
         assertNull(awaitState { it.phoneDigits == null }.phoneDigits)
     }
 
-    @Test fun submitted_phone_digits_are_saved_on_the_parcel() = runTest {
+    @Test fun submitting_digits_never_reports_a_mismatch_the_carrier_did_not_give() = runTest {
+        // FedEx has no enabled source here, so the refresh never reaches a carrier.
         val p = base(TrackingStatus.OUT_FOR_DELIVERY, null).copy(wantsPhoneLast4 = true)
         val v = vm(p)
         db.parcelDao().upsertParcel(p.toEntity())
         awaitState { it.loaded }
         v.onSubmitPhoneLast4("4821")
         advanceUntilIdle()
-        withContext(Dispatchers.Default) {
-            withTimeout(10_000) { while (db.parcelDao().getById("p1")?.parcel?.phoneLast4 != "4821") kotlinx.coroutines.delay(20) }
-        }
+        assertNull(db.parcelDao().getById("p1")!!.parcel.phoneLast4)
+        assertEquals(PhoneDigitsUi("FedEx", rejected = false), awaitState { it.loaded }.phoneDigits)
     }
 
     @Test fun window_with_both_bounds_renders_a_range() = runTest {
