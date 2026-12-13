@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:TrackerPageResolver.kt$headline == null &amp;&amp; events.isEmpty() &amp;&amp; etaDate == null &amp;&amp; etaWindowText == null</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:EtaWindowParser.kt$val (h1, m1, mer1, h2, m2, mer2) = m.destructured</ID>
+    <ID>DestructuringDeclarationWithTooManyEntries:PageDates.kt$val (h, min, sec, ap) = m.destructured</ID>
+    <ID>EmptyFunctionBlock:WebScraper.kt$NoOpCookieJar${}</ID>
+    <ID>LongMethod:BridgeScripts.kt$BridgeScripts$fun extractionRunner(spec: WebProviderSpec, phoneLast4: String? = null): String</ID>
+    <ID>LongParameterList:SnapshotAssembler.kt$( vocabulary: StatusVocabulary, headline: String?, events: List&lt;TrackingEvent&gt; = emptyList(), etaDate: LocalDate? = null, etaWindow: EtaWindow? = null, etaWindowText: String? = null, location: String? = null, delayNote: String? = null, statusFallback: TrackingStatus? = null, )</ID>
+    <ID>LongParameterList:TrackerPageResolverTest.kt$TrackerPageResolverTest$( statusText: String? = null, pageText: String? = null, etaText: String? = null, locationText: String? = null, todayIso: String? = null, events: List&lt;DomRawEvent&gt; = emptyList(), )</ID>
+    <ID>LongParameterList:WebProviderSpec.kt$WebProviderSpec$( val carrier: Carrier, val cookieDomain: String, val trackingUrl: (trackingNumber: String) -&gt; String, val extractionJs: String, val login: LoginRecipe? = null, val apiUrlPatterns: List&lt;String&gt; = emptyList(), /** Carrier-specific bot-defense wordings, added on top of [DEFAULT_CHALLENGE_MARKERS]. */ val extraChallengeMarkers: List&lt;String&gt; = emptyList(), val parseApi: (url: String?, body: String) -&gt; TrackingSnapshot? = { _, _ -&gt; null }, /** * Whether an API body [parseApi] could not read is the carrier saying it doesn't know the * number (an in-band error on HTTP 200). True ends the scrape as NotFound at once instead of * waiting for a DOM fallback that may never say so. */ val apiNotFound: (body: String) -&gt; Boolean = { false }, /** * Quiescence delay between onPageFinished and the extraction run. The default suits pages that * render server-side or hydrate quickly; a heavy SPA that client-routes after load (fedex.com * takes ~10s to land on its tracking view) needs more, or the extractor reads an app shell and * reports an empty page. */ val settle: Duration = 3.seconds, /** * Turns a `page:'raw'` extraction's verbatim page text into an outcome, so status vocabulary * and card-selection rules live in unit-testable Kotlin instead of [extractionJs] (see * [DomRaw]). Returning null, or [PageOutcome.Empty], routes to Unparsed. */ val parseRaw: (DomRaw) -&gt; PageOutcome? = { null }, val sourceId: String = carrier.code, )</ID>
+    <ID>LongParameterList:WebSessions.kt$WebSessions$( webView: WebView, spec: WebProviderSpec, onPayload: (String) -&gt; Unit, onEvent: (PageEvent) -&gt; Unit, tracer: ScrapeTracer = NoOpScrapeTracer, phoneLast4: String? = null, )</ID>
+    <ID>MagicNumber:EtaWindowParser.kt$12</ID>
+    <ID>MagicNumber:EtaWindowParser.kt$59</ID>
+    <ID>MagicNumber:HeadlessWebViewScraper.kt$HeadlessWebViewScraper$1080</ID>
+    <ID>MagicNumber:HeadlessWebViewScraper.kt$HeadlessWebViewScraper$2000</ID>
+    <ID>MagicNumber:PageDates.kt$10</ID>
+    <ID>MagicNumber:PageDates.kt$100</ID>
+    <ID>MagicNumber:PageDates.kt$12</ID>
+    <ID>MagicNumber:PageDates.kt$2000</ID>
+    <ID>MagicNumber:PageDates.kt$45</ID>
+    <ID>MagicNumber:PageDates.kt$7</ID>
+    <ID>MatchingDeclarationName:EtaWindowParser.kt$EtaWindow</ID>
+    <ID>MaxLineLength:HeadlessWebViewScraper.kt$HeadlessWebViewScraper$fun completeWithPayloads()</ID>
+    <ID>MaxLineLength:HeadlessWebViewScraper.kt$HeadlessWebViewScraper$override suspend</ID>
+    <ID>MaxLineLength:PayloadRouterTest.kt$PayloadRouterTest$"""{"kind":"cards","cards":[{"head":"Arriving today","href":null,"stage":"Out for delivery"},{"head":"x"}]}"""</ID>
+    <ID>MaxLineLength:WebSourceTest.kt$"""{"kind":"dom","body":${kotlinx.serialization.json.Json.encodeToString(kotlinx.serialization.json.JsonPrimitive(body))}}"""</ID>
+    <ID>ReturnCount:EtaWindowParser.kt$fun parseEtaWindow(text: String?): EtaWindow?</ID>
+    <ID>ReturnCount:EtaWindowParser.kt$private fun time(hour: String, minute: String, meridiem: String): LocalTime?</ID>
+    <ID>ReturnCount:PageDates.kt$fun parseCompactDate(text: String?): LocalDate?</ID>
+    <ID>ReturnCount:PageDates.kt$fun parseDayWithoutYear(text: String?, today: LocalDate?): LocalDate?</ID>
+    <ID>ReturnCount:PageDates.kt$fun parseMonthNameDate(text: String?): LocalDate?</ID>
+    <ID>ReturnCount:PageDates.kt$fun parseNumericMdyDate(text: String?): LocalDate?</ID>
+    <ID>ReturnCount:PageDates.kt$fun parseTimeOfDay(text: String?): LocalTime?</ID>
+    <ID>ReturnCount:PageDates.kt$fun parseWeekdayName(text: String?, today: LocalDate?): LocalDate?</ID>
+    <ID>ReturnCount:PageEvents.kt$private fun DomRawEvent.instant(zone: TimeZone, today: LocalDate?): Instant?</ID>
+    <ID>ReturnCount:PayloadRouter.kt$PayloadRouter$fun route(payloadJson: String): RouteResult</ID>
+    <ID>ReturnCount:PayloadRouter.kt$fun isAllowedHopUrl(url: String, domain: String): Boolean</ID>
+    <ID>ReturnCount:TrackerPageResolver.kt$fun headlineThenNewestEvent( vocabulary: StatusVocabulary, headline: String?, events: List&lt;TrackingEvent&gt;, ): String?</ID>
+    <ID>ReturnCount:TrackerPageResolver.kt$fun resolveTrackerPage( raw: DomRaw, rules: TrackerPageRules, zone: TimeZone = TimeZone.currentSystemDefault(), ): PageOutcome?</ID>
+    <ID>ReturnCount:WebSource.kt$WebSource$override suspend fun track( trackingNumber: String, carrier: Carrier?, phoneLast4: String?, ): SourceResult&lt;TrackingSnapshot&gt;</ID>
+    <ID>TooManyFunctions:LoggingScrapeTracer.kt$LoggingScrapeTracer : ScrapeTracer</ID>
+    <ID>TooManyFunctions:PageDates.kt$com.dgmltn.shiphappens.source.webview.PageDates.kt</ID>
+    <ID>TooManyFunctions:ScrapeTracer.kt$ScrapeTracer</ID>
+    <ID>VariableNaming:StatusVocabularyTest.kt$StatusVocabularyTest$private val SHARED = StatusVocabulary()</ID>
+  </CurrentIssues>
+</SmellBaseline>

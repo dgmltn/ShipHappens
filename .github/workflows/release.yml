@@ -35,6 +35,9 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      - name: Check formatting and lint
+        run: ./gradlew ktfmtCheck detekt
+
       - name: Build the signed APK
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}

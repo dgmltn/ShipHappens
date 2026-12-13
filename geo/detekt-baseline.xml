@@ -1,0 +1,45 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:Projection.kt$fun placeRing(ring: FloatArray, bounds: GeoBounds): FloatArray?</ID>
+    <ID>InstanceOfCheckForException:BundledGeocoder.kt$BundledGeocoder$e is CancellationException</ID>
+    <ID>InstanceOfCheckForException:GeoAssets.kt$GeoAssets$e is CancellationException</ID>
+    <ID>LoopWithTooManyJumpStatements:Route.kt$for</ID>
+    <ID>MagicNumber:AndroidGeocoder.kt$AndroidGeocoder$33</ID>
+    <ID>MagicNumber:BinaryReader.kt$0xFF</ID>
+    <ID>MagicNumber:BinaryReader.kt$BinaryReader$0xFF</ID>
+    <ID>MagicNumber:BinaryReader.kt$BinaryReader$16</ID>
+    <ID>MagicNumber:BinaryReader.kt$BinaryReader$24</ID>
+    <ID>MagicNumber:BinaryReader.kt$BinaryReader$3</ID>
+    <ID>MagicNumber:BinaryReader.kt$BinaryReader$4</ID>
+    <ID>MagicNumber:BinaryReader.kt$BinaryReader$8</ID>
+    <ID>MagicNumber:CityChoice.kt$180.0</ID>
+    <ID>MagicNumber:CityChoice.kt$6371.0</ID>
+    <ID>MagicNumber:LatLng.kt$LatLng$180.0</ID>
+    <ID>MagicNumber:LatLng.kt$LatLng$90.0</ID>
+    <ID>MagicNumber:Projection.kt$0.2</ID>
+    <ID>MagicNumber:Projection.kt$180.0</ID>
+    <ID>MagicNumber:Projection.kt$360</ID>
+    <ID>MagicNumber:Projection.kt$360.0</ID>
+    <ID>MagicNumber:Projection.kt$6</ID>
+    <ID>MatchingDeclarationName:Route.kt$RouteStop</ID>
+    <ID>MatchingDeclarationName:TestEncoders.kt$BigEndianWriter</ID>
+    <ID>MaxLineLength:PlaceKey.kt$PlaceKey$"""\s+((REGIONAL )?PROCESSING AND DISTRIBUTION CENTER|NETWORK DISTRIBUTION CENTER|DISTRIBUTION CENTER|PROCESSING CENTER|P&amp;DC|ANNEX)$"""</ID>
+    <ID>ReturnCount:IosGeocoder.kt$IosGeocoder$private fun firstCoordinate(placemarks: List&lt;*&gt;?): GeoResult</ID>
+    <ID>ReturnCount:PlaceKey.kt$PlaceKey$fun normalize(raw: String?): String?</ID>
+    <ID>ReturnCount:PlacesTable.kt$PlacesTable$private fun ByteArray.startsWith(prefix: ByteArray): Boolean</ID>
+    <ID>ReturnCount:Projection.kt$fun placeRing(ring: FloatArray, bounds: GeoBounds): FloatArray?</ID>
+    <ID>SwallowedException:AndroidGeocoder.kt$AndroidGeocoder$e: IOException</ID>
+    <ID>SwallowedException:AndroidGeocoder.kt$AndroidGeocoder$e: IllegalArgumentException</ID>
+    <ID>TooGenericExceptionCaught:AndroidGeocoder.kt$AndroidGeocoder$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:BundledGeocoder.kt$BundledGeocoder$e: Throwable</ID>
+    <ID>TooGenericExceptionCaught:GeoAssets.kt$GeoAssets$e: Throwable</ID>
+    <ID>TopLevelPropertyNaming:Projection.kt$private const val GlobeSpan = 359.0</ID>
+    <ID>WildcardImport:AssetCodecTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:BundledGeocoderTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:GeoAssetsTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:ProjectionTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:RouteTest.kt$import kotlin.test.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MaxLineLength:UspsApiParserTest.kt$UspsApiParserTest$ {</ID>
+    <ID>MaxLineLength:UspsApiParserTest.kt$UspsApiParserTest$"""{"statusCategory":"In Transit","expectedDeliveryDate":"Wednesday, July 16, 2026","expectedDeliveryTime":"8:00pm"}"""</ID>
+    <ID>MaxLineLength:UspsVocabularyTest.kt$UspsVocabularyTest$"The timeframe provided is the estimated timeframe when the carrier will attempt to deliver your package."</ID>
+    <ID>ReturnCount:UspsApiParser.kt$UspsApiParser$fun parse(body: String): TrackingSnapshot?</ID>
+    <ID>ReturnCount:UspsApiParser.kt$UspsApiParser$private fun parseTimestamp(raw: String?, zone: TimeZone): Instant?</ID>
+  </CurrentIssues>
+</SmellBaseline>

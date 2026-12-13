@@ -1,0 +1,68 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:GeoRepository.kt$GeoRepository$private suspend fun resolveKeys( keys: List&lt;String&gt;, onCitiesChosen: (Map&lt;String, LatLng&gt;) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:ParcelRepository.kt$ParcelRepository$private suspend fun applyAndDiff( id: String, primary: TrackingSnapshot, secondary: TrackingSnapshot?, sourceId: String, phoneLast4: String? = null, ): ParcelChange?</ID>
+    <ID>CyclomaticComplexMethod:ParcelRepository.kt$ParcelRepository$suspend fun refreshAll( force: Boolean, onProgress: suspend (done: Int, total: Int) -&gt; Unit = { _, _ -&gt; }, ): RefreshSummary</ID>
+    <ID>EmptyFunctionBlock:DailyRefresh.kt$NoOpDailyRefreshScheduler${}</ID>
+    <ID>EmptyFunctionBlock:DailyRefresh.kt$NoOpStatusNotifier${}</ID>
+    <ID>FunctionOnlyReturningConstant:NotificationText.kt$NotificationText$fun runFailedTitle(): String</ID>
+    <ID>FunctionOnlyReturningConstant:NotificationText.kt$NotificationText$fun runProgressTitle(): String</ID>
+    <ID>FunctionOnlyReturningConstant:NotificationText.kt$NotificationText$fun runSummaryTitle(): String</ID>
+    <ID>LongMethod:ApplySnapshotTest.kt$ApplySnapshotTest$@Test fun a_primary_only_snapshot_on_a_handed_off_parcel_folds_in_the_stored_secondary_rows()</ID>
+    <ID>MagicNumber:SettingsRepository.kt$8</ID>
+    <ID>MagicNumber:SettingsRepository.kt$RefreshFrequency.FIFTEEN_MIN$15</ID>
+    <ID>MagicNumber:SettingsRepository.kt$RefreshFrequency.ONE_HOUR$60</ID>
+    <ID>MagicNumber:SnapshotMerge.kt$60_000</ID>
+    <ID>ReturnCount:ClipboardImportManager.kt$ClipboardImportManager$suspend fun checkClipboard()</ID>
+    <ID>ReturnCount:GeoRepository.kt$GeoRepository$private suspend fun home(): LatLng?</ID>
+    <ID>ReturnCount:ParcelRepository.kt$ParcelRepository$private suspend fun refreshRow(id: String, phoneLast4: String? = null): RefreshOutcome</ID>
+    <ID>ReturnCount:ParcelRepository.kt$ParcelRepository$suspend fun addParcel(name: String, trackingNumber: String, carrier: Carrier?): AddResult</ID>
+    <ID>TooGenericExceptionCaught:DailyRefreshWorker.kt$DailyRefreshWorker$t: Throwable</ID>
+    <ID>TooGenericExceptionCaught:GeoRepository.kt$GeoRepository$e: Exception</ID>
+    <ID>TooManyFunctions:NotificationText.kt$NotificationText</ID>
+    <ID>TooManyFunctions:ParcelDao.kt$ParcelDao</ID>
+    <ID>TooManyFunctions:ParcelRepository.kt$ParcelRepository</ID>
+    <ID>UseCheckOrError:ParcelRepositoryTest.kt$ThrowingSource$throw IllegalStateException("source exploded")</ID>
+    <ID>WildcardImport:ApplySnapshotTest.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:ApplySnapshotTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:ClipboardImportManagerTest.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:ClipboardImportManagerTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:DailyRefreshRunnerTest.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:DailyRefreshRunnerTest.kt$import com.dgmltn.shiphappens.source.api.*</ID>
+    <ID>WildcardImport:DailyRefreshRunnerTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:DataModule.kt$import com.dgmltn.shiphappens.data.*</ID>
+    <ID>WildcardImport:Entities.kt$import androidx.room3.*</ID>
+    <ID>WildcardImport:FakeSource.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:FakeSource.kt$import com.dgmltn.shiphappens.source.api.*</ID>
+    <ID>WildcardImport:GeoDao.kt$import androidx.room3.*</ID>
+    <ID>WildcardImport:GeoRepositoryTest.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:GeoRepositoryTest.kt$import com.dgmltn.shiphappens.geo.*</ID>
+    <ID>WildcardImport:GeoRepositoryTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:Mappers.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:NextRunTimeTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:NotificationTextTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:ParcelChangeTest.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:ParcelChangeTest.kt$import com.dgmltn.shiphappens.source.api.*</ID>
+    <ID>WildcardImport:ParcelChangeTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:ParcelDao.kt$import androidx.room3.*</ID>
+    <ID>WildcardImport:ParcelDaoTest.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:ParcelDaoTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:ParcelRepository.kt$import com.dgmltn.shiphappens.data.db.*</ID>
+    <ID>WildcardImport:ParcelRepository.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:ParcelRepository.kt$import com.dgmltn.shiphappens.source.api.*</ID>
+    <ID>WildcardImport:ParcelRepositoryTest.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:ParcelRepositoryTest.kt$import com.dgmltn.shiphappens.source.api.*</ID>
+    <ID>WildcardImport:ParcelRepositoryTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:PlatformDataModule.android.kt$import com.dgmltn.shiphappens.data.daily.*</ID>
+    <ID>WildcardImport:PlatformDataModule.ios.kt$import com.dgmltn.shiphappens.data.daily.*</ID>
+    <ID>WildcardImport:PlatformDataModule.jvm.kt$import com.dgmltn.shiphappens.data.daily.*</ID>
+    <ID>WildcardImport:SettingsRepositoryTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:SettingsRepositoryTest.kt$import kotlinx.coroutines.test.*</ID>
+    <ID>WildcardImport:SnapshotMergeTest.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:SourceRegistryTest.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:SourceRegistryTest.kt$import com.dgmltn.shiphappens.source.api.*</ID>
+    <ID>WildcardImport:SourceRegistryTest.kt$import kotlin.test.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

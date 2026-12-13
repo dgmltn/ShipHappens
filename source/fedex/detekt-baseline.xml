@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MaxLineLength:FedexPageLogicTest.kt$FedexPageLogicTest$"FedEx ® Tracking The tracking number you entered can't be found right now. Please check the number with the shipper or try again later."</ID>
+    <ID>MaxLineLength:FedexPageLogicTest.kt$FedexPageLogicTest$"FedEx ® Tracking We can’t find that tracking number. Please check with the shipper to make sure it’s the correct one."</ID>
+  </CurrentIssues>
+</SmellBaseline>

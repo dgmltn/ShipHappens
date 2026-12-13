@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MaxLineLength:AmzlApiParserTest.kt$AmzlApiParserTest$"""{"progressTracker": "{\"summary\": {\"status\": \"InTransit\", \"metadata\": {\"promisedDeliveryDate\": {\"date\": \"Aug 13, 2026, 3:00:00${nnbsp}AM\"}}}}"}"""</ID>
+    <ID>MaxLineLength:AmzlApiParserTest.kt$AmzlApiParserTest$"""{"progressTracker": "{\"summary\": {\"status\": \"InTransit\", \"metadata\": {}}}", "eventHistory": "{\"eventHistory\": [{\"eventCode\": \"ArrivedAtDeliveryStation\", \"eventTime\": \"Aug 11, 2026, 4:05:00 AM\", \"location\": {}}]}"}"""</ID>
+    <ID>ReturnCount:AmzlApiParser.kt$AmzlApiParser$fun parse(body: String): TrackingSnapshot?</ID>
+  </CurrentIssues>
+</SmellBaseline>

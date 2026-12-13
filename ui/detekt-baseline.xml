@@ -1,0 +1,389 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComposableParamOrder:DaysRing.kt$DaysRing</ID>
+    <ID>CyclomaticComplexMethod:DetailScreen.kt$@Composable fun DetailContent( state: DetailUiState, onBack: () -&gt; Unit = {}, onOpenWeb: () -&gt; Unit = {}, onRename: (String) -&gt; Unit = {}, onSubmitPhoneLast4: (String) -&gt; Unit = {}, )</ID>
+    <ID>CyclomaticComplexMethod:DetailViewModel.kt$DetailViewModel$private fun Parcel.toDetail(refreshing: Boolean, coords: Map&lt;String, LatLng&gt;): DetailUiState</ID>
+    <ID>EmptyFunctionBlock:StatusBarIcons.ios.kt${}</ID>
+    <ID>EmptyFunctionBlock:WebDetailViewModelTest.kt$WebDetailViewModelTest.FakeWebCookieJar${}</ID>
+    <ID>ForEachOnRange:DaysRing.kt$(0..8).reversed()</ID>
+    <ID>FunctionNaming:AppModulesTest.kt$AppModulesTest$@Test fun appModules_graph_resolves()</ID>
+    <ID>FunctionNaming:CalloutTopTest.kt$CalloutTopTest$@Test fun clamps_when_neither_side_fits()</ID>
+    <ID>FunctionNaming:CalloutTopTest.kt$CalloutTopTest$@Test fun flips_below_when_above_would_clip()</ID>
+    <ID>FunctionNaming:CalloutTopTest.kt$CalloutTopTest$@Test fun sits_above_the_stop_when_it_fits()</ID>
+    <ID>FunctionNaming:DeepLinkTest.kt$DeepLinkTest$@Test fun parcel_uri_parses()</ID>
+    <ID>FunctionNaming:DeepLinkTest.kt$DeepLinkTest$@Test fun signin_uri_parses()</ID>
+    <ID>FunctionNaming:DeepLinkTest.kt$DeepLinkTest$@Test fun unknown_host_null_and_blank_are_ignored()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun a_24_hour_device_gets_24_hour_windows()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun a_24_hour_device_gets_a_24_hour_delivery_stamp()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun a_delayed_exception_still_reads_as_an_exception()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun a_delayed_parcel_keeps_its_eta_headline_and_shows_the_reason()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun a_handed_off_parcel_shows_the_label_and_the_second_number()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun an_unclassified_scan_follows_the_last_classified_one()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun an_undelayed_parcel_has_no_delay_note()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun arrives_tomorrow_headline_and_window()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun arriving_today_and_in_n_days()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun arriving_today_with_a_cutoff_names_it_in_the_headline()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun arriving_today_with_a_window_names_it_in_the_headline()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun asks_for_phone_digits_only_while_the_carrier_wants_them()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun delivered_shows_delivered_window_and_full_timeline()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun delivered_window_shows_actual_delivery_time_from_event()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun in_transit_without_eta_shows_status_not_waiting()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun never_refreshed_unknown_still_waits()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun no_locations_means_no_route()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun rename_updates_the_header_name()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun route_description_abbreviates_long_trails()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun route_fills_in_as_places_resolve()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun scans_sit_under_their_step_oldest_first_with_verb_city_and_day()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun secondary_scans_carry_a_carrier_tag_only_when_the_parcel_has_a_handoff()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun submitting_digits_never_reports_a_mismatch_the_carrier_did_not_give()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun timeline_marks_done_current_todo()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun web_button_shows_only_for_web_capable_carrier()</ID>
+    <ID>FunctionNaming:DetailViewModelTest.kt$DetailViewModelTest$@Test fun window_with_both_bounds_renders_a_range()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun a_delayed_card_flags_the_delay_without_losing_the_stage()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun a_handed_off_parcel_keeps_its_own_carriers_name_on_the_list()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun an_undelayed_card_is_not_flagged()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun archive_available_for_non_delivered_package()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun archive_shows_undo_toast_and_undo_restores()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun archived_tab_shows_correct_header_and_empty_texts()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun arriving_today_with_a_window_names_it_like_the_detail_header()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun card_flags_refreshing_while_refresh_in_flight()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun card_flags_sourceless_until_its_source_is_enabled()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun cards_show_ring_days_and_status()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun clipboard_pending_import_accept_flow()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun delete_commits_even_if_the_screen_is_left_before_the_toast_expires()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun delete_removes_immediately_and_undo_reinserts_it()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun delete_without_undo_removes_parcel_after_grace_period()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun manual_add_clears_card_as_soon_as_row_appears_not_after_first_refresh()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun manual_add_validates_then_adds()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun manual_picker_effective_carrier_follows_pick_then_detection()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun out_for_delivery_shows_step_label_and_is_urgent()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun restore_shows_undo_toast_and_undo_rearchives()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun status_falls_back_to_events_when_status_unknown_matching_detail()</ID>
+    <ID>FunctionNaming:ListViewModelTest.kt$ListViewModelTest$@Test fun unrefreshed_parcel_hides_ring_and_waits_for_first_update()</ID>
+    <ID>FunctionNaming:MainViewController.kt$fun MainViewController(): UIViewController</ID>
+    <ID>FunctionNaming:NextUpdateToastTest.kt$NextUpdateToastTest$@Test fun a_24_hour_device_gets_a_24_hour_toast()</ID>
+    <ID>FunctionNaming:NextUpdateToastTest.kt$NextUpdateToastTest$@Test fun a_time_already_past_today_reads_tomorrow_at()</ID>
+    <ID>FunctionNaming:NextUpdateToastTest.kt$NextUpdateToastTest$@Test fun hours_round_to_nearest()</ID>
+    <ID>FunctionNaming:NextUpdateToastTest.kt$NextUpdateToastTest$@Test fun later_today_reads_in_hours()</ID>
+    <ID>FunctionNaming:NextUpdateToastTest.kt$NextUpdateToastTest$@Test fun under_an_hour_reads_in_minutes()</ID>
+    <ID>FunctionNaming:RouteHitTestTest.kt$RouteHitTestTest$@Test fun callout_truncates_with_more_count()</ID>
+    <ID>FunctionNaming:RouteHitTestTest.kt$RouteHitTestTest$@Test fun callout_without_overflow_has_no_more_line()</ID>
+    <ID>FunctionNaming:RouteHitTestTest.kt$RouteHitTestTest$@Test fun empty_points_is_null()</ID>
+    <ID>FunctionNaming:RouteHitTestTest.kt$RouteHitTestTest$@Test fun nearest_within_radius_wins()</ID>
+    <ID>FunctionNaming:RouteHitTestTest.kt$RouteHitTestTest$@Test fun nothing_within_radius_is_null()</ID>
+    <ID>FunctionNaming:RouteHitTestTest.kt$RouteHitTestTest$@Test fun selection_resets_when_stops_change()</ID>
+    <ID>FunctionNaming:RouteHitTestTest.kt$RouteHitTestTest$@Test fun tapping_selected_stop_or_empty_space_dismisses()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun a_12_hour_device_reports_a_12_hour_clock()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun carrier_cards_follow_the_well_known_order_not_registration_order()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun changing_the_time_while_disabled_does_not_schedule()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun changing_the_time_while_enabled_flashes_the_next_update_toast()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun changing_the_time_while_enabled_reschedules()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun disabling_cancels()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun enabling_daily_update_with_permission_persists_and_schedules()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun enabling_without_permission_changes_nothing_and_flags_blocked()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun sources_default_disabled()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun sync_settings_roundtrip()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun the_device_clock_convention_reaches_the_state()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun toggling_an_unimplemented_source_shows_coming_soon()</ID>
+    <ID>FunctionNaming:SettingsViewModelTest.kt$SettingsViewModelTest$@Test fun ups_card_is_web_capable_and_sign_out_clears_flag()</ID>
+    <ID>FunctionNaming:SwipeReleaseTargetTest.kt$SwipeReleaseTargetTest$@Test fun `released at or past threshold exits toward the swiped edge`()</ID>
+    <ID>FunctionNaming:SwipeReleaseTargetTest.kt$SwipeReleaseTargetTest$@Test fun `released under threshold springs back to rest`()</ID>
+    <ID>FunctionNaming:SwipeReleaseTargetTest.kt$SwipeReleaseTargetTest$@Test fun `unmeasured row can never exit`()</ID>
+    <ID>FunctionNaming:WebDetailViewModelTest.kt$WebDetailViewModelTest$@Test fun logged_in_event_flushes_cookies_and_persists_flag()</ID>
+    <ID>FunctionNaming:WebDetailViewModelTest.kt$WebDetailViewModelTest$@Test fun non_tracking_payload_changes_nothing()</ID>
+    <ID>FunctionNaming:WebDetailViewModelTest.kt$WebDetailViewModelTest$@Test fun page_loading_tracks_started_and_finished_events()</ID>
+    <ID>FunctionNaming:WebDetailViewModelTest.kt$WebDetailViewModelTest$@Test fun state_exposes_ups_tracking_url_and_spec()</ID>
+    <ID>FunctionNaming:WebDetailViewModelTest.kt$WebDetailViewModelTest$@Test fun tracking_payload_is_applied_to_repository()</ID>
+    <ID>FunctionNaming:WebLoginViewModelTest.kt$WebLoginViewModelTest$@Test fun logged_in_event_persists_flag_and_completes()</ID>
+    <ID>FunctionNaming:WebLoginViewModelTest.kt$WebLoginViewModelTest$@Test fun logged_out_event_is_ignored()</ID>
+    <ID>FunctionNaming:WebLoginViewModelTest.kt$WebLoginViewModelTest$@Test fun state_exposes_login_url()</ID>
+    <ID>LambdaParameterInRestartableEffect:App.kt$onDeepLinkHandled</ID>
+    <ID>LambdaParameterInRestartableEffect:WebLoginScreen.kt$onBack</ID>
+    <ID>LongMethod:DetailViewModel.kt$DetailViewModel$private fun Parcel.toDetail(refreshing: Boolean, coords: Map&lt;String, LatLng&gt;): DetailUiState</ID>
+    <ID>LongParameterList:ListViewModel.kt$ListViewModel$( private val repository: ParcelRepository, private val clipboard: ClipboardImportManager, private val coordinator: RefreshCoordinator, private val clock: AppClock, private val registry: SourceRegistry, settingsRepository: SettingsRepository, private val timeFormat: TimeFormat, )</ID>
+    <ID>LongParameterList:SettingsViewModel.kt$SettingsViewModel$( private val registry: SourceRegistry, private val settings: SettingsRepository, private val repository: ParcelRepository, private val cookieJar: WebCookieJar, private val scheduler: DailyRefreshScheduler, private val clock: AppClock, private val timeFormat: TimeFormat, )</ID>
+    <ID>LoopWithTooManyJumpStatements:RouteMap.kt$for</ID>
+    <ID>MagicNumber:AppModulesTest.kt$AppModulesTest$7</ID>
+    <ID>MagicNumber:CalloutTopTest.kt$CalloutTopTest$32</ID>
+    <ID>MagicNumber:CalloutTopTest.kt$CalloutTopTest$40</ID>
+    <ID>MagicNumber:CalloutTopTest.kt$CalloutTopTest$6</ID>
+    <ID>MagicNumber:DaysRing.kt$12</ID>
+    <ID>MagicNumber:DaysRing.kt$360f</ID>
+    <ID>MagicNumber:DaysRing.kt$7</ID>
+    <ID>MagicNumber:DaysRing.kt$8</ID>
+    <ID>MagicNumber:DaysRing.kt$90f</ID>
+    <ID>MagicNumber:DelayIndicators.kt$0.38f</ID>
+    <ID>MagicNumber:DelayIndicators.kt$0.62f</ID>
+    <ID>MagicNumber:DelayIndicators.kt$0.79f</ID>
+    <ID>MagicNumber:DetailScreen.kt$0xFFB4AFA5</ID>
+    <ID>MagicNumber:DetailScreen.kt$0xFFEEECE6</ID>
+    <ID>MagicNumber:DetailViewModel.kt$5</ID>
+    <ID>MagicNumber:DetailViewModel.kt$DetailViewModel$4</ID>
+    <ID>MagicNumber:DetailViewModel.kt$DetailViewModel$5_000</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$10</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$11</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$12</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$121.49</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$122.27</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$14</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$15</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$16</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$17</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$1_752_000_000</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$1_752_000_000_000</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$1_752_100_000_000</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$1_752_148_800_000</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$2026</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$21</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$3</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$3600</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$37.55</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$38.58</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$4</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$45</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$5</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$7</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$7200</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest$8</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest.FixedClock$10</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest.FixedClock$1_752_148_800_000</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest.FixedClock$2026</ID>
+    <ID>MagicNumber:DetailViewModelTest.kt$DetailViewModelTest.FixedClock$7</ID>
+    <ID>MagicNumber:ListScreen.kt$0.25f</ID>
+    <ID>MagicNumber:ListScreen.kt$0.3</ID>
+    <ID>MagicNumber:ListScreen.kt$0.5f</ID>
+    <ID>MagicNumber:ListScreen.kt$0.75f</ID>
+    <ID>MagicNumber:ListScreen.kt$0xFFC3BDB1</ID>
+    <ID>MagicNumber:ListScreen.kt$0xFFCFC9BE</ID>
+    <ID>MagicNumber:ListScreen.kt$0xFFD8D3CA</ID>
+    <ID>MagicNumber:ListScreen.kt$0xFFEDEBE4</ID>
+    <ID>MagicNumber:ListScreen.kt$4</ID>
+    <ID>MagicNumber:ListScreen.kt$5</ID>
+    <ID>MagicNumber:ListScreen.kt$6</ID>
+    <ID>MagicNumber:ListScreen.kt$7</ID>
+    <ID>MagicNumber:ListViewModel.kt$ListViewModel$5_000</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$FakeSource$12</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$FakeSource$2026</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$FakeSource$7</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$FixedClock$10</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$FixedClock$1_752_148_800_000</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$FixedClock$2026</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$FixedClock$7</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$ListViewModelTest$0.001f</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$ListViewModelTest$10</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$ListViewModelTest$12</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$ListViewModelTest$16</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$ListViewModelTest$1_752_000_000_000</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$ListViewModelTest$2026</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$ListViewModelTest$45</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$ListViewModelTest$4f</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$ListViewModelTest$50</ID>
+    <ID>MagicNumber:ListViewModelTest.kt$ListViewModelTest$7</ID>
+    <ID>MagicNumber:NextUpdateToast.kt$NextUpdateToast$30</ID>
+    <ID>MagicNumber:NextUpdateToast.kt$NextUpdateToast$60</ID>
+    <ID>MagicNumber:NextUpdateToastTest.kt$NextUpdateToastTest$12</ID>
+    <ID>MagicNumber:NextUpdateToastTest.kt$NextUpdateToastTest$13</ID>
+    <ID>MagicNumber:NextUpdateToastTest.kt$NextUpdateToastTest$14</ID>
+    <ID>MagicNumber:NextUpdateToastTest.kt$NextUpdateToastTest$15</ID>
+    <ID>MagicNumber:NextUpdateToastTest.kt$NextUpdateToastTest$29</ID>
+    <ID>MagicNumber:NextUpdateToastTest.kt$NextUpdateToastTest$31</ID>
+    <ID>MagicNumber:NextUpdateToastTest.kt$NextUpdateToastTest$45</ID>
+    <ID>MagicNumber:NextUpdateToastTest.kt$NextUpdateToastTest$7</ID>
+    <ID>MagicNumber:ProhibitionIcon.kt$0.7071f</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$100f</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$104f</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$105f</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$10f</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$24f</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$4</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$5</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$50f</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$52f</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$53f</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$6</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$60f</ID>
+    <ID>MagicNumber:RouteHitTestTest.kt$RouteHitTestTest$90f</ID>
+    <ID>MagicNumber:RouteMap.kt$.2f</ID>
+    <ID>MagicNumber:RouteMap.kt$.8f</ID>
+    <ID>MagicNumber:RouteMap.kt$.9f</ID>
+    <ID>MagicNumber:RouteMap.kt$0xFF2F6FED</ID>
+    <ID>MagicNumber:RouteMap.kt$0xFFE1DED5</ID>
+    <ID>MagicNumber:RouteMap.kt$0xFFEEECE6</ID>
+    <ID>MagicNumber:RouteMap.kt$1.1f</ID>
+    <ID>MagicNumber:RouteMap.kt$114.06</ID>
+    <ID>MagicNumber:RouteMap.kt$117.35</ID>
+    <ID>MagicNumber:RouteMap.kt$121.49</ID>
+    <ID>MagicNumber:RouteMap.kt$122.27</ID>
+    <ID>MagicNumber:RouteMap.kt$122.41</ID>
+    <ID>MagicNumber:RouteMap.kt$150.0</ID>
+    <ID>MagicNumber:RouteMap.kt$22.54</ID>
+    <ID>MagicNumber:RouteMap.kt$33.16</ID>
+    <ID>MagicNumber:RouteMap.kt$37.55</ID>
+    <ID>MagicNumber:RouteMap.kt$37.65</ID>
+    <ID>MagicNumber:RouteMap.kt$38.17</ID>
+    <ID>MagicNumber:RouteMap.kt$38.58</ID>
+    <ID>MagicNumber:RouteMap.kt$6</ID>
+    <ID>MagicNumber:RouteMap.kt$61.17</ID>
+    <ID>MagicNumber:RouteMap.kt$85.74</ID>
+    <ID>MagicNumber:SettingsScreen.kt$0xFF6B665C</ID>
+    <ID>MagicNumber:SettingsScreen.kt$8</ID>
+    <ID>MagicNumber:SettingsViewModel.kt$SettingsViewModel$2_600</ID>
+    <ID>MagicNumber:SettingsViewModel.kt$SettingsViewModel$5_000</ID>
+    <ID>MagicNumber:SettingsViewModelTest.kt$SettingsViewModelTest$10_000</ID>
+    <ID>MagicNumber:SettingsViewModelTest.kt$SettingsViewModelTest$3</ID>
+    <ID>MagicNumber:SettingsViewModelTest.kt$SettingsViewModelTest$30</ID>
+    <ID>MagicNumber:SettingsViewModelTest.kt$SettingsViewModelTest$6</ID>
+    <ID>MagicNumber:SettingsViewModelTest.kt$SettingsViewModelTest$8</ID>
+    <ID>MagicNumber:SettingsViewModelTest.kt$SettingsViewModelTest.FixedClock$10</ID>
+    <ID>MagicNumber:SettingsViewModelTest.kt$SettingsViewModelTest.FixedClock$1_752_148_800_000</ID>
+    <ID>MagicNumber:SettingsViewModelTest.kt$SettingsViewModelTest.FixedClock$2026</ID>
+    <ID>MagicNumber:SettingsViewModelTest.kt$SettingsViewModelTest.FixedClock$7</ID>
+    <ID>MagicNumber:StatusBarIcons.kt$0.5f</ID>
+    <ID>MagicNumber:SwipeReleaseTargetTest.kt$SwipeReleaseTargetTest$100f</ID>
+    <ID>MagicNumber:SwipeReleaseTargetTest.kt$SwipeReleaseTargetTest$400f</ID>
+    <ID>MagicNumber:Toast.kt$0xFFF2A15A</ID>
+    <ID>MagicNumber:WebDetailViewModel.kt$WebDetailViewModel$5_000</ID>
+    <ID>MagicNumber:WebDetailViewModelTest.kt$WebDetailViewModelTest$10_000</ID>
+    <ID>MagicNumber:WebDetailViewModelTest.kt$WebDetailViewModelTest$250</ID>
+    <ID>MagicNumber:WebDetailViewModelTest.kt$WebDetailViewModelTest.FixedClock$12</ID>
+    <ID>MagicNumber:WebDetailViewModelTest.kt$WebDetailViewModelTest.FixedClock$1_752_300_000_000</ID>
+    <ID>MagicNumber:WebDetailViewModelTest.kt$WebDetailViewModelTest.FixedClock$2026</ID>
+    <ID>MagicNumber:WebDetailViewModelTest.kt$WebDetailViewModelTest.FixedClock$7</ID>
+    <ID>MagicNumber:WebLoginViewModel.kt$WebLoginViewModel$5_000</ID>
+    <ID>MagicNumber:WebLoginViewModelTest.kt$WebLoginViewModelTest$10_000</ID>
+    <ID>MagicNumber:WebLoginViewModelTest.kt$WebLoginViewModelTest$250</ID>
+    <ID>MatchingDeclarationName:NotificationPermission.kt$NotificationPermissionController</ID>
+    <ID>MaxLineLength:AppModulesTest.kt$AppModulesTest$single&lt;com.dgmltn.shiphappens.source.webview.WebCookieJar&gt; { com.dgmltn.shiphappens.source.webview.NoOpCookieJar }</ID>
+    <ID>MaxLineLength:AppModulesTest.kt$AppModulesTest$single&lt;com.dgmltn.shiphappens.source.webview.debug.ScrapeTracer&gt; { com.dgmltn.shiphappens.source.webview.debug.NoOpScrapeTracer }</ID>
+    <ID>MaxLineLength:CalloutTopTest.kt$CalloutTopTest$@Test fun clamps_when_neither_side_fits()</ID>
+    <ID>MaxLineLength:CalloutTopTest.kt$CalloutTopTest$@Test fun flips_below_when_above_would_clip()</ID>
+    <ID>MaxLineLength:CalloutTopTest.kt$CalloutTopTest$@Test fun sits_above_the_stop_when_it_fits()</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$TrackingEvent(Instant.parse("2026-10-22T18:00:00Z"), "Arrived at USPS Regional Facility", "San Francisco, CA", TrackingStatus.IN_TRANSIT)</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$TrackingEvent(Instant.parse("2026-10-23T02:00:00Z"), "Departed USPS Regional Facility", "San Francisco, CA", TrackingStatus.IN_TRANSIT)</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$TrackingEvent(Instant.parse("2026-10-23T09:00:00Z"), "Arrived at USPS Regional Facility", "San Diego, CA", TrackingStatus.IN_TRANSIT)</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$assertEquals(PhoneDigitsUi("FedEx", rejected = true), awaitState { it.phoneDigits?.rejected == true }.phoneDigits)</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$assertEquals(listOf("Arrived San Francisco, CA · Thu, Oct 22", "Departed San Francisco, CA · Fri, Oct 23", "Arrived San Diego, CA · Fri, Oct 23"), rows[2].map { it.text })</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$assertEquals(listOf("Departed FedEx location", "Arrived at FedEx location"), route.stops[1].events.map { it.description })</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$assertEquals(listOf("In transit, Reno, NV · Thu, Oct 22", "Weather delay, Reno, NV · Thu, Oct 22"), rows[2].map { it.text })</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$assertEquals(listOf(StepState.DONE, StepState.DONE, StepState.CURRENT, StepState.TODO, StepState.TODO), t.map { it.state })</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$val delivered = TrackingEvent(Instant.parse("2026-07-08T19:14:00Z"), "Delivered", "Front porch", TrackingStatus.DELIVERED)</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$val delivered = TrackingEvent(deliveredAt, "Delivered, Front Door/Porch", "CARLSBAD, CA 92009", TrackingStatus.DELIVERED)</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$val ev = TrackingEvent(Instant.fromEpochMilliseconds(1_752_000_000_000), "In transit", "Memphis, TN", TrackingStatus.IN_TRANSIT)</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$val ev = TrackingEvent(Instant.parse("2026-10-23T10:00:00Z"), "Out for delivery", "Vista, US", TrackingStatus.OUT_FOR_DELIVERY, carrierCode = "amzl")</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$val registry = SourceRegistry(listOf(com.dgmltn.shiphappens.source.webview.WebSource(com.dgmltn.shiphappens.source.ups.UpsWebSpec, com.dgmltn.shiphappens.source.webview.NoWebScraper)), settings)</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$val s = awaitState { it.loaded &amp;&amp; it.timeline.size == 5 &amp;&amp; it.timeline[2].time?.endsWith("latest update") == true }</ID>
+    <ID>MaxLineLength:DetailViewModelTest.kt$DetailViewModelTest$val settings = SettingsRepository(PreferenceDataStoreFactory.createWithPath(scope = backgroundScope) { "$dir/s.preferences_pb".toPath() })</ID>
+    <ID>MaxLineLength:ListViewModelTest.kt$FakeSource$override suspend</ID>
+    <ID>MaxLineLength:ListViewModelTest.kt$ListViewModelTest$assertEquals(listOf(null, "ups", "usps", "fedex", "amazon", "amzl", "dhlecs", "swiftx"), options.manualAdd.options.map { it.code })</ID>
+    <ID>MaxLineLength:ListViewModelTest.kt$ListViewModelTest$events = listOf(TrackingEvent(Instant.fromEpochMilliseconds(1_752_000_000_000), "On vehicle", status = TrackingStatus.OUT_FOR_DELIVERY))</ID>
+    <ID>MaxLineLength:ListViewModelTest.kt$ListViewModelTest$settings = SettingsRepository(PreferenceDataStoreFactory.createWithPath(scope = backgroundScope) { "$dir/s.preferences_pb".toPath() })</ID>
+    <ID>MaxLineLength:ListViewModelTest.kt$ListViewModelTest$status = TrackingStatus.IN_TRANSIT</ID>
+    <ID>MaxLineLength:ListViewModelTest.kt$ListViewModelTest$val</ID>
+    <ID>MaxLineLength:PhoneDigitsCard.kt$"$carrierName shows this package's full history and route once you enter the last 4 digits of the recipient's phone number."</ID>
+    <ID>MaxLineLength:SettingsScreen.kt$"Signing in to a carrier is stored on this device only and used to fetch live tracking status from that carrier's website."</ID>
+    <ID>MaxLineLength:SettingsViewModelTest.kt$SettingsViewModelTest$private suspend</ID>
+    <ID>MaxLineLength:SettingsViewModelTest.kt$SettingsViewModelTest$settings = SettingsRepository(PreferenceDataStoreFactory.createWithPath(scope = backgroundScope) { "$dir/s.preferences_pb".toPath() })</ID>
+    <ID>MaxLineLength:SettingsViewModelTest.kt$SettingsViewModelTest$sources: List&lt;TrackingSource&gt; = listOf(WebSource(UpsWebSpec, NoWebScraper), WebSource(UspsWebSpec, NoWebScraper), WebSource(AmazonWebSpec, NoWebScraper))</ID>
+    <ID>MaxLineLength:SettingsViewModelTest.kt$SettingsViewModelTest$val vm = vm(sources = listOf(WebSource(AmazonWebSpec, NoWebScraper), WebSource(UspsWebSpec, NoWebScraper), WebSource(UpsWebSpec, NoWebScraper)))</ID>
+    <ID>MaxLineLength:WebDetailViewModelTest.kt$WebDetailViewModelTest$"""{"kind":"api","url":"https://www.ups.com/track/api/Track/GetStatus","body":"{\"trackDetails\":[{\"packageStatusType\":\"O\",\"shipmentProgressActivities\":[{\"date\":\"07/12/2026\",\"time\":\"9:00 AM\",\"location\":\"Memphis, TN\",\"activityScan\":\"Out for Delivery\"}]}]}"}"""</ID>
+    <ID>MaxLineLength:WebDetailViewModelTest.kt$WebDetailViewModelTest$assertEquals(TrackingStatus.UNKNOWN, assertNotNull(db.parcelDao().getById("p1")).parcel.status.let { TrackingStatus.valueOf(it) })</ID>
+    <ID>MaxLineLength:WebDetailViewModelTest.kt$WebDetailViewModelTest$settings = SettingsRepository(PreferenceDataStoreFactory.createWithPath(scope = backgroundScope) { "$dir/s.preferences_pb".toPath() })</ID>
+    <ID>MaxLineLength:WebDetailViewModelTest.kt$WebDetailViewModelTest$withTimeout(10_000) { settings.settings.first { it.sourceConfigs["ups"]?.values?.get("loggedIn") == "true" } }</ID>
+    <ID>MaxLineLength:WebLoginViewModelTest.kt$WebLoginViewModelTest$settings = SettingsRepository(PreferenceDataStoreFactory.createWithPath(scope = backgroundScope) { "$dir/s.preferences_pb".toPath() })</ID>
+    <ID>MaxLineLength:WebLoginViewModelTest.kt$WebLoginViewModelTest$withTimeout(10_000) { settings.settings.first { it.sourceConfigs["ups"]?.values?.get("loggedIn") == "true" } }</ID>
+    <ID>ModifierClickableOrder:SettingsScreen.kt$clickable { picking = true }</ID>
+    <ID>ModifierMissing:DetailScreen.kt$DetailContent</ID>
+    <ID>ModifierMissing:ListScreen.kt$ListContent</ID>
+    <ID>ModifierMissing:SettingsScreen.kt$SettingsContent</ID>
+    <ID>ModifierMissing:WebDetailScreen.kt$WebDetailHeader</ID>
+    <ID>ModifierMissing:WebDetailScreen.kt$WebDetailScreen</ID>
+    <ID>ModifierMissing:WebLoginScreen.kt$WebLoginScreen</ID>
+    <ID>ParameterNaming:App.kt$onDeepLinkHandled</ID>
+    <ID>ParameterNaming:SettingsScreen.kt$onEnabled</ID>
+    <ID>ReturnCount:DeepLink.kt$fun parseDeepLink(uri: String?): DeepLink?</ID>
+    <ID>ReturnCount:RouteMap.kt$private fun routeGeometry(stops: List&lt;StopUi&gt;, size: IntSize): RouteGeometry?</ID>
+    <ID>ReturnCount:WebDetailViewModel.kt$WebDetailViewModel$fun onEvent(event: PageEvent): Job?</ID>
+    <ID>ReturnCount:WebDetailViewModel.kt$WebDetailViewModel$fun onPayload(json: String): Job?</ID>
+    <ID>TooManyFunctions:DetailScreen.kt$com.dgmltn.shiphappens.ui.detail.DetailScreen.kt</ID>
+    <ID>TooManyFunctions:DetailViewModelTest.kt$DetailViewModelTest</ID>
+    <ID>TooManyFunctions:ListScreen.kt$com.dgmltn.shiphappens.ui.list.ListScreen.kt</ID>
+    <ID>TooManyFunctions:ListViewModel.kt$ListViewModel : ViewModel</ID>
+    <ID>TooManyFunctions:ListViewModelTest.kt$ListViewModelTest</ID>
+    <ID>TooManyFunctions:RouteMap.kt$com.dgmltn.shiphappens.ui.detail.RouteMap.kt</ID>
+    <ID>TooManyFunctions:SettingsViewModelTest.kt$SettingsViewModelTest</ID>
+    <ID>UnusedPrivateMember:DaysRing.kt$@Preview @Composable private fun Preview_DaysRing()</ID>
+    <ID>UnusedPrivateMember:DelayIndicators.kt$@Preview @Composable private fun Preview_DelayIcon()</ID>
+    <ID>UnusedPrivateMember:DelayIndicators.kt$@Preview @Composable private fun Preview_DelayNote_HeadingOnly()</ID>
+    <ID>UnusedPrivateMember:DelayIndicators.kt$@Preview @Composable private fun Preview_DelayNote_WithReason()</ID>
+    <ID>UnusedPrivateMember:DetailScreen.kt$@Preview @Composable private fun Preview_DetailContent_Delayed()</ID>
+    <ID>UnusedPrivateMember:DetailScreen.kt$@Preview @Composable private fun Preview_DetailContent_Delivered()</ID>
+    <ID>UnusedPrivateMember:DetailScreen.kt$@Preview @Composable private fun Preview_DetailContent_Handoff()</ID>
+    <ID>UnusedPrivateMember:DetailScreen.kt$@Preview @Composable private fun Preview_DetailContent_InTransit()</ID>
+    <ID>UnusedPrivateMember:DetailScreen.kt$@Preview @Composable private fun Preview_DetailContent_Refreshing()</ID>
+    <ID>UnusedPrivateMember:DetailScreen.kt$@Preview @Composable private fun Preview_DetailContent_WantsPhoneDigits()</ID>
+    <ID>UnusedPrivateMember:DetailScreen.kt$@Preview @Composable private fun Preview_EditableTitle_Idle()</ID>
+    <ID>UnusedPrivateMember:DetailScreen.kt$@Preview @Composable private fun Preview_EditableTitle_UnnamedPlaceholder()</ID>
+    <ID>UnusedPrivateMember:DetailScreen.kt$@Preview @Composable private fun Preview_TitleField_Editing()</ID>
+    <ID>UnusedPrivateMember:ListScreen.kt$@Preview @Composable private fun Preview_ListContent_ArchivedTab()</ID>
+    <ID>UnusedPrivateMember:ListScreen.kt$@Preview @Composable private fun Preview_ListContent_Delayed()</ID>
+    <ID>UnusedPrivateMember:ListScreen.kt$@Preview @Composable private fun Preview_ListContent_Delivered()</ID>
+    <ID>UnusedPrivateMember:ListScreen.kt$@Preview @Composable private fun Preview_ListContent_Empty()</ID>
+    <ID>UnusedPrivateMember:ListScreen.kt$@Preview @Composable private fun Preview_ListContent_PendingImport()</ID>
+    <ID>UnusedPrivateMember:ListScreen.kt$@Preview @Composable private fun Preview_ListContent_PopulatedWithRings()</ID>
+    <ID>UnusedPrivateMember:ListScreen.kt$@Preview @Composable private fun Preview_ListContent_RefreshingAndUnrefreshed()</ID>
+    <ID>UnusedPrivateMember:PhoneDigitsCard.kt$@Preview @Composable private fun Preview_PhoneDigitsCard()</ID>
+    <ID>UnusedPrivateMember:PhoneDigitsCard.kt$@Preview @Composable private fun Preview_PhoneDigitsCard_Rejected()</ID>
+    <ID>UnusedPrivateMember:PhoneDigitsCard.kt$@Preview @Composable private fun Preview_PhoneDigitsCard_Submitting()</ID>
+    <ID>UnusedPrivateMember:ProhibitionIcon.kt$@Preview @Composable private fun Preview_ProhibitionIcon()</ID>
+    <ID>UnusedPrivateMember:RouteMap.kt$@Preview @Composable private fun Preview_RouteMap_CalloutOpen()</ID>
+    <ID>UnusedPrivateMember:RouteMap.kt$@Preview @Composable private fun Preview_RouteMap_Delivered()</ID>
+    <ID>UnusedPrivateMember:RouteMap.kt$@Preview @Composable private fun Preview_RouteMap_FedexTrail()</ID>
+    <ID>UnusedPrivateMember:RouteMap.kt$@Preview @Composable private fun Preview_RouteMap_Pacific()</ID>
+    <ID>UnusedPrivateMember:RouteMap.kt$@Preview @Composable private fun Preview_RouteMap_SinglePin()</ID>
+    <ID>UnusedPrivateMember:SettingsScreen.kt$@Preview @Composable private fun Preview_SettingsContent_SourcesDisabled()</ID>
+    <ID>UnusedPrivateMember:SettingsScreen.kt$@Preview @Composable private fun Preview_SettingsContent_SourcesEnabled()</ID>
+    <ID>UnusedPrivateMember:SwipeAction.kt$@Preview @Composable private fun Preview_SwipeActionRow()</ID>
+    <ID>UnusedPrivateMember:Toast.kt$@Preview @Composable private fun Preview_ToastOverlay_MessageOnly()</ID>
+    <ID>UnusedPrivateMember:Toast.kt$@Preview @Composable private fun Preview_ToastOverlay_WithUndo()</ID>
+    <ID>UnusedPrivateMember:WebDetailScreen.kt$@Preview @Composable private fun Preview_WebDetailHeader()</ID>
+    <ID>UnusedPrivateMember:WebDetailScreen.kt$@Preview @Composable private fun Preview_WebDetailHeader_Loading()</ID>
+    <ID>UnusedPrivateMember:WebDetailScreen.kt$@Preview @Composable private fun Preview_WebDetailHeader_NotLoaded()</ID>
+    <ID>WildcardImport:App.kt$import com.dgmltn.shiphappens.ui.navigation.*</ID>
+    <ID>WildcardImport:DeepLinkTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:DetailScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:DetailScreen.kt$import com.dgmltn.shiphappens.design.*</ID>
+    <ID>WildcardImport:DetailViewModel.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:DetailViewModelTest.kt$import com.dgmltn.shiphappens.data.*</ID>
+    <ID>WildcardImport:DetailViewModelTest.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:DetailViewModelTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:DetailViewModelTest.kt$import kotlinx.coroutines.test.*</ID>
+    <ID>WildcardImport:ListViewModel.kt$import com.dgmltn.shiphappens.data.*</ID>
+    <ID>WildcardImport:ListViewModel.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:ListViewModel.kt$import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:ListViewModelTest.kt$import com.dgmltn.shiphappens.data.*</ID>
+    <ID>WildcardImport:ListViewModelTest.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:ListViewModelTest.kt$import com.dgmltn.shiphappens.source.api.*</ID>
+    <ID>WildcardImport:ListViewModelTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:ListViewModelTest.kt$import kotlinx.coroutines.test.*</ID>
+    <ID>WildcardImport:RouteHitTestTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:SettingsScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:SettingsScreen.kt$import com.dgmltn.shiphappens.design.*</ID>
+    <ID>WildcardImport:SettingsViewModel.kt$import com.dgmltn.shiphappens.source.api.*</ID>
+    <ID>WildcardImport:SettingsViewModel.kt$import kotlinx.coroutines.flow.*</ID>
+    <ID>WildcardImport:SettingsViewModelTest.kt$import com.dgmltn.shiphappens.data.*</ID>
+    <ID>WildcardImport:SettingsViewModelTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:SettingsViewModelTest.kt$import kotlinx.coroutines.test.*</ID>
+    <ID>WildcardImport:Toast.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:WebDetailScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:WebDetailViewModel.kt$import com.dgmltn.shiphappens.source.webview.*</ID>
+    <ID>WildcardImport:WebDetailViewModelTest.kt$import com.dgmltn.shiphappens.data.*</ID>
+    <ID>WildcardImport:WebDetailViewModelTest.kt$import com.dgmltn.shiphappens.domain.*</ID>
+    <ID>WildcardImport:WebDetailViewModelTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:WebDetailViewModelTest.kt$import kotlinx.coroutines.test.*</ID>
+    <ID>WildcardImport:WebLoginScreen.kt$import androidx.compose.foundation.layout.*</ID>
+    <ID>WildcardImport:WebLoginViewModelTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:WebLoginViewModelTest.kt$import kotlinx.coroutines.test.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

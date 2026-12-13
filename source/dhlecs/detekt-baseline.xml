@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MaxLineLength:DhlEcsApiParserTest.kt$DhlEcsApiParserTest$"""{"status":"En Route","dspName":"DHL eCommerce","deliveryConfirmationNumber":"9261234500000000000042","events":[]}"""</ID>
+    <ID>MaxLineLength:DhlEcsApiParserTest.kt$DhlEcsApiParserTest$"""{"status":"En Route","dspName":"Pigeon Post","deliveryConfirmationNumber":"9261234500000000000042","events":[]}"""</ID>
+    <ID>MaxLineLength:DhlEcsVocabularyTest.kt$DhlEcsVocabularyTest$"FromPLAINFIELD, IN 46168, USNotifiedEn RouteDeliveredNotifiedEn RouteDeliveredNotifiedEn RouteDelivered"</ID>
+    <ID>ReturnCount:DhlEcsApiParser.kt$DhlEcsApiParser$fun parse(body: String): TrackingSnapshot?</ID>
+    <ID>ReturnCount:DhlEcsApiParser.kt$DhlEcsApiParser$private fun partnerHandoff(dspName: String?, number: String?): Handoff?</ID>
+  </CurrentIssues>
+</SmellBaseline>

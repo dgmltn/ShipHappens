@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:AmazonPageLogic.kt$status != null || eta != null || events.isNotEmpty() || placed != null</ID>
+    <ID>LargeClass:AmazonPageLogicTest.kt$AmazonPageLogicTest</ID>
+    <ID>MagicNumber:AmazonWebSpec.kt$10</ID>
+    <ID>MagicNumber:AmazonWebSpec.kt$3</ID>
+    <ID>ReturnCount:AmazonPageLogic.kt$internal fun amazonEtaFromStatus(text: String?, today: LocalDate?): LocalDate?</ID>
+    <ID>ReturnCount:AmazonPageLogic.kt$internal fun amazonHandoff(text: String?): Handoff?</ID>
+    <ID>ReturnCount:AmazonPageLogic.kt$internal fun amazonOrderPlaced(text: String?, zone: TimeZone): TrackingEvent?</ID>
+    <ID>ReturnCount:AmazonPageLogic.kt$internal fun resolveAmazonCards( raw: DomRaw, zone: TimeZone = TimeZone.currentSystemDefault(), ): PageOutcome</ID>
+  </CurrentIssues>
+</SmellBaseline>

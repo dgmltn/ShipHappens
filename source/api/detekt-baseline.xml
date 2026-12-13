@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>WildcardImport:SourceConfigTest.kt$import kotlin.test.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

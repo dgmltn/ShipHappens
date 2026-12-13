@@ -1,0 +1,17 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MagicNumber:Carrier.kt$0x7FFFFFFF</ID>
+    <ID>MagicNumber:Carrier.kt$31</ID>
+    <ID>MagicNumber:Carrier.kt$WellKnownCarriers$10</ID>
+    <ID>MagicNumber:Display.kt$12</ID>
+    <ID>MagicNumber:Imminence.kt$Imminence.Companion$6</ID>
+    <ID>MagicNumber:Tracking.kt$3</ID>
+    <ID>MagicNumber:Tracking.kt$4</ID>
+    <ID>ReturnCount:Display.kt$fun formatEtaWindow(start: LocalTime?, end: LocalTime?, is24Hour: Boolean): String?</ID>
+    <ID>WildcardImport:DisplayTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:ImminenceTest.kt$import kotlin.test.*</ID>
+    <ID>WildcardImport:ModelTest.kt$import kotlin.test.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

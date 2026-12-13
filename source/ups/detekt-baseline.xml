@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MaxLineLength:UpsApiParserTest.kt$"""{"trackDetails":[{"packageStatusType":"I","shipmentProgressActivities":[{"date":"10/01/2026","time":"7:24 P.M.","location":"Chek Lap Kok, Hong Kong","activityScan":"Departed from Facility"$fields}]}]}"""</ID>
+    <ID>ReturnCount:UpsApiParser.kt$UpsApiParser$private fun UpsActivity.instant(localDate: LocalDate, deviceZone: TimeZone): Instant</ID>
+  </CurrentIssues>
+</SmellBaseline>
