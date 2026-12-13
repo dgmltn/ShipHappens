@@ -40,6 +40,19 @@ class ParcelDaoTest {
         assertEquals("Memphis, TN", domain.events[0].location)
     }
 
+    @Test fun duplicate_scans_collapse_to_the_first_copy() = runTest {
+        val dao = db().parcelDao()
+        dao.upsertParcel(parcel("a").toEntity())
+        dao.upsertParcel(parcel("b").toEntity())
+        val picked = TrackingEvent(Instant.fromEpochMilliseconds(2000), "Picked up", "Sparks, NV", TrackingStatus.SHIPPED)
+        val label = TrackingEvent(Instant.fromEpochMilliseconds(1000), "Label created")
+        dao.insertEvents(listOf(label, label, picked, picked).map { it.toEntity("a") })
+        dao.insertEvents(listOf(picked.toEntity("b")))
+        dao.deleteDuplicateEvents()
+        assertEquals(listOf(label, picked), dao.getById("a")!!.toDomain().events)
+        assertEquals(listOf(picked), dao.getById("b")!!.toDomain().events)
+    }
+
     @Test fun delay_note_roundtrips() = runTest {
         val dao = db().parcelDao()
         dao.upsertParcel(parcel("a").copy(delayNote = "Delayed by weather").toEntity())

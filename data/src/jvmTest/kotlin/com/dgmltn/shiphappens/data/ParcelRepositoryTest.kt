@@ -132,6 +132,18 @@ class ParcelRepositoryTest {
         assertNull(r.observeParcel(added.parcel.id).first()!!.phoneLast4)
     }
 
+    @Test fun a_scan_the_carrier_lists_twice_is_stored_once() = runTest {
+        val scope = CoroutineScope(coroutineContext + SupervisorJob())
+        val picked = TrackingEvent(Instant.fromEpochMilliseconds(2000), "Picked up", "Sparks, NV", TrackingStatus.SHIPPED)
+        val src = FakeSource("u", detects = WellKnownCarriers.UPS,
+            trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.SHIPPED, events = listOf(picked, picked))))
+        val r = repo(scope, src)
+        settings.setSourceConfig("u", SourceConfig(enabled = true))
+        val added = r.addParcel("Hedge trimmer", "1Z999AA10123456784", null) as AddResult.Added
+        r.refresh(added.parcel.id)
+        assertEquals(listOf(picked), r.observeParcel(added.parcel.id).first()!!.events)
+    }
+
     @Test fun a_refresh_that_learned_nothing_keeps_the_wish_for_digits() = runTest {
         val scope = CoroutineScope(coroutineContext + SupervisorJob())
         val src = FakeSource("u", detects = WellKnownCarriers.UPS,

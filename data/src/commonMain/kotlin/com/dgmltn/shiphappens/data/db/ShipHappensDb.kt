@@ -7,10 +7,12 @@ import androidx.room3.RenameColumn
 import androidx.room3.RoomDatabase
 import androidx.room3.RoomDatabaseConstructor
 import androidx.room3.migration.AutoMigrationSpec
+import androidx.sqlite.SQLiteConnection
+import androidx.sqlite.execSQL
 
 @Database(
     entities = [ParcelEntity::class, TrackingEventEntity::class, GeoCacheEntity::class],
-    version = 6,
+    version = 7,
     autoMigrations = [
         AutoMigration(from = 1, to = 2, spec = ShipHappensDb.MoveEtaTimeToWindowEnd::class),
         // v2 -> v3 adds the nullable `delayNote` column (a delay is a modifier on the status,
@@ -25,6 +27,8 @@ import androidx.room3.migration.AutoMigrationSpec
         AutoMigration(from = 4, to = 5),
         // v5 -> v6 adds `phoneLast4` and `wantsPhoneLast4` on `parcels`; plain column adds.
         AutoMigration(from = 5, to = 6),
+        // v6 -> v7 changes no schema; it clears scans stored twice before refreshes deduplicated them.
+        AutoMigration(from = 6, to = 7, spec = ShipHappensDb.DropDuplicateScans::class),
     ],
 )
 @ConstructedBy(ShipHappensDbConstructor::class)
@@ -46,6 +50,12 @@ abstract class ShipHappensDb : RoomDatabase() {
      */
     @RenameColumn(tableName = "parcels", fromColumnName = "etaTime", toColumnName = "etaWindowEnd")
     class MoveEtaTimeToWindowEnd : AutoMigrationSpec
+
+    class DropDuplicateScans : AutoMigrationSpec {
+        override suspend fun onPostMigrate(connection: SQLiteConnection) {
+            connection.execSQL(DELETE_DUPLICATE_EVENTS)
+        }
+    }
 }
 
 // Room's KSP processor generates the actual implementations per platform.

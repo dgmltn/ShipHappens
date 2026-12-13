@@ -190,7 +190,7 @@ class ParcelRepository(
             lastRefreshedAt = clock.now().toEpochMilliseconds(),
         ).withHandoff(handoff)
         dao.upsertParcel(updated)
-        if (handoff != null || snapshot.events.isNotEmpty()) dao.replaceEvents(id, snapshot.events.map { it.toEntity(id) })
+        if (handoff != null || snapshot.events.isNotEmpty()) dao.replaceEvents(id, snapshot.events.distinct().map { it.toEntity(id) })
         return ParcelChange(
             parcelId = id,
             parcelName = updated.name,

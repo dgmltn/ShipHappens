@@ -33,6 +33,9 @@ interface ParcelDao {
     suspend fun insertEvents(events: List<TrackingEventEntity>)
 
     @Transaction
+    @Query(DELETE_DUPLICATE_EVENTS)
+    suspend fun deleteDuplicateEvents()
+
     suspend fun replaceEvents(parcelId: String, events: List<TrackingEventEntity>) {
         deleteEvents(parcelId)
         insertEvents(events)
@@ -50,3 +53,9 @@ interface ParcelDao {
     @Query("DELETE FROM parcels WHERE id = :id")
     suspend fun deleteParcel(id: String)
 }
+
+/** Keeps the first stored copy of each scan a parcel holds more than once. */
+internal const val DELETE_DUPLICATE_EVENTS =
+    "DELETE FROM tracking_events WHERE id NOT IN (" +
+        "SELECT MIN(id) FROM tracking_events " +
+        "GROUP BY parcelId, timestamp, description, location, status, carrierCode)"
