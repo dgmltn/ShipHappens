@@ -20,11 +20,12 @@ object NextUpdateToast {
             return "Next scheduled update tomorrow at ${target.designTime(is24Hour)}"
         }
         val minutes = (next - now).inWholeMinutes
-        val amount = when {
-            minutes < 60 -> plural(minutes.coerceAtLeast(1), "minute")
-            // Integer half-up rounding: 1h29m -> "1 hour", 1h30m -> "2 hours".
-            else -> plural((minutes + 30) / 60, "hour")
-        }
+        val amount =
+            when {
+                minutes < 60 -> plural(minutes.coerceAtLeast(1), "minute")
+                // Integer half-up rounding: 1h29m -> "1 hour", 1h30m -> "2 hours".
+                else -> plural((minutes + 30) / 60, "hour")
+            }
         return "Next scheduled update in $amount"
     }
 

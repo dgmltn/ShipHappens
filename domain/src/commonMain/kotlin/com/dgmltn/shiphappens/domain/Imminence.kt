@@ -19,19 +19,21 @@ enum class Imminence {
     LATER;
 
     /**
-     * Whether ARRIVING in this band is news. The near bands change what someone does today —
-     * be home, chase the carrier — while a package drifting from [LATER] into [THIS_WEEK] is
-     * just time passing, and announcing it every morning would train the user to swipe.
+     * Whether ARRIVING in this band is news. The near bands change what someone does today — be
+     * home, chase the carrier — while a package drifting from [LATER] into [THIS_WEEK] is just time
+     * passing, and announcing it every morning would train the user to swipe.
      */
-    val isWorthAnnouncing: Boolean get() = this == OVERDUE || this == TODAY || this == TOMORROW
+    val isWorthAnnouncing: Boolean
+        get() = this == OVERDUE || this == TODAY || this == TOMORROW
 
     companion object {
-        fun of(today: LocalDate, eta: LocalDate): Imminence = when (today.daysUntil(eta)) {
-            in Int.MIN_VALUE..-1 -> OVERDUE
-            0 -> TODAY
-            1 -> TOMORROW
-            in 2..6 -> THIS_WEEK
-            else -> LATER
-        }
+        fun of(today: LocalDate, eta: LocalDate): Imminence =
+            when (today.daysUntil(eta)) {
+                in Int.MIN_VALUE..-1 -> OVERDUE
+                0 -> TODAY
+                1 -> TOMORROW
+                in 2..6 -> THIS_WEEK
+                else -> LATER
+            }
     }
 }

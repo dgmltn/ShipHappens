@@ -3,20 +3,22 @@ package com.dgmltn.shiphappens.source.swiftx
 import com.dgmltn.shiphappens.domain.TrackingEvent
 import com.dgmltn.shiphappens.domain.TrackingSnapshot
 import com.dgmltn.shiphappens.source.webview.assembleSnapshot
+import kotlin.time.Instant
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.UtcOffset
 import kotlinx.datetime.toInstant
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import kotlin.time.Instant
 
 @Serializable private data class SwiftxEnvelope(val data: SwiftxData? = null)
 
-@Serializable private data class SwiftxData(val getOfficialWebsiteTrackingInfoBatch: SwiftxBatch? = null)
+@Serializable
+private data class SwiftxData(val getOfficialWebsiteTrackingInfoBatch: SwiftxBatch? = null)
 
 @Serializable private data class SwiftxBatch(val results: List<SwiftxResult> = emptyList())
 
-@Serializable private data class SwiftxResult(
+@Serializable
+private data class SwiftxResult(
     val success: Boolean? = null,
     val message: String? = null,
     val unlockStatus: String? = null,
@@ -27,7 +29,8 @@ import kotlin.time.Instant
     val trackingEventList: List<SwiftxEvent>? = null,
 )
 
-@Serializable private data class SwiftxEvent(
+@Serializable
+private data class SwiftxEvent(
     val event: String? = null,
     val description: String? = null,
     val localTime: String? = null,
@@ -38,20 +41,21 @@ import kotlin.time.Instant
     val cityUppercase: String? = null,
 )
 
-@Serializable private data class SwiftxBasicEvent(
+@Serializable
+private data class SwiftxBasicEvent(
     val description: String? = null,
     val event: String? = null,
 )
 
 /**
  * Maps swiftx-express.com's `GetOfficialWebsiteTrackingInfoBatch` GraphQL response to a
- * [TrackingSnapshot]. Without the recipient's phone digits the site only unlocks the "basic"
- * view: the steps reached, newest first, with no times or places, plus the time of the newest
- * step. So the newest step is the one event, and older steps are left out rather than given
- * invented times; the snapshot says the digits would show more.
+ * [TrackingSnapshot]. Without the recipient's phone digits the site only unlocks the "basic" view:
+ * the steps reached, newest first, with no times or places, plus the time of the newest step. So
+ * the newest step is the one event, and older steps are left out rather than given invented times;
+ * the snapshot says the digits would show more.
  *
- * With the digits the result carries `trackingEventList`, each scan with its local time and
- * place, newest first.
+ * With the digits the result carries `trackingEventList`, each scan with its local time and place,
+ * newest first.
  */
 object SwiftxApiParser {
     private val json = Json { ignoreUnknownKeys = true }
@@ -71,21 +75,27 @@ object SwiftxApiParser {
         }
         val newest = result.basicEventList.orEmpty().firstOrNull { !it.description.isNullOrBlank() }
         val updatedAt = parseUpdatedAt(result.statusUpdatedAt, result.statusUpdatedGmtOffset)
-        val events = listOfNotNull(
-            newest?.takeIf { updatedAt != null }?.let {
-                TrackingEvent(
-                    timestamp = updatedAt!!,
-                    description = it.description!!,
-                    status = it.classify(),
-                )
-            },
-        )
+        val events =
+            listOfNotNull(
+                newest
+                    ?.takeIf { updatedAt != null }
+                    ?.let {
+                        TrackingEvent(
+                            timestamp = updatedAt!!,
+                            description = it.description!!,
+                            status = it.classify(),
+                        )
+                    }
+            )
         return assembleSnapshot(
-            vocabulary = SWIFTX_VOCABULARY,
-            headline = newest?.description,
-            events = events,
-            statusFallback = newest?.classify(),
-        ).copy(wantsPhoneLast4 = result.unlockStatus == "BASIC" && result.basicEventOmitted == true)
+                vocabulary = SWIFTX_VOCABULARY,
+                headline = newest?.description,
+                events = events,
+                statusFallback = newest?.classify(),
+            )
+            .copy(
+                wantsPhoneLast4 = result.unlockStatus == "BASIC" && result.basicEventOmitted == true
+            )
     }
 
     private fun SwiftxEvent.toTrackingEvent(): TrackingEvent? {
@@ -94,20 +104,28 @@ object SwiftxApiParser {
             timestamp = parseUpdatedAt(localTime, localGmtOffset) ?: return null,
             description = text,
             location = place(),
-            status = SWIFTX_VOCABULARY.classify(text) ?: event?.let { SWIFTX_VOCABULARY.classifyToken(it) },
+            status =
+                SWIFTX_VOCABULARY.classify(text)
+                    ?: event?.let { SWIFTX_VOCABULARY.classifyToken(it) },
         )
     }
 
     /**
-     * "San Diego, CA" from the city and region, the country standing in for a missing region.
-     * A scan the system made rather than a facility (the label) names its city "SYSTEM".
+     * "San Diego, CA" from the city and region, the country standing in for a missing region. A
+     * scan the system made rather than a facility (the label) names its city "SYSTEM".
      */
     private fun SwiftxEvent.place(): String? {
         if (cityUppercase.equals("SYSTEM", ignoreCase = true)) return null
-        val city = cityUppercase?.trim()?.takeIf { it.isNotEmpty() }
-            ?.lowercase()?.split(' ')?.joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
-        val region = iso3166Sc?.trim()?.substringAfter('-')?.takeIf { it.isNotEmpty() }
-            ?: iso3166Cc?.trim()?.takeIf { it.isNotEmpty() }
+        val city =
+            cityUppercase
+                ?.trim()
+                ?.takeIf { it.isNotEmpty() }
+                ?.lowercase()
+                ?.split(' ')
+                ?.joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
+        val region =
+            iso3166Sc?.trim()?.substringAfter('-')?.takeIf { it.isNotEmpty() }
+                ?: iso3166Cc?.trim()?.takeIf { it.isNotEmpty() }
         return when {
             city != null && region != null -> "$city, $region"
             city != null -> city
@@ -115,19 +133,29 @@ object SwiftxApiParser {
         }
     }
 
-    private fun result(body: String): SwiftxResult? =
-        runCatching { json.decodeFromString<SwiftxEnvelope>(body) }.getOrNull()
-            ?.data?.getOfficialWebsiteTrackingInfoBatch?.results?.firstOrNull()
+    private fun result(body: String): SwiftxResult? = runCatching {
+        json.decodeFromString<SwiftxEnvelope>(body)
+    }
+        .getOrNull()
+        ?.data
+        ?.getOfficialWebsiteTrackingInfoBatch
+        ?.results
+        ?.firstOrNull()
 
     private fun SwiftxBasicEvent.classify() =
-        SWIFTX_VOCABULARY.classify(description) ?: event?.let { SWIFTX_VOCABULARY.classifyToken(it) }
+        SWIFTX_VOCABULARY.classify(description)
+            ?: event?.let { SWIFTX_VOCABULARY.classifyToken(it) }
 
     /** "2026-12-11 07:44:42" with "GMT-08:00". */
     private fun parseUpdatedAt(local: String?, gmtOffset: String?): Instant? {
-        val dateTime = local?.trim()?.replace(' ', 'T')
-            ?.let { runCatching { LocalDateTime.parse(it) }.getOrNull() } ?: return null
-        val offset = gmtOffset?.trim()?.removePrefix("GMT")
-            ?.let { runCatching { UtcOffset.parse(it) }.getOrNull() } ?: return null
+        val dateTime =
+            local?.trim()?.replace(' ', 'T')?.let {
+                runCatching { LocalDateTime.parse(it) }.getOrNull()
+            } ?: return null
+        val offset =
+            gmtOffset?.trim()?.removePrefix("GMT")?.let {
+                runCatching { UtcOffset.parse(it) }.getOrNull()
+            } ?: return null
         return dateTime.toInstant(offset)
     }
 }

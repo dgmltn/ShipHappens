@@ -13,8 +13,8 @@ import org.koin.mp.KoinPlatform
 
 /**
  * Callback-shaped bridge for the BGAppRefreshTask handler: Swift must call
- * task.setTaskCompleted(success:) when the work finishes, and it cannot await a Kotlin
- * suspend function.
+ * task.setTaskCompleted(success:) when the work finishes, and it cannot await a Kotlin suspend
+ * function.
  */
 object IosDailyRefresh {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -25,7 +25,9 @@ object IosDailyRefresh {
             val result = runCatching { koin.get<DailyRefreshRunner>().runOnce() }
             // The runner posts its own finished summary; a crash before that would otherwise be
             // indistinguishable from a run that never fired. (Android's worker does the same.)
-            result.exceptionOrNull()?.let { koin.get<StatusNotifier>().notifyRunFailed(it.toString()) }
+            result.exceptionOrNull()?.let {
+                koin.get<StatusNotifier>().notifyRunFailed(it.toString())
+            }
             val ok = result.isSuccess
             // iOS discards a task request once it has executed, so each run books the next one.
             // (On Android the worker does the equivalent for itself.)

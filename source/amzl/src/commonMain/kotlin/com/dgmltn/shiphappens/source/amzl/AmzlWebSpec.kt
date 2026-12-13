@@ -15,14 +15,16 @@ import org.koin.core.module.Module
 // is only the fallback: classify not-found, read the status headline, or report diagnostics.
 // Selector constants and not-found wording are validated on-device during QA — off-device recon
 // (2026-08-11) only saw the SPA shell, so every bail-out carries why/probe/detail for the tracer.
-private val AMZL_EXTRACTION_JS = """
-function(page) {
-  var statusText = page.text('#primaryStatus', '[class*="pt-status"]', '[class*="trackingStatus"]', '[class*="status-main"]', 'main h1', 'h1');
-  var r = page.raw('tracker', {statusText: statusText});
-  if (!statusText) { r.why = 'noStatusHeadline'; r.url = location.href; r.probe = page.probe('#primaryStatus', '[class*="status"]', 'main h1', 'h1', '[data-testid]'); }
-  return r;
-}
-""".trimIndent()
+private val AMZL_EXTRACTION_JS =
+    """
+    function(page) {
+      var statusText = page.text('#primaryStatus', '[class*="pt-status"]', '[class*="trackingStatus"]', '[class*="status-main"]', 'main h1', 'h1');
+      var r = page.raw('tracker', {statusText: statusText});
+      if (!statusText) { r.why = 'noStatusHeadline'; r.url = location.href; r.probe = page.probe('#primaryStatus', '[class*="status"]', 'main h1', 'h1', '[data-testid]'); }
+      return r;
+    }
+    """
+        .trimIndent()
 
 // One AMZL vocabulary for both layers. The tracker page's headline is English ("Arriving
 // Wednesday", "We have your package details"); the API's codes are CamelCase or
@@ -30,49 +32,54 @@ function(page) {
 // classifyToken, which reads them as words. Only CreationConfirmed/READY_FOR_RECEIVE were
 // observed live (2026-08-11); the rest derives from the SPA's milestone string ids
 // (swa_rex_intransit, swa_rex_ofd, …) and is confirmed during device QA.
-internal val AMZL_VOCABULARY = StatusVocabulary(
-    StatusKeywords(
-        outForDelivery = listOf("ofd"),
-        exception = listOf("undeliverable", "problem", "lost", "damaged", "reject"),
-        labelCreated = listOf("package details", "preparing", "creation confirmed", "ready for receive"),
-        shipped = listOf("pickup", "package received", "shipped"),
-        inTransit = listOf("arriving"),
-    ),
-)
+internal val AMZL_VOCABULARY =
+    StatusVocabulary(
+        StatusKeywords(
+            outForDelivery = listOf("ofd"),
+            exception = listOf("undeliverable", "problem", "lost", "damaged", "reject"),
+            labelCreated =
+                listOf("package details", "preparing", "creation confirmed", "ready for receive"),
+            shipped = listOf("pickup", "package received", "shipped"),
+            inTransit = listOf("arriving"),
+        )
+    )
 
 // Coarse DOM fallback for when the API capture misses. Not-found wording is verbatim from the
 // JS blob's original decision (moved to Kotlin 2026-08-20).
-internal val AMZL_PAGE = TrackerPageRules(
-    vocabulary = AMZL_VOCABULARY,
-    notFound = listOf("""no longer available"""),
-)
+internal val AMZL_PAGE =
+    TrackerPageRules(
+        vocabulary = AMZL_VOCABULARY,
+        notFound = listOf("""no longer available"""),
+    )
 
 // (The blob's other not-found phrases — "couldn't find", "can't find", "unable to find",
 // "invalid tracking" — are now the shared seeds.)
 
 // The tracker API is anonymous (accessType ANONYMOUS_PACKAGE_ACCESS); login is never required,
 // so login is null and the probe falls back to NEVER_LOGGED_IN_JS.
-val AmzlWebSpec = WebProviderSpec(
-    carrier = WellKnownCarriers.AMAZON_LOGISTICS,
-    // track.amazon.com, NOT amazon.com: Android's CookieManager is app-global (an existing
-    // amazon.com session reaches this subdomain regardless), and scoping the spec here keeps
-    // an AMZL sign-out's clearForDomain from expiring the Amazon orders login.
-    cookieDomain = "track.amazon.com",
-    trackingUrl = { raw ->
-        val tba = normalizeTracking(raw)
-        "https://track.amazon.com/tracking/$tba?trackingId=$tba"
-    },
-    apiUrlPatterns = listOf(""".*track\.amazon\.com/api/tracker/.*"""),
-    extraChallengeMarkers = listOf(
-        "Enter the characters you see",
-        "Type the characters you see",
-        "not a robot",
-        "automated access to Amazon data",
-    ),
-    extractionJs = AMZL_EXTRACTION_JS,
-    parseApi = { _, body -> AmzlApiParser.parse(body) },
-    apiNotFound = AmzlApiParser::isNotFound,
-    parseRaw = { resolveTrackerPage(it, AMZL_PAGE) },
-)
+val AmzlWebSpec =
+    WebProviderSpec(
+        carrier = WellKnownCarriers.AMAZON_LOGISTICS,
+        // track.amazon.com, NOT amazon.com: Android's CookieManager is app-global (an existing
+        // amazon.com session reaches this subdomain regardless), and scoping the spec here keeps
+        // an AMZL sign-out's clearForDomain from expiring the Amazon orders login.
+        cookieDomain = "track.amazon.com",
+        trackingUrl = { raw ->
+            val tba = normalizeTracking(raw)
+            "https://track.amazon.com/tracking/$tba?trackingId=$tba"
+        },
+        apiUrlPatterns = listOf(""".*track\.amazon\.com/api/tracker/.*"""),
+        extraChallengeMarkers =
+            listOf(
+                "Enter the characters you see",
+                "Type the characters you see",
+                "not a robot",
+                "automated access to Amazon data",
+            ),
+        extractionJs = AMZL_EXTRACTION_JS,
+        parseApi = { _, body -> AmzlApiParser.parse(body) },
+        apiNotFound = AmzlApiParser::isNotFound,
+        parseRaw = { resolveTrackerPage(it, AMZL_PAGE) },
+    )
 
 val amzlSourceModule: Module = webSourceModule(AmzlWebSpec)

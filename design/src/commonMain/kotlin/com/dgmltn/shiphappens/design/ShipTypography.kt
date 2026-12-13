@@ -23,8 +23,8 @@ import com.dgmltn.shiphappens.design.res.mono_400
 import org.jetbrains.compose.resources.Font
 
 /**
- * Every text style in the app: six sizes, and Regular plus [Emphasis] as the only weights.
- * A `Strong` style is its namesake in the emphasis weight.
+ * Every text style in the app: six sizes, and Regular plus [Emphasis] as the only weights. A
+ * `Strong` style is its namesake in the emphasis weight.
  */
 @Immutable
 class ShipTypography(
@@ -93,8 +93,8 @@ internal fun shipTypography(): ShipTypography {
 }
 
 /**
- * Material's own slots, for the stock components that read them (buttons, menus, the time
- * picker). They keep Material's sizes and take the app's family and weights.
+ * Material's own slots, for the stock components that read them (buttons, menus, the time picker).
+ * They keep Material's sizes and take the app's family and weights.
  */
 @Composable
 internal fun materialTypography(): Typography {
@@ -130,20 +130,21 @@ private fun Preview_TypeRamp() {
         val t = ShipTheme.typography
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(
-                "display" to t.display,
-                "title" to t.title,
-                "heading" to t.heading,
-                "body" to t.body,
-                "bodyStrong" to t.bodyStrong,
-                "label" to t.label,
-                "labelStrong" to t.labelStrong,
-                "caption" to t.caption,
-                "captionStrong" to t.captionStrong,
-                "overline" to t.overline,
-                "mono" to t.mono,
-            ).forEach { (name, style) ->
-                Text("$name · ${style.fontSize.value.toInt()}", style = style)
-            }
+                    "display" to t.display,
+                    "title" to t.title,
+                    "heading" to t.heading,
+                    "body" to t.body,
+                    "bodyStrong" to t.bodyStrong,
+                    "label" to t.label,
+                    "labelStrong" to t.labelStrong,
+                    "caption" to t.caption,
+                    "captionStrong" to t.captionStrong,
+                    "overline" to t.overline,
+                    "mono" to t.mono,
+                )
+                .forEach { (name, style) ->
+                    Text("$name · ${style.fontSize.value.toInt()}", style = style)
+                }
         }
     }
 }

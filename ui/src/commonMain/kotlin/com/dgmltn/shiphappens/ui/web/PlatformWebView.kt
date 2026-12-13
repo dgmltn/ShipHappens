@@ -7,8 +7,8 @@ import com.dgmltn.shiphappens.source.webview.WebProviderSpec
 
 /**
  * A carrier web page with the ShipHappens capture bridge installed. Android backs this with
- * android.webkit.WebView via WebSessions; iOS shows a placeholder until a WKWebView actual
- * lands (spec §9). Callbacks may fire on non-main threads.
+ * android.webkit.WebView via WebSessions; iOS shows a placeholder until a WKWebView actual lands
+ * (spec §9). Callbacks may fire on non-main threads.
  */
 @Composable
 expect fun PlatformWebView(

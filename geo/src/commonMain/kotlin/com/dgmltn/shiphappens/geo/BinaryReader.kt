@@ -4,7 +4,8 @@ internal class BinaryReader(private val b: ByteArray) {
     var pos = 0
         private set
 
-    private fun need(n: Int) = require(n >= 0 && pos + n <= b.size) { "truncated asset at $pos (+$n of ${b.size})" }
+    private fun need(n: Int) =
+        require(n >= 0 && pos + n <= b.size) { "truncated asset at $pos (+$n of ${b.size})" }
 
     fun magic(expected: String) {
         need(expected.length)
@@ -15,8 +16,11 @@ internal class BinaryReader(private val b: ByteArray) {
 
     fun int(): Int {
         need(4)
-        val v = ((b[pos].toInt() and 0xFF) shl 24) or ((b[pos + 1].toInt() and 0xFF) shl 16) or
-            ((b[pos + 2].toInt() and 0xFF) shl 8) or (b[pos + 3].toInt() and 0xFF)
+        val v =
+            ((b[pos].toInt() and 0xFF) shl 24) or
+                ((b[pos + 1].toInt() and 0xFF) shl 16) or
+                ((b[pos + 2].toInt() and 0xFF) shl 8) or
+                (b[pos + 3].toInt() and 0xFF)
         pos += 4
         return v
     }
@@ -30,7 +34,8 @@ internal class BinaryReader(private val b: ByteArray) {
 
     fun float(): Float = Float.fromBits(int())
 
-    val remaining: Int get() = b.size - pos
+    val remaining: Int
+        get() = b.size - pos
 
     fun bytes(len: Int): ByteArray {
         need(len)

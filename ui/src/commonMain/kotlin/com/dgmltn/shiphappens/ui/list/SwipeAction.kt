@@ -43,8 +43,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.dgmltn.shiphappens.design.ShipColors
-import com.dgmltn.shiphappens.design.ShipTheme
 import com.dgmltn.shiphappens.design.ShipPreview
+import com.dgmltn.shiphappens.design.ShipTheme
 import com.dgmltn.shiphappens.design.res.Res
 import com.dgmltn.shiphappens.design.res.ic_box_closed
 import com.dgmltn.shiphappens.design.res.ic_box_open
@@ -65,32 +65,38 @@ data class SwipeAction(
     val onTrigger: () -> Unit,
 )
 
-fun archiveAction(onTrigger: () -> Unit) = SwipeAction(
-    label = "Archive", background = ShipColors.archiveAccent,
-    closedIcon = Res.drawable.ic_box_closed,
-    openIcon = Res.drawable.ic_box_open,
-    onTrigger = onTrigger,
-)
+fun archiveAction(onTrigger: () -> Unit) =
+    SwipeAction(
+        label = "Archive",
+        background = ShipColors.archiveAccent,
+        closedIcon = Res.drawable.ic_box_closed,
+        openIcon = Res.drawable.ic_box_open,
+        onTrigger = onTrigger,
+    )
 
-fun restoreAction(onTrigger: () -> Unit) = SwipeAction(
-    label = "Restore", background = ShipColors.archiveAccent,
-    closedIcon = Res.drawable.ic_box_closed,
-    openIcon = Res.drawable.ic_box_open,
-    onTrigger = onTrigger,
-)
+fun restoreAction(onTrigger: () -> Unit) =
+    SwipeAction(
+        label = "Restore",
+        background = ShipColors.archiveAccent,
+        closedIcon = Res.drawable.ic_box_closed,
+        openIcon = Res.drawable.ic_box_open,
+        onTrigger = onTrigger,
+    )
 
-fun deleteAction(onTrigger: () -> Unit) = SwipeAction(
-    label = "Delete", background = ShipColors.urgent,
-    closedIcon = Res.drawable.ic_trash_outline,
-    openIcon = Res.drawable.ic_trash_outline_open,
-    onTrigger = onTrigger,
-)
+fun deleteAction(onTrigger: () -> Unit) =
+    SwipeAction(
+        label = "Delete",
+        background = ShipColors.urgent,
+        closedIcon = Res.drawable.ic_trash_outline,
+        openIcon = Res.drawable.ic_trash_outline_open,
+        onTrigger = onTrigger,
+    )
 
 /**
- * Where the row settles when the finger lifts: at or past [thresholdPx] it exits toward the
- * swiped edge ([width], signed by drag direction); under it, back to rest (0). Release position
- * is the only input - velocity deliberately is not, so a fast flick lifted under the threshold
- * cancels like any other under-threshold release.
+ * Where the row settles when the finger lifts: at or past [thresholdPx] it exits toward the swiped
+ * edge ([width], signed by drag direction); under it, back to rest (0). Release position is the
+ * only input - velocity deliberately is not, so a fast flick lifted under the threshold cancels
+ * like any other under-threshold release.
  */
 internal fun swipeReleaseTarget(offset: Float, thresholdPx: Float, width: Float): Float =
     if (abs(offset) >= thresholdPx) sign(offset) * width else 0f
@@ -100,8 +106,8 @@ internal fun swipeReleaseTarget(offset: Float, thresholdPx: Float, width: Float)
  * horizontally. One rule decides everything at release (see [swipeReleaseTarget]): lifted at or
  * past [threshold], the row animates offscreen and the revealed action's onTrigger fires exactly
  * once, after the exit animation; lifted under it, the row springs back. Crossing [threshold]
- * mid-drag ticks a haptic and swaps the icon to its open variant; retreating swaps it back.
- * A row caught mid-animation is simply dragged again and the rule re-applies at next release.
+ * mid-drag ticks a haptic and swaps the icon to its open variant; retreating swaps it back. A row
+ * caught mid-animation is simply dragged again and the rule re-applies at next release.
  *
  * Gesture state is scoped to the composition (plain [remember], never saved/restored), so a
  * LazyColumn item key that gets recycled always starts at rest.
@@ -124,15 +130,15 @@ fun SwipeActionRow(
     var triggered by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
-    val pastThreshold by remember(thresholdPx) {
-        derivedStateOf { abs(offset.value) >= thresholdPx }
-    }
+    val pastThreshold by
+        remember(thresholdPx) { derivedStateOf { abs(offset.value) >= thresholdPx } }
     LaunchedEffect(thresholdPx) {
-        snapshotFlow { abs(offset.value) >= thresholdPx }.collect { engaged ->
-            if (engaged) {
-                haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+        snapshotFlow { abs(offset.value) >= thresholdPx }
+            .collect { engaged ->
+                if (engaged) {
+                    haptics.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+                }
             }
-        }
     }
 
     val dragState = rememberDraggableState { delta ->
@@ -161,14 +167,13 @@ fun SwipeActionRow(
                         }
                     }
                 },
-            ),
+            )
     ) {
         val isStartToEnd by remember { derivedStateOf { offset.value > 0f } }
         val action = if (isStartToEnd) startToEnd else endToStart
         val icon = if (pastThreshold) action.openIcon else action.closedIcon
         Row(
-            Modifier
-                .matchParentSize()
+            Modifier.matchParentSize()
                 .clip(RoundedCornerShape(20.dp))
                 .background(action.background)
                 .padding(horizontal = 24.dp),
@@ -176,13 +181,23 @@ fun SwipeActionRow(
             horizontalArrangement = if (isStartToEnd) Arrangement.Start else Arrangement.End,
         ) {
             if (isStartToEnd) {
-                Icon(painterResource(icon), action.label, tint = Color.White, modifier = Modifier.size(22.dp))
+                Icon(
+                    painterResource(icon),
+                    action.label,
+                    tint = Color.White,
+                    modifier = Modifier.size(22.dp),
+                )
                 Spacer(Modifier.width(8.dp))
                 Text(action.label, color = Color.White, style = ShipTheme.typography.labelStrong)
             } else {
                 Text(action.label, color = Color.White, style = ShipTheme.typography.labelStrong)
                 Spacer(Modifier.width(8.dp))
-                Icon(painterResource(icon), action.label, tint = Color.White, modifier = Modifier.size(22.dp))
+                Icon(
+                    painterResource(icon),
+                    action.label,
+                    tint = Color.White,
+                    modifier = Modifier.size(22.dp),
+                )
             }
         }
         Box(Modifier.offset { IntOffset(offset.value.roundToInt(), 0) }) { content() }

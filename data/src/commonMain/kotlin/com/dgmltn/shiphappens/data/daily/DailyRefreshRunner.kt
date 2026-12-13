@@ -9,8 +9,8 @@ import kotlinx.coroutines.flow.first
 /**
  * One daily pass: refresh every undelivered parcel, then say what moved.
  *
- * Platform-free by design — the Android worker and the iOS BGTask handler both do nothing but
- * call [runOnce], so the candidate rule, the change rule, and the nag dedup exist once.
+ * Platform-free by design — the Android worker and the iOS BGTask handler both do nothing but call
+ * [runOnce], so the candidate rule, the change rule, and the nag dedup exist once.
  */
 class DailyRefreshRunner(
     private val repository: ParcelRepository,
@@ -44,5 +44,6 @@ class DailyRefreshRunner(
     }
 
     private fun displayNameOf(sourceId: String): String =
-        registry.all().firstOrNull { it.descriptor.id == sourceId }?.descriptor?.displayName ?: sourceId
+        registry.all().firstOrNull { it.descriptor.id == sourceId }?.descriptor?.displayName
+            ?: sourceId
 }

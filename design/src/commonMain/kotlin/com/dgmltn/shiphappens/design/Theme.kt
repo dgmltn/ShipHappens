@@ -53,15 +53,16 @@ object ShipTheme {
 fun ShipTheme(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalShipTypography provides shipTypography()) {
         MaterialTheme(
-            colorScheme = lightColorScheme(
-                primary = ShipColors.ink,
-                background = ShipColors.bg,
-                surface = ShipColors.card,
-                surfaceVariant = ShipColors.cardAlt,
-                onBackground = ShipColors.ink,
-                onSurface = ShipColors.ink,
-                outline = ShipColors.hairline,
-            ),
+            colorScheme =
+                lightColorScheme(
+                    primary = ShipColors.ink,
+                    background = ShipColors.bg,
+                    surface = ShipColors.card,
+                    surfaceVariant = ShipColors.cardAlt,
+                    onBackground = ShipColors.ink,
+                    onSurface = ShipColors.ink,
+                    outline = ShipColors.hairline,
+                ),
             typography = materialTypography(),
             content = content,
         )
@@ -71,13 +72,7 @@ fun ShipTheme(content: @Composable () -> Unit) {
 @Composable
 fun ShipPreview(
     contentPadding: Dp = 16.dp,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
-    ShipTheme {
-        Surface {
-            Box(modifier = Modifier.padding(contentPadding)) {
-                content()
-            }
-        }
-    }
+    ShipTheme { Surface { Box(modifier = Modifier.padding(contentPadding)) { content() } } }
 }

@@ -1,8 +1,8 @@
 package com.dgmltn.shiphappens.ui.components
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -26,7 +26,8 @@ fun ProhibitionIcon(
     contentDescription: String?,
     modifier: Modifier = Modifier,
 ) {
-    val semantics = if (contentDescription == null) Modifier
+    val semantics =
+        if (contentDescription == null) Modifier
         else Modifier.semantics { this.contentDescription = contentDescription }
     Canvas(modifier.size(16.dp).then(semantics)) {
         val stroke = 1.5.dp.toPx()

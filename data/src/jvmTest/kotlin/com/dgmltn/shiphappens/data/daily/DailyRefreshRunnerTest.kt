@@ -14,12 +14,12 @@ import com.dgmltn.shiphappens.data.source.FakeSource
 import com.dgmltn.shiphappens.data.source.SourceRegistry
 import com.dgmltn.shiphappens.domain.*
 import com.dgmltn.shiphappens.source.api.*
+import kotlin.test.*
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import okio.Path.Companion.toPath
-import kotlin.test.*
 
 private class RecordingNotifier : StatusNotifier {
     val changes = mutableListOf<ParcelChange>()
@@ -27,11 +27,26 @@ private class RecordingNotifier : StatusNotifier {
     val progress = mutableListOf<Pair<Int, Int>>()
     val finished = mutableListOf<RefreshSummary>()
     val failures = mutableListOf<String>()
-    override suspend fun notifyStatusChange(change: ParcelChange) { changes += change }
-    override suspend fun notifySignInNeeded(sourceId: String, sourceDisplayName: String) { signIns += sourceId }
-    override suspend fun notifyRunProgress(done: Int, total: Int) { progress += done to total }
-    override suspend fun notifyRunFinished(summary: RefreshSummary) { finished += summary }
-    override suspend fun notifyRunFailed(message: String) { failures += message }
+
+    override suspend fun notifyStatusChange(change: ParcelChange) {
+        changes += change
+    }
+
+    override suspend fun notifySignInNeeded(sourceId: String, sourceDisplayName: String) {
+        signIns += sourceId
+    }
+
+    override suspend fun notifyRunProgress(done: Int, total: Int) {
+        progress += done to total
+    }
+
+    override suspend fun notifyRunFinished(summary: RefreshSummary) {
+        finished += summary
+    }
+
+    override suspend fun notifyRunFailed(message: String) {
+        failures += message
+    }
 }
 
 class DailyRefreshRunnerTest {
@@ -42,8 +57,14 @@ class DailyRefreshRunnerTest {
 
     private fun runner(scope: CoroutineScope, vararg sources: TrackingSource): DailyRefreshRunner {
         val dir = kotlin.io.path.createTempDirectory("daily").toString()
-        settings = SettingsRepository(PreferenceDataStoreFactory.createWithPath(scope = scope) { "$dir/s.preferences_pb".toPath() })
-        val db = Room.inMemoryDatabaseBuilder<ShipHappensDb>().setDriver(BundledSQLiteDriver()).build()
+        settings =
+            SettingsRepository(
+                PreferenceDataStoreFactory.createWithPath(scope = scope) {
+                    "$dir/s.preferences_pb".toPath()
+                }
+            )
+        val db =
+            Room.inMemoryDatabaseBuilder<ShipHappensDb>().setDriver(BundledSQLiteDriver()).build()
         registry = SourceRegistry(sources.toList(), settings)
         repository = ParcelRepository(db.parcelDao(), registry, settings, FixedClock())
         return DailyRefreshRunner(repository, settings, registry, notifier)
@@ -54,7 +75,8 @@ class DailyRefreshRunnerTest {
         ids.forEach { settings.setSourceConfig(it, SourceConfig(enabled = true)) }
     }
 
-    @Test fun disabled_setting_skips_the_run_entirely() = runTest {
+    @Test
+    fun disabled_setting_skips_the_run_entirely() = runTest {
         val scope = CoroutineScope(coroutineContext + SupervisorJob())
         val src = FakeSource("u", detects = WellKnownCarriers.UPS)
         val r = runner(scope, src)
@@ -68,23 +90,33 @@ class DailyRefreshRunnerTest {
         assertTrue(notifier.changes.isEmpty())
     }
 
-    @Test fun notable_change_notifies_once_per_parcel() = runTest {
+    @Test
+    fun notable_change_notifies_once_per_parcel() = runTest {
         val scope = CoroutineScope(coroutineContext + SupervisorJob())
-        val src = FakeSource("u", detects = WellKnownCarriers.UPS,
-            trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.IN_TRANSIT)))
+        val src =
+            FakeSource(
+                "u",
+                detects = WellKnownCarriers.UPS,
+                trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.IN_TRANSIT)),
+            )
         val r = runner(scope, src)
         enableAll("u")
         val added = repository.addParcel("Keyboard", "1Z999AA10123456784", null) as AddResult.Added
 
-        r.runOnce()  // UNKNOWN -> IN_TRANSIT is notable
+        r.runOnce() // UNKNOWN -> IN_TRANSIT is notable
 
         assertEquals(listOf(added.parcel.id), notifier.changes.map { it.parcelId })
     }
 
-    @Test fun unchanged_parcel_does_not_notify() = runTest {
+    @Test
+    fun unchanged_parcel_does_not_notify() = runTest {
         val scope = CoroutineScope(coroutineContext + SupervisorJob())
-        val src = FakeSource("u", detects = WellKnownCarriers.UPS,
-            trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.IN_TRANSIT)))
+        val src =
+            FakeSource(
+                "u",
+                detects = WellKnownCarriers.UPS,
+                trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.IN_TRANSIT)),
+            )
         val r = runner(scope, src)
         enableAll("u")
         repository.addParcel("Keyboard", "1Z999AA10123456784", null)
@@ -96,10 +128,15 @@ class DailyRefreshRunnerTest {
         assertTrue(notifier.changes.isEmpty())
     }
 
-    @Test fun auth_failure_nags_once_then_stays_quiet() = runTest {
+    @Test
+    fun auth_failure_nags_once_then_stays_quiet() = runTest {
         val scope = CoroutineScope(coroutineContext + SupervisorJob())
-        val src = FakeSource("u", detects = WellKnownCarriers.UPS,
-            trackResult = SourceResult.Failure(FailureReason.AUTH, "expired"))
+        val src =
+            FakeSource(
+                "u",
+                detects = WellKnownCarriers.UPS,
+                trackResult = SourceResult.Failure(FailureReason.AUTH, "expired"),
+            )
         val r = runner(scope, src)
         enableAll("u")
         repository.addParcel("Keyboard", "1Z999AA10123456784", null)
@@ -111,10 +148,15 @@ class DailyRefreshRunnerTest {
         assertEquals(setOf("u"), settings.settings.first().signInNaggedSourceIds)
     }
 
-    @Test fun a_later_success_rearms_the_nag() = runTest {
+    @Test
+    fun a_later_success_rearms_the_nag() = runTest {
         val scope = CoroutineScope(coroutineContext + SupervisorJob())
-        val src = FakeSource("u", detects = WellKnownCarriers.UPS,
-            trackResult = SourceResult.Failure(FailureReason.AUTH, "expired"))
+        val src =
+            FakeSource(
+                "u",
+                detects = WellKnownCarriers.UPS,
+                trackResult = SourceResult.Failure(FailureReason.AUTH, "expired"),
+            )
         val r = runner(scope, src)
         enableAll("u")
         repository.addParcel("Keyboard", "1Z999AA10123456784", null)
@@ -130,26 +172,36 @@ class DailyRefreshRunnerTest {
         assertEquals(listOf("u", "u"), notifier.signIns)
     }
 
-    @Test fun every_run_reports_finished_even_when_nothing_changed() = runTest {
+    @Test
+    fun every_run_reports_finished_even_when_nothing_changed() = runTest {
         val scope = CoroutineScope(coroutineContext + SupervisorJob())
-        val src = FakeSource("u", detects = WellKnownCarriers.UPS,
-            trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.IN_TRANSIT)))
+        val src =
+            FakeSource(
+                "u",
+                detects = WellKnownCarriers.UPS,
+                trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.IN_TRANSIT)),
+            )
         val r = runner(scope, src)
         enableAll("u")
         repository.addParcel("Keyboard", "1Z999AA10123456784", null)
-        r.runOnce()  // first run: UNKNOWN -> IN_TRANSIT
+        r.runOnce() // first run: UNKNOWN -> IN_TRANSIT
 
-        r.runOnce()  // second run: no change at all
+        r.runOnce() // second run: no change at all
 
         assertEquals(2, notifier.finished.size)
         assertEquals(1, notifier.finished.last().attempted)
         assertTrue(notifier.finished.last().changes.none { it.isNotable })
     }
 
-    @Test fun run_reports_per_parcel_progress() = runTest {
+    @Test
+    fun run_reports_per_parcel_progress() = runTest {
         val scope = CoroutineScope(coroutineContext + SupervisorJob())
-        val src = FakeSource("u", detects = WellKnownCarriers.UPS,
-            trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.IN_TRANSIT)))
+        val src =
+            FakeSource(
+                "u",
+                detects = WellKnownCarriers.UPS,
+                trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.IN_TRANSIT)),
+            )
         val r = runner(scope, src)
         enableAll("u")
         repository.addParcel("Keyboard", "1Z999AA10123456784", null)
@@ -161,7 +213,8 @@ class DailyRefreshRunnerTest {
         assertEquals(listOf(0 to 2, 1 to 2, 2 to 2), notifier.progress)
     }
 
-    @Test fun disabled_setting_reports_neither_progress_nor_finished() = runTest {
+    @Test
+    fun disabled_setting_reports_neither_progress_nor_finished() = runTest {
         val scope = CoroutineScope(coroutineContext + SupervisorJob())
         val src = FakeSource("u", detects = WellKnownCarriers.UPS)
         val r = runner(scope, src)
@@ -174,14 +227,19 @@ class DailyRefreshRunnerTest {
         assertTrue(notifier.finished.isEmpty())
     }
 
-    @Test fun archived_and_delivered_parcels_are_never_candidates() = runTest {
+    @Test
+    fun archived_and_delivered_parcels_are_never_candidates() = runTest {
         val scope = CoroutineScope(coroutineContext + SupervisorJob())
-        val src = FakeSource("u", detects = WellKnownCarriers.UPS,
-            trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.DELIVERED)))
+        val src =
+            FakeSource(
+                "u",
+                detects = WellKnownCarriers.UPS,
+                trackResult = SourceResult.Success(TrackingSnapshot(TrackingStatus.DELIVERED)),
+            )
         val r = runner(scope, src)
         enableAll("u")
         val added = repository.addParcel("Keyboard", "1Z999AA10123456784", null) as AddResult.Added
-        r.runOnce()          // becomes DELIVERED, notifies
+        r.runOnce() // becomes DELIVERED, notifies
         notifier.changes.clear()
         repository.archive(added.parcel.id)
 

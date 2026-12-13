@@ -4,18 +4,28 @@ import kotlin.time.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 
-enum class TrackingStatus { LABEL_CREATED, SHIPPED, IN_TRANSIT, OUT_FOR_DELIVERY, DELIVERED, EXCEPTION, UNKNOWN }
+enum class TrackingStatus {
+    LABEL_CREATED,
+    SHIPPED,
+    IN_TRANSIT,
+    OUT_FOR_DELIVERY,
+    DELIVERED,
+    EXCEPTION,
+    UNKNOWN,
+}
 
 /** Position on the 5-step timeline; -1 for statuses that don't advance the timeline. */
 val TrackingStatus.stepIndex: Int
-    get() = when (this) {
-        TrackingStatus.LABEL_CREATED -> 0
-        TrackingStatus.SHIPPED -> 1
-        TrackingStatus.IN_TRANSIT -> 2
-        TrackingStatus.OUT_FOR_DELIVERY -> 3
-        TrackingStatus.DELIVERED -> 4
-        TrackingStatus.EXCEPTION, TrackingStatus.UNKNOWN -> -1
-    }
+    get() =
+        when (this) {
+            TrackingStatus.LABEL_CREATED -> 0
+            TrackingStatus.SHIPPED -> 1
+            TrackingStatus.IN_TRANSIT -> 2
+            TrackingStatus.OUT_FOR_DELIVERY -> 3
+            TrackingStatus.DELIVERED -> 4
+            TrackingStatus.EXCEPTION,
+            TrackingStatus.UNKNOWN -> -1
+        }
 
 data class TrackingEvent(
     val timestamp: Instant,

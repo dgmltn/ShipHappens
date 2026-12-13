@@ -36,7 +36,8 @@ class ClipboardImportManager(
     }
 
     fun dismiss() {
-        dismissedNorm = _pending.value?.let { normalizeTracking(it.trackingNumber) } ?: dismissedNorm
+        dismissedNorm =
+            _pending.value?.let { normalizeTracking(it.trackingNumber) } ?: dismissedNorm
         _pending.value = null
     }
 }

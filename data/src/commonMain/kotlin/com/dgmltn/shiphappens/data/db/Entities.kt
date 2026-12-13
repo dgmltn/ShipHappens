@@ -13,28 +13,32 @@ data class ParcelEntity(
     val carrierColor: String?,
     val sourceId: String?,
     val status: String,
-    val etaDate: String?,       // ISO-8601 LocalDate
+    val etaDate: String?, // ISO-8601 LocalDate
     val etaWindowStart: String?, // ISO-8601 LocalTime; null = open-ended ("by <end>")
-    val etaWindowEnd: String?,   // ISO-8601 LocalTime; the cutoff / "by" time
-    val delayNote: String?,     // carrier's delay explanation; null = not delayed
+    val etaWindowEnd: String?, // ISO-8601 LocalTime; the cutoff / "by" time
+    val delayNote: String?, // carrier's delay explanation; null = not delayed
     val latestLocation: String?,
-    val handoffCarrierCode: String?,    // resolved through WellKnownCarriers at read time
+    val handoffCarrierCode: String?, // resolved through WellKnownCarriers at read time
     val handoffTrackingNumber: String?,
-    val phoneLast4: String?,            // recipient's phone digits the user gave for this parcel
+    val phoneLast4: String?, // recipient's phone digits the user gave for this parcel
     @ColumnInfo(defaultValue = "0") val wantsPhoneLast4: Boolean,
     val isArchived: Boolean,
-    val archivedAt: Long?,      // epoch millis, for archived-tab ordering
+    val archivedAt: Long?, // epoch millis, for archived-tab ordering
     val createdAt: Long,
     val lastRefreshedAt: Long?,
 )
 
 @Entity(
     tableName = "tracking_events",
-    foreignKeys = [ForeignKey(
-        entity = ParcelEntity::class,
-        parentColumns = ["id"], childColumns = ["parcelId"],
-        onDelete = ForeignKey.CASCADE,
-    )],
+    foreignKeys =
+        [
+            ForeignKey(
+                entity = ParcelEntity::class,
+                parentColumns = ["id"],
+                childColumns = ["parcelId"],
+                onDelete = ForeignKey.CASCADE,
+            )
+        ],
     indices = [Index("parcelId")],
 )
 data class TrackingEventEntity(
@@ -44,7 +48,7 @@ data class TrackingEventEntity(
     val description: String,
     val location: String?,
     val status: String?,
-    val carrierCode: String?,   // null = the parcel's own carrier
+    val carrierCode: String?, // null = the parcel's own carrier
 )
 
 data class ParcelWithEvents(

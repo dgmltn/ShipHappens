@@ -51,11 +51,7 @@ kotlin {
             implementation(libs.koin.compose.viewmodel)
             implementation(libs.kotlinx.serialization.json)
         }
-        getByName("androidMain") {
-            dependencies {
-                implementation(libs.compose.ui.tooling)
-            }
-        }
+        getByName("androidMain") { dependencies { implementation(libs.compose.ui.tooling) } }
         getByName("androidHostTest") {
             dependencies {
                 implementation(libs.kotlin.test)
@@ -73,12 +69,13 @@ kotlin {
     }
 }
 
-
 // Companion to the sqlite-bundled-jvm test dependency above: :data's androidMain still
 // pulls the Android-native `sqlite-bundled` variant onto this classpath transitively, giving
 // two BundledSQLiteDriver class definitions whose winner would depend on classpath order.
 // Exclude the Android variant so the desktop driver wins deterministically in host tests.
-configurations.matching { it.name.startsWith("androidHostTest") }.configureEach {
-    exclude(group = "androidx.sqlite", module = "sqlite-bundled")
-    exclude(group = "androidx.sqlite", module = "sqlite-bundled-android")
-}
+configurations
+    .matching { it.name.startsWith("androidHostTest") }
+    .configureEach {
+        exclude(group = "androidx.sqlite", module = "sqlite-bundled")
+        exclude(group = "androidx.sqlite", module = "sqlite-bundled-android")
+    }

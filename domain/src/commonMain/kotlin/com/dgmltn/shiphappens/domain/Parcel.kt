@@ -13,7 +13,8 @@ fun normalizeTracking(raw: String): String =
  * screens agree on the current step.
  */
 val Parcel.effectiveStepIndex: Int
-    get() = if (status.stepIndex >= 0) status.stepIndex
+    get() =
+        if (status.stepIndex >= 0) status.stepIndex
         else events.mapNotNull { it.status?.stepIndex }.filter { it >= 0 }.maxOrNull() ?: 0
 
 data class Parcel(
@@ -28,14 +29,17 @@ data class Parcel(
     val etaWindowEnd: LocalTime? = null,
     val events: List<TrackingEvent> = emptyList(),
     /**
-     * The carrier's own sentence explaining a delay; null means not delayed. Orthogonal to
-     * [status] — a package can be IN_TRANSIT and late — so it never displaces the stage.
+     * The carrier's own sentence explaining a delay; null means not delayed. Orthogonal to [status]
+     * — a package can be IN_TRANSIT and late — so it never displaces the stage.
      */
     val delayNote: String? = null,
     val latestLocation: String? = null,
     /** The carrier this parcel was handed to, once its own carrier has named one. */
     val handoff: Handoff? = null,
-    /** The last four digits of the recipient's phone, given for this parcel; some carriers want them. */
+    /**
+     * The last four digits of the recipient's phone, given for this parcel; some carriers want
+     * them.
+     */
     val phoneLast4: String? = null,
     /**
      * True when the latest report held detail back for want of [phoneLast4]. Still true after
@@ -46,5 +50,6 @@ data class Parcel(
     val createdAt: Instant,
     val lastRefreshedAt: Instant? = null,
 ) {
-    val normalizedTracking: String get() = normalizeTracking(trackingNumber)
+    val normalizedTracking: String
+        get() = normalizeTracking(trackingNumber)
 }

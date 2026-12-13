@@ -10,17 +10,17 @@ import androidx.compose.ui.graphics.luminance
  * How many composables currently in the composition want light (white) status bar icons.
  *
  * Reference-counted rather than a simple flip-and-restore, so overlapping screens during a Nav3
- * transition don't fight. Navigating Detail -> "more details" web keeps both carrier-header
- * screens composed while the push animates; both may want light icons. Restoring dark on the
- * exiting screen's disposal (which lands *after* the entering screen ran) would flip the bar back
- * to dark under the new screen. Decrementing a count instead leaves it > 0, so the appearance holds.
+ * transition don't fight. Navigating Detail -> "more details" web keeps both carrier-header screens
+ * composed while the push animates; both may want light icons. Restoring dark on the exiting
+ * screen's disposal (which lands *after* the entering screen ran) would flip the bar back to dark
+ * under the new screen. Decrementing a count instead leaves it > 0, so the appearance holds.
  */
 internal val lightStatusBarIconRequests = mutableIntStateOf(0)
 
 /**
- * Requests the status bar icon appearance that stays legible over [headerColor], for as long as
- * the calling composable is in the composition: light (white) icons over a dark header, dark icons
- * (the app default) over a light one — e.g. Amazon's amber header gets dark icons, UPS's brown gets
+ * Requests the status bar icon appearance that stays legible over [headerColor], for as long as the
+ * calling composable is in the composition: light (white) icons over a dark header, dark icons (the
+ * app default) over a light one — e.g. Amazon's amber header gets dark icons, UPS's brown gets
  * white ones.
  *
  * Reactive by design: carrier accent colors resolve asynchronously (the state starts on a dark
@@ -46,5 +46,4 @@ fun StatusBarIconsForHeader(headerColor: Color) {
  * requests. Install exactly once, at the app root: a single owner of the bar state means there is
  * no dispose-ordering race between screens as they transition.
  */
-@Composable
-expect fun StatusBarIconsEffect()
+@Composable expect fun StatusBarIconsEffect()

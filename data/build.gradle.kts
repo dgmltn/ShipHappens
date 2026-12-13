@@ -50,6 +50,4 @@ dependencies {
     add("kspIosSimulatorArm64", libs.room3.compiler)
 }
 
-ksp {
-    arg("room.schemaLocation", "$projectDir/schemas")
-}
+ksp { arg("room.schemaLocation", "$projectDir/schemas") }

@@ -15,11 +15,7 @@ kotlin {
 
     sourceSets {
         all { languageSettings.optIn("kotlin.time.ExperimentalTime") }
-        commonMain.dependencies {
-            api(libs.kotlinx.datetime)
-        }
-        commonTest.dependencies {
-            implementation(libs.kotlin.test)
-        }
+        commonMain.dependencies { api(libs.kotlinx.datetime) }
+        commonTest.dependencies { implementation(libs.kotlin.test) }
     }
 }

@@ -9,5 +9,5 @@ data class GeoCacheEntity(
     @PrimaryKey val key: String,
     val lat: Double?,
     val lng: Double?,
-    val resolvedAt: Long,  // epoch millis
+    val resolvedAt: Long, // epoch millis
 )

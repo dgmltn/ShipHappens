@@ -32,26 +32,37 @@ class WebLoginViewModel(
 ) : ViewModel() {
 
     private val target: Pair<WebProviderSpec, LoginRecipe>? =
-        registry.all().filterIsInstance<WebCapableSource>()
-            .firstOrNull { it.webSpec.sourceId == sourceId }?.webSpec
+        registry
+            .all()
+            .filterIsInstance<WebCapableSource>()
+            .firstOrNull { it.webSpec.sourceId == sourceId }
+            ?.webSpec
             ?.let { spec -> spec.login?.let { spec to it } }
 
     private val done = MutableStateFlow(false)
 
-    val state: StateFlow<WebLoginUiState> = done.map { d ->
-        target?.let { (spec, login) ->
-            WebLoginUiState(
-                url = login.url, name = spec.carrier.displayName,
-                accentHex = spec.carrier.accentColorHex ?: "#17150F", spec = spec, done = d,
-            )
-        } ?: WebLoginUiState(done = d)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WebLoginUiState())
+    val state: StateFlow<WebLoginUiState> =
+        done
+            .map { d ->
+                target?.let { (spec, login) ->
+                    WebLoginUiState(
+                        url = login.url,
+                        name = spec.carrier.displayName,
+                        accentHex = spec.carrier.accentColorHex ?: "#17150F",
+                        spec = spec,
+                        done = d,
+                    )
+                } ?: WebLoginUiState(done = d)
+            }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WebLoginUiState())
 
     fun onEvent(event: PageEvent) {
         if (event is PageEvent.LoggedIn && event.loggedIn && !done.value) {
             viewModelScope.launch {
-                settings.updateSourceConfig(sourceId) { it.copy(values = it.values + ("loggedIn" to "true")) }
-                cookieJar.flush()  // force cookie persistence so the session survives process death
+                settings.updateSourceConfig(sourceId) {
+                    it.copy(values = it.values + ("loggedIn" to "true"))
+                }
+                cookieJar.flush() // force cookie persistence so the session survives process death
                 done.value = true
             }
         }

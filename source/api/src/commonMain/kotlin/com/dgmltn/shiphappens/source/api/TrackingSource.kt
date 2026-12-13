@@ -11,22 +11,32 @@ data class SourceDescriptor(
     val implemented: Boolean = true,
 )
 
-enum class FailureReason { AUTH, NETWORK, NOT_FOUND, RATE_LIMITED, UNKNOWN }
+enum class FailureReason {
+    AUTH,
+    NETWORK,
+    NOT_FOUND,
+    RATE_LIMITED,
+    UNKNOWN,
+}
 
 sealed interface SourceResult<out T> {
     data class Success<T>(val value: T) : SourceResult<T>
-    data class Failure(val reason: FailureReason, val message: String? = null) : SourceResult<Nothing>
+
+    data class Failure(val reason: FailureReason, val message: String? = null) :
+        SourceResult<Nothing>
 }
 
 interface TrackingSource {
     val descriptor: SourceDescriptor
+
     /** Cheap, local-only recognition. Null = "not mine / don't know". */
     fun detectCarrier(trackingNumber: String): Carrier?
+
     /**
      * Implementations should return [SourceResult.Failure] rather than throwing; the repository
-     * additionally guards against thrown exceptions. [phoneLast4] is the recipient's phone
-     * digits when the user gave them for this parcel; a source whose carrier has no use for them
-     * ignores them.
+     * additionally guards against thrown exceptions. [phoneLast4] is the recipient's phone digits
+     * when the user gave them for this parcel; a source whose carrier has no use for them ignores
+     * them.
      */
     suspend fun track(
         trackingNumber: String,

@@ -12,6 +12,10 @@ import com.dgmltn.shiphappens.geo.LatLng
 import com.dgmltn.shiphappens.geo.PlaceKey
 import com.dgmltn.shiphappens.geo.chooseCities
 import com.dgmltn.shiphappens.geo.isCityOnly
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,15 +26,11 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.days
-import kotlin.time.Duration.Companion.seconds
-import kotlin.time.Instant
 
 /**
  * Coordinates for carrier place names, remembered across parcels (hubs repeat constantly).
- * Resolution happens only while someone collects [observe] — i.e. while a detail screen is
- * open — so background refresh never spends geocoder quota.
+ * Resolution happens only while someone collects [observe] — i.e. while a detail screen is open —
+ * so background refresh never spends geocoder quota.
  */
 class GeoRepository(
     private val dao: GeoDao,
@@ -55,7 +55,8 @@ class GeoRepository(
                 .map { rows ->
                     val found = mutableMapOf<String, LatLng>()
                     for (r in rows) {
-                        if (isCityOnly(r.key)) continue  // a guess cached before city-only places were route-aware
+                        if (isCityOnly(r.key))
+                            continue // a guess cached before city-only places were route-aware
                         val lat = r.lat
                         val lng = r.lng
                         if (lat != null && lng != null) found[r.key] = LatLng(lat, lng)
@@ -69,10 +70,14 @@ class GeoRepository(
     }
 
     /** Unlike [observe], this lets failures propagate so tests can see them. */
-    internal suspend fun resolve(places: List<String>) = resolveKeys(places.mapNotNull(PlaceKey::normalize).distinct()) {}
+    internal suspend fun resolve(places: List<String>) =
+        resolveKeys(places.mapNotNull(PlaceKey::normalize).distinct()) {}
 
     /** Geocoding is best-effort: a failure must not end the flow of already-cached coordinates. */
-    private suspend fun resolveKeysBestEffort(keys: List<String>, onCitiesChosen: (Map<String, LatLng>) -> Unit) {
+    private suspend fun resolveKeysBestEffort(
+        keys: List<String>,
+        onCitiesChosen: (Map<String, LatLng>) -> Unit,
+    ) {
         try {
             resolveKeys(keys, onCitiesChosen)
         } catch (e: CancellationException) {
@@ -82,11 +87,15 @@ class GeoRepository(
         }
     }
 
-    private suspend fun resolveKeys(keys: List<String>, onCitiesChosen: (Map<String, LatLng>) -> Unit) {
+    private suspend fun resolveKeys(
+        keys: List<String>,
+        onCitiesChosen: (Map<String, LatLng>) -> Unit,
+    ) {
         val now = clock.now()
         val cached = dao.get(keys).associateBy { it.key }
         fun isStale(row: GeoCacheEntity?) =
-            row == null || (row.lat == null && now - Instant.fromEpochMilliseconds(row.resolvedAt) > MISS_TTL)
+            row == null ||
+                (row.lat == null && now - Instant.fromEpochMilliseconds(row.resolvedAt) > MISS_TTL)
         val (cityOnly, placed) = keys.partition(::isCityOnly)
         val unresolved = ArrayList<String>()
         val bundledHits = ArrayList<GeoCacheEntity>()
@@ -105,34 +114,43 @@ class GeoRepository(
                 unresolved += k
             }
         }
-        // One write so the map shows the whole bundled route at once instead of growing a stop at a time.
+        // One write so the map shows the whole bundled route at once instead of growing a stop at a
+        // time.
         if (bundledHits.isNotEmpty()) dao.upsertAll(bundledHits)
         // A bare city name is never sent to the platform geocoder: it can only guess, and guesses
         // anywhere in the world (Vista, WA for Amazon's "Vista, US").
         if (cityOnly.isNotEmpty()) {
             val home = if (known.isEmpty()) home() else null
-            val choices = chooseCities(cityOnly, cityOnly.associateWith { candidatesOf(it) }, known, home)
+            val choices =
+                chooseCities(cityOnly, cityOnly.associateWith { candidatesOf(it) }, known, home)
             if (choices.isNotEmpty()) onCitiesChosen(choices.mapValues { it.value.at })
         }
         var platformBudget = MAX_PLATFORM_LOOKUPS
         for (k in unresolved) {
-            if (platformBudget == 0) break  // the rest resolve next time the screen opens
+            if (platformBudget == 0) break // the rest resolve next time the screen opens
             platformBudget--
-            val result = lookupOrUnavailable { withTimeoutOrNull(platformTimeout) { platform.lookup(k) } ?: GeoResult.Unavailable }
+            val result = lookupOrUnavailable {
+                withTimeoutOrNull(platformTimeout) { platform.lookup(k) } ?: GeoResult.Unavailable
+            }
             when (val r = result) {
-                is GeoResult.Found -> dao.upsert(if (r.at.isValid) hit(k, r.at, now) else miss(k, now))
+                is GeoResult.Found ->
+                    dao.upsert(if (r.at.isValid) hit(k, r.at, now) else miss(k, now))
                 GeoResult.NotFound -> dao.upsert(miss(k, now))
-                GeoResult.Unavailable -> Unit  // offline or throttled: ask again next time
+                GeoResult.Unavailable -> Unit // offline or throttled: ask again next time
             }
         }
     }
 
-    /** Where the user's parcels usually end up: the most frequent delivered location we can place. */
+    /**
+     * Where the user's parcels usually end up: the most frequent delivered location we can place.
+     */
     private suspend fun home(): LatLng? {
-        val counts = dao.deliveredLocations()
-            .mapNotNull(PlaceKey::normalize)
-            .filterNot(::isCityOnly)
-            .groupingBy { it }.eachCount()
+        val counts =
+            dao.deliveredLocations()
+                .mapNotNull(PlaceKey::normalize)
+                .filterNot(::isCityOnly)
+                .groupingBy { it }
+                .eachCount()
         val cached = dao.get(counts.keys.toList()).associateBy { it.key }
         for (key in counts.entries.sortedByDescending { it.value }.map { it.key }) {
             val row = cached[key]
@@ -166,9 +184,11 @@ class GeoRepository(
             GeoResult.Unavailable
         }
 
-    private fun hit(key: String, at: LatLng, now: Instant) = GeoCacheEntity(key, at.lat, at.lng, now.toEpochMilliseconds())
+    private fun hit(key: String, at: LatLng, now: Instant) =
+        GeoCacheEntity(key, at.lat, at.lng, now.toEpochMilliseconds())
 
-    private fun miss(key: String, now: Instant) = GeoCacheEntity(key, null, null, now.toEpochMilliseconds())
+    private fun miss(key: String, now: Instant) =
+        GeoCacheEntity(key, null, null, now.toEpochMilliseconds())
 
     private companion object {
         val MISS_TTL = 30.days

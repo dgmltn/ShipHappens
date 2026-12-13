@@ -1,3 +1,1 @@
-plugins {
-    id("shiphappens.source-module")
-}
+plugins { id("shiphappens.source-module") }

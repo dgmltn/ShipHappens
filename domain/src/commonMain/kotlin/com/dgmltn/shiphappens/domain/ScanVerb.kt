@@ -1,10 +1,10 @@
 package com.dgmltn.shiphappens.domain
 
 /**
- * The movement a scan's wording reports, as one display word — "Arrived", "Departed",
- * "Processed" — or null when it names none (a stage line, a delivery). Carrier-neutral: it
- * reads the few English stems every carrier uses, so a list of scans can say "Arrived San
- * Diego" whatever the carrier wrote after the verb.
+ * The movement a scan's wording reports, as one display word — "Arrived", "Departed", "Processed" —
+ * or null when it names none (a stage line, a delivery). Carrier-neutral: it reads the few English
+ * stems every carrier uses, so a list of scans can say "Arrived San Diego" whatever the carrier
+ * wrote after the verb.
  */
 fun scanVerb(description: String): String? {
     val t = description.lowercase().trim()

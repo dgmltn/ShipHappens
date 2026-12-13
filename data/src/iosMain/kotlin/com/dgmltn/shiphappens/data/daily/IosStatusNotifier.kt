@@ -78,15 +78,19 @@ class IosStatusNotifier : StatusNotifier {
         userInfo: Map<Any?, Any?>,
         identifier: String = NSUUID().UUIDString,
     ) {
-        val content = UNMutableNotificationContent().apply {
-            setTitle(title)
-            setBody(body)
-            setThreadIdentifier(thread)
-            setUserInfo(userInfo)
-        }
-        val request = UNNotificationRequest.requestWithIdentifier(
-            identifier = identifier, content = content, trigger = null,
-        )
+        val content =
+            UNMutableNotificationContent().apply {
+                setTitle(title)
+                setBody(body)
+                setThreadIdentifier(thread)
+                setUserInfo(userInfo)
+            }
+        val request =
+            UNNotificationRequest.requestWithIdentifier(
+                identifier = identifier,
+                content = content,
+                trigger = null,
+            )
         UNUserNotificationCenter.currentNotificationCenter().addNotificationRequest(request, null)
     }
 

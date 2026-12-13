@@ -9,7 +9,10 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 
-/** What every WebSource built from a spec must satisfy: identity from the carrier, detection from its pattern, a clean failure without a scraper. */
+/**
+ * What every WebSource built from a spec must satisfy: identity from the carrier, detection from
+ * its pattern, a clean failure without a scraper.
+ */
 object WebSourceContract {
     fun verify(spec: WebProviderSpec, claims: List<String>, rejects: List<String>) {
         val source = WebSource(spec, NoWebScraper)

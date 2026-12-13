@@ -21,18 +21,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dgmltn.shiphappens.data.settings.RefreshFrequency
-import com.dgmltn.shiphappens.domain.designTime
-import kotlinx.datetime.LocalTime
-import com.dgmltn.shiphappens.ui.components.ToastOverlay
 import com.dgmltn.shiphappens.design.*
-import androidx.compose.ui.tooling.preview.Preview
+import com.dgmltn.shiphappens.domain.designTime
+import com.dgmltn.shiphappens.ui.components.ToastOverlay
+import kotlinx.datetime.LocalTime
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun SettingsScreen(onBack: () -> Unit, onOpenLogin: (String) -> Unit = {}, vm: SettingsViewModel = koinViewModel()) {
+fun SettingsScreen(
+    onBack: () -> Unit,
+    onOpenLogin: (String) -> Unit = {},
+    vm: SettingsViewModel = koinViewModel(),
+) {
     val s by vm.state.collectAsState()
     val permission = rememberNotificationPermissionController()
     SettingsContent(
@@ -73,18 +77,31 @@ fun SettingsContent(
     androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().background(ShipColors.bg)) {
         Column(Modifier.fillMaxSize()) {
             Row(
-                Modifier.fillMaxWidth().background(ShipColors.card)
+                Modifier.fillMaxWidth()
+                    .background(ShipColors.card)
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
                     .padding(start = 20.dp, end = 20.dp, top = 26.dp, bottom = 16.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("‹", style = ShipTheme.typography.heading, color = ShipColors.ink,
-                    modifier = Modifier.clip(RoundedCornerShape(13.dp)).border(1.dp, ShipColors.hairlineStrong, RoundedCornerShape(13.dp))
-                        .clickable(onClick = onBack).padding(horizontal = 16.dp, vertical = 6.dp))
+                Text(
+                    "‹",
+                    style = ShipTheme.typography.heading,
+                    color = ShipColors.ink,
+                    modifier =
+                        Modifier.clip(RoundedCornerShape(13.dp))
+                            .border(1.dp, ShipColors.hairlineStrong, RoundedCornerShape(13.dp))
+                            .clickable(onClick = onBack)
+                            .padding(horizontal = 16.dp, vertical = 6.dp),
+                )
                 Text("Settings", style = ShipTheme.typography.display, color = ShipColors.ink)
             }
 
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 34.dp)) {
+            Column(
+                Modifier.fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 34.dp)
+            ) {
                 SectionLabel("Direct carrier APIs", Modifier.padding(start = 4.dp, bottom = 10.dp))
                 state.carriers.forEach { SourceCard(it, onToggle, onSignIn, onSignOut) }
                 Spacer(Modifier.height(10.dp))
@@ -100,7 +117,8 @@ fun SettingsContent(
                 )
                 Text(
                     "Signing in to a carrier is stored on this device only and used to fetch live tracking status from that carrier's website.",
-                    color = ShipColors.faint, style = ShipTheme.typography.caption,
+                    color = ShipColors.faint,
+                    style = ShipTheme.typography.caption,
                     modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 16.dp),
                 )
             }
@@ -117,8 +135,12 @@ fun SettingsContent(
 @Composable
 private fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
     Column(
-        Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(18.dp)).background(ShipColors.card)
-            .border(1.dp, ShipColors.hairline, RoundedCornerShape(18.dp)).padding(16.dp),
+        Modifier.fillMaxWidth()
+            .padding(bottom = 12.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(ShipColors.card)
+            .border(1.dp, ShipColors.hairline, RoundedCornerShape(18.dp))
+            .padding(16.dp),
         content = content,
     )
 }
@@ -132,18 +154,32 @@ private fun SourceCard(
 ) {
     val accent = colorFromHex(card.accentHex)
     SettingsCard {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             androidx.compose.foundation.layout.Box(
                 Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(accent),
                 contentAlignment = Alignment.Center,
-            ) { Text("📦", fontSize = 15.sp) }
+            ) {
+                Text("📦", fontSize = 15.sp)
+            }
             Column(Modifier.weight(1f)) {
                 Text(card.name, style = ShipTheme.typography.bodyStrong, color = ShipColors.ink)
-                Text(card.statusText, style = ShipTheme.typography.captionStrong, color = colorFromHex(card.statusColorHex))
+                Text(
+                    card.statusText,
+                    style = ShipTheme.typography.captionStrong,
+                    color = colorFromHex(card.statusColorHex),
+                )
             }
             Switch(
-                checked = card.enabled, onCheckedChange = { onToggle(card.id) },
-                colors = SwitchDefaults.colors(checkedTrackColor = accent, uncheckedTrackColor = ShipColors.toggleOff),
+                checked = card.enabled,
+                onCheckedChange = { onToggle(card.id) },
+                colors =
+                    SwitchDefaults.colors(
+                        checkedTrackColor = accent,
+                        uncheckedTrackColor = ShipColors.toggleOff,
+                    ),
             )
         }
         if (card.webCapable && card.enabled) {
@@ -164,26 +200,56 @@ private fun SyncCard(
     SettingsCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Auto-import from clipboard", style = ShipTheme.typography.bodyStrong, color = ShipColors.ink)
-                Text("Detect tracking numbers when you open the app", style = ShipTheme.typography.caption, color = ShipColors.muted)
+                Text(
+                    "Auto-import from clipboard",
+                    style = ShipTheme.typography.bodyStrong,
+                    color = ShipColors.ink,
+                )
+                Text(
+                    "Detect tracking numbers when you open the app",
+                    style = ShipTheme.typography.caption,
+                    color = ShipColors.muted,
+                )
             }
-            Switch(checked = autoImport, onCheckedChange = onAutoImport,
-                colors = SwitchDefaults.colors(checkedTrackColor = ShipColors.ink, uncheckedTrackColor = ShipColors.toggleOff))
+            Switch(
+                checked = autoImport,
+                onCheckedChange = onAutoImport,
+                colors =
+                    SwitchDefaults.colors(
+                        checkedTrackColor = ShipColors.ink,
+                        uncheckedTrackColor = ShipColors.toggleOff,
+                    ),
+            )
         }
         Spacer(Modifier.height(15.dp))
         Text("Refresh frequency", style = ShipTheme.typography.bodyStrong, color = ShipColors.ink)
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            listOf(RefreshFrequency.FIFTEEN_MIN to "15 min", RefreshFrequency.ONE_HOUR to "1 hour", RefreshFrequency.MANUAL to "Manual").forEach { (f, label) ->
-                val active = frequency == f
-                Text(label, style = ShipTheme.typography.labelStrong,
-                    color = if (active) Color.White else Color(0xFF6B665C),
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(11.dp))
-                        .background(if (active) ShipColors.ink else ShipColors.card)
-                        .border(1.dp, if (active) ShipColors.ink else ShipColors.hairline, RoundedCornerShape(11.dp))
-                        .clickable { onFrequency(f) }.padding(vertical = 9.dp))
-            }
+            listOf(
+                    RefreshFrequency.FIFTEEN_MIN to "15 min",
+                    RefreshFrequency.ONE_HOUR to "1 hour",
+                    RefreshFrequency.MANUAL to "Manual",
+                )
+                .forEach { (f, label) ->
+                    val active = frequency == f
+                    Text(
+                        label,
+                        style = ShipTheme.typography.labelStrong,
+                        color = if (active) Color.White else Color(0xFF6B665C),
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        modifier =
+                            Modifier.weight(1f)
+                                .clip(RoundedCornerShape(11.dp))
+                                .background(if (active) ShipColors.ink else ShipColors.card)
+                                .border(
+                                    1.dp,
+                                    if (active) ShipColors.ink else ShipColors.hairline,
+                                    RoundedCornerShape(11.dp),
+                                )
+                                .clickable { onFrequency(f) }
+                                .padding(vertical = 9.dp),
+                    )
+                }
         }
     }
 }
@@ -201,38 +267,69 @@ private fun DailyUpdateCard(
     SettingsCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Daily update", style = ShipTheme.typography.bodyStrong, color = ShipColors.ink)
+                Text(
+                    "Daily update",
+                    style = ShipTheme.typography.bodyStrong,
+                    color = ShipColors.ink,
+                )
                 Text(
                     "Check undelivered packages every morning and notify you when something changes",
-                    style = ShipTheme.typography.caption, color = ShipColors.muted,
+                    style = ShipTheme.typography.caption,
+                    color = ShipColors.muted,
                 )
             }
-            Switch(checked = enabled, onCheckedChange = onEnabled,
-                colors = SwitchDefaults.colors(checkedTrackColor = ShipColors.ink, uncheckedTrackColor = ShipColors.toggleOff))
+            Switch(
+                checked = enabled,
+                onCheckedChange = onEnabled,
+                colors =
+                    SwitchDefaults.colors(
+                        checkedTrackColor = ShipColors.ink,
+                        uncheckedTrackColor = ShipColors.toggleOff,
+                    ),
+            )
         }
         if (enabled) {
             Spacer(Modifier.height(12.dp))
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(11.dp)).clickable { picking = true }
+                Modifier.fillMaxWidth()
+                    .clip(RoundedCornerShape(11.dp))
+                    .clickable { picking = true }
                     .border(1.dp, ShipColors.hairline, RoundedCornerShape(11.dp))
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Check at", style = ShipTheme.typography.labelStrong, color = ShipColors.ink,
-                    modifier = Modifier.weight(1f))
-                Text(time.designTime(is24Hour), style = ShipTheme.typography.labelStrong, color = ShipColors.ink)
+                Text(
+                    "Check at",
+                    style = ShipTheme.typography.labelStrong,
+                    color = ShipColors.ink,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    time.designTime(is24Hour),
+                    style = ShipTheme.typography.labelStrong,
+                    color = ShipColors.ink,
+                )
             }
         }
         if (blocked) {
             Spacer(Modifier.height(10.dp))
             Text(
                 "Notifications are turned off for Ship Happens. Turn them on in system settings to get daily updates.",
-                style = ShipTheme.typography.caption, color = ShipColors.faint,
+                style = ShipTheme.typography.caption,
+                color = ShipColors.faint,
             )
         }
     }
     if (picking) {
-        DailyTimePickerDialog(time, is24Hour, onDismiss = { picking = false }, onConfirm = { onTime(it); picking = false })
+        DailyTimePickerDialog(
+            time,
+            is24Hour,
+            onDismiss = { picking = false },
+            onConfirm = {
+                onTime(it)
+                picking = false
+            },
+        )
     }
 }
 
@@ -244,13 +341,18 @@ private fun DailyTimePickerDialog(
     onDismiss: () -> Unit,
     onConfirm: (LocalTime) -> Unit,
 ) {
-    val pickerState = androidx.compose.material3.rememberTimePickerState(
-        initialHour = initial.hour, initialMinute = initial.minute, is24Hour = is24Hour,
-    )
+    val pickerState =
+        androidx.compose.material3.rememberTimePickerState(
+            initialHour = initial.hour,
+            initialMinute = initial.minute,
+            is24Hour = is24Hour,
+        )
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = {
-            TextButton(onClick = { onConfirm(LocalTime(pickerState.hour, pickerState.minute)) }) { Text("Set") }
+            TextButton(onClick = { onConfirm(LocalTime(pickerState.hour, pickerState.minute)) }) {
+                Text("Set")
+            }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
         text = { androidx.compose.material3.TimePicker(state = pickerState) },
@@ -263,17 +365,26 @@ private fun Preview_SettingsContent_SourcesDisabled() {
     ShipTheme {
         SettingsContent(
             SettingsUiState(
-                carriers = listOf(
-                    SourceCardUi(
-                        id = "ups", name = "UPS", accentHex = "#5A3A22", enabled = false,
-                        statusText = "Not connected", statusColorHex = "#A8A296",
-                    ),
-                    SourceCardUi(
-                        id = "usps", name = "USPS", accentHex = "#1E3A8F", enabled = false,
-                        statusText = "Not connected", statusColorHex = "#A8A296",
-                    ),
-                ),
-            ),
+                carriers =
+                    listOf(
+                        SourceCardUi(
+                            id = "ups",
+                            name = "UPS",
+                            accentHex = "#5A3A22",
+                            enabled = false,
+                            statusText = "Not connected",
+                            statusColorHex = "#A8A296",
+                        ),
+                        SourceCardUi(
+                            id = "usps",
+                            name = "USPS",
+                            accentHex = "#1E3A8F",
+                            enabled = false,
+                            statusText = "Not connected",
+                            statusColorHex = "#A8A296",
+                        ),
+                    )
+            )
         )
     }
 }
@@ -284,21 +395,30 @@ private fun Preview_SettingsContent_SourcesEnabled() {
     ShipTheme {
         SettingsContent(
             SettingsUiState(
-                carriers = listOf(
-                    SourceCardUi(
-                        id = "ups", name = "UPS", accentHex = "#5A3A22", enabled = true,
-                        statusText = "Connected · syncing", statusColorHex = "#1F7A4D",
+                carriers =
+                    listOf(
+                        SourceCardUi(
+                            id = "ups",
+                            name = "UPS",
+                            accentHex = "#5A3A22",
+                            enabled = true,
+                            statusText = "Connected · syncing",
+                            statusColorHex = "#1F7A4D",
+                        ),
+                        SourceCardUi(
+                            id = "amazon",
+                            name = "Amazon",
+                            accentHex = "#995C00",
+                            enabled = true,
+                            statusText = "Coming soon",
+                            statusColorHex = "#A8A296",
+                        ),
                     ),
-                    SourceCardUi(
-                        id = "amazon", name = "Amazon", accentHex = "#995C00", enabled = true,
-                        statusText = "Coming soon", statusColorHex = "#A8A296",
-                    ),
-                ),
                 autoImport = true,
                 frequency = RefreshFrequency.ONE_HOUR,
                 dailyUpdateEnabled = true,
                 dailyUpdateTime = LocalTime(8, 0),
-            ),
+            )
         )
     }
 }

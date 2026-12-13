@@ -23,10 +23,16 @@ actual fun platformDataModule(): Module = module {
     }
     single {
         Room.inMemoryDatabaseBuilder<ShipHappensDb>()
-            .setDriver(BundledSQLiteDriver()).setQueryCoroutineContext(Dispatchers.IO).build()
+            .setDriver(BundledSQLiteDriver())
+            .setQueryCoroutineContext(Dispatchers.IO)
+            .build()
     }
     single<Geocoder>(named(PLATFORM_GEOCODER)) { UnavailableGeocoder }
-    single<ClipboardReader> { object : ClipboardReader { override suspend fun readText(): String? = null } }
+    single<ClipboardReader> {
+        object : ClipboardReader {
+            override suspend fun readText(): String? = null
+        }
+    }
     single<StatusNotifier> { NoOpStatusNotifier }
     single<DailyRefreshScheduler> { NoOpDailyRefreshScheduler }
     single<TimeFormat> { TwelveHourFormat }

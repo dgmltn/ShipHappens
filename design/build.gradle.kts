@@ -35,4 +35,7 @@ kotlin {
     }
 }
 
-compose.resources { packageOfResClass = "com.dgmltn.shiphappens.design.res"; publicResClass = true }
+compose.resources {
+    packageOfResClass = "com.dgmltn.shiphappens.design.res"
+    publicResClass = true
+}

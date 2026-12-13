@@ -15,7 +15,8 @@ internal fun nearestStop(points: List<Offset>, tap: Offset, radiusPx: Float): In
     return best
 }
 
-internal fun nextSelection(current: Int?, hit: Int?): Int? = if (hit == null || hit == current) null else hit
+internal fun nextSelection(current: Int?, hit: Int?): Int? =
+    if (hit == null || hit == current) null else hit
 
 /** A selection index only means something for the stop list it was made against. */
 internal fun selectionFor(previousStops: List<StopUi>, previous: Int?, stops: List<StopUi>): Int? =

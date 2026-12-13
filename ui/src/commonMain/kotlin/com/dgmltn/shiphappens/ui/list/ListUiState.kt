@@ -1,6 +1,9 @@
 package com.dgmltn.shiphappens.ui.list
 
-enum class ListTab { ACTIVE, ARCHIVED }
+enum class ListTab {
+    ACTIVE,
+    ARCHIVED,
+}
 
 data class RingUi(val number: Int, val fraction: Float)
 

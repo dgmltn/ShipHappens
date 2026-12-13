@@ -2,21 +2,22 @@ package com.dgmltn.shiphappens.source.webview
 
 /**
  * Builds the two JS programs injected into provider pages. Pure string assembly — kept in
- * commonMain so tests lock the JS surface without a browser. The bridge object (name
- * [BRIDGE_NAME]) is injected from Kotlin and exposes `postMessage(string)`.
+ * commonMain so tests lock the JS surface without a browser. The bridge object (name [BRIDGE_NAME])
+ * is injected from Kotlin and exposes `postMessage(string)`.
  */
 object BridgeScripts {
     const val BRIDGE_NAME = "shipBridge"
 
-    private fun jsString(s: String): String = "\"" + s
-        .replace("\\", "\\\\").replace("\"", "\\\"")
-        .replace("\n", "\\n").replace("\r", "") + "\""
+    private fun jsString(s: String): String =
+        "\"" +
+            s.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n").replace("\r", "") +
+            "\""
 
     /**
      * Installed at document start: taps window.fetch and XMLHttpRequest; response bodies whose
-     * request URL matches any pattern are posted as {kind:'api', url, body} bridge payloads.
-     * URLs are resolved against the page first, so a host-anchored pattern also matches a page
-     * that fetches a relative path.
+     * request URL matches any pattern are posted as {kind:'api', url, body} bridge payloads. URLs
+     * are resolved against the page first, so a host-anchored pattern also matches a page that
+     * fetches a relative path.
      */
     fun captureScript(apiUrlPatterns: List<String>): String {
         val patternArray = apiUrlPatterns.joinToString(",") { "new RegExp(${jsString(it)})" }
@@ -52,7 +53,8 @@ object BridgeScripts {
     return origSend.apply(this, arguments);
   };
 })();
-""".trimIndent()
+"""
+            .trimIndent()
     }
 
     /**
@@ -131,23 +133,26 @@ object BridgeScripts {
     finish({page: 'empty', why: 'extractorThrew', error: '' + (e && e.message ? e.message : e)});
   }
 })();
-""".trimIndent()
+"""
+            .trimIndent()
     }
 
     /** How long an async extractor may defer before the runner reports empty. */
     private const val ASYNC_BACKSTOP_MS = 8_000
 
     /**
-     * The common "is this session signed in?" probe: any of [selectors] present (a logout link,
-     * an avatar), or [textPattern] (a case-insensitive JS regex source) found in the page text.
+     * The common "is this session signed in?" probe: any of [selectors] present (a logout link, an
+     * avatar), or [textPattern] (a case-insensitive JS regex source) found in the page text.
      * Carriers whose chrome needs more than that (Amazon's account menu) write their own.
      */
-    fun loggedInProbe(selectors: List<String>, textPattern: String): String = """
+    fun loggedInProbe(selectors: List<String>, textPattern: String): String =
+        """
 (function() {
   try {
     if (document.querySelector(${jsString(selectors.joinToString(", "))})) return true;
     return new RegExp(${jsString(textPattern)}, 'i').test((document.body && document.body.innerText) || '');
   } catch (e) { return false; }
 })()
-""".trimIndent()
+"""
+            .trimIndent()
 }

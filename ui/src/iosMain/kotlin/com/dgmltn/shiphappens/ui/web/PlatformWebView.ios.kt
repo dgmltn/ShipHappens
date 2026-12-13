@@ -20,6 +20,9 @@ actual fun PlatformWebView(
 ) {
     // WKWebView actual is a future phase (spec §9).
     Box(modifier, contentAlignment = Alignment.Center) {
-        Text("The in-app ${spec.carrier.displayName} page isn't available on iOS yet.", Modifier.padding(24.dp))
+        Text(
+            "The in-app ${spec.carrier.displayName} page isn't available on iOS yet.",
+            Modifier.padding(24.dp),
+        )
     }
 }

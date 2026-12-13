@@ -17,8 +17,8 @@ class MainActivity : ComponentActivity() {
 
     /**
      * Set from the launch intent and from onNewIntent (the activity is singleTop, so a tapped
-     * notification re-enters the running instance rather than recreating it). App() clears it
-     * once it has pushed the route, so a configuration change doesn't re-navigate.
+     * notification re-enters the running instance rather than recreating it). App() clears it once
+     * it has pushed the route, so a configuration change doesn't re-navigate.
      */
     private val pendingDeepLink = mutableStateOf<DeepLink?>(null)
 

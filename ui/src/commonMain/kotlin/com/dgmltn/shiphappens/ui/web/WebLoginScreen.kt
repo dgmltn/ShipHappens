@@ -31,20 +31,34 @@ fun WebLoginScreen(sourceId: String, onBack: () -> Unit) {
 
     Column(Modifier.fillMaxSize().background(ShipColors.bg)) {
         Row(
-            Modifier.fillMaxWidth().background(colorFromHex(s.accentHex))
+            Modifier.fillMaxWidth()
+                .background(colorFromHex(s.accentHex))
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
                 .padding(horizontal = 20.dp, vertical = 14.dp),
-            horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("‹ Cancel", color = Color.White, style = ShipTheme.typography.labelStrong,
-                modifier = Modifier.clip(RoundedCornerShape(11.dp)).background(Color.White.copy(alpha = .16f))
-                    .clickable(onClick = onBack).padding(horizontal = 14.dp, vertical = 8.dp))
-            Text("Sign in to ${s.name}", color = Color.White.copy(alpha = .9f), style = ShipTheme.typography.captionStrong)
+            Text(
+                "‹ Cancel",
+                color = Color.White,
+                style = ShipTheme.typography.labelStrong,
+                modifier =
+                    Modifier.clip(RoundedCornerShape(11.dp))
+                        .background(Color.White.copy(alpha = .16f))
+                        .clickable(onClick = onBack)
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+            )
+            Text(
+                "Sign in to ${s.name}",
+                color = Color.White.copy(alpha = .9f),
+                style = ShipTheme.typography.captionStrong,
+            )
         }
         val spec = s.spec
         if (spec != null) {
             PlatformWebView(
-                url = s.url, spec = spec,
+                url = s.url,
+                spec = spec,
                 onPayload = { /* login page produces no tracking payloads worth applying */ },
                 onEvent = vm::onEvent,
                 modifier = Modifier.fillMaxSize(),

@@ -54,30 +54,57 @@ fun DaysRing(
     val scrubbedPercent = percent.coerceIn(0f, 1f)
     Box(
         modifier = modifier.size(50.dp),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.fillMaxSize()) {
             val inset = 4.dp.toPx()
-            val arcSize = androidx.compose.ui.geometry.Size(size.width - inset * 2, size.height - inset * 2)
+            val arcSize =
+                androidx.compose.ui.geometry.Size(size.width - inset * 2, size.height - inset * 2)
             if (scrubbedPercent > 0f) {
                 val stroke = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round)
-                drawArc(ShipColors.hairline, 0f, 360f, false, Offset(inset, inset), arcSize, style = stroke)
-                drawArc(accentColor, -90f, 360f * scrubbedPercent, false, Offset(inset, inset), arcSize, style = stroke)
-            } else {
-                val stroke = Stroke(
-                    width = 4.dp.toPx(),
-                    cap = StrokeCap.Round,
-                    pathEffect = PathEffect.dashPathEffect(
-                        intervals = floatArrayOf(1.dp.toPx(), 6.dp.toPx()),
-                        phase = 0f
-                    )
+                drawArc(
+                    ShipColors.hairline,
+                    0f,
+                    360f,
+                    false,
+                    Offset(inset, inset),
+                    arcSize,
+                    style = stroke,
                 )
-                drawArc(ShipColors.hairline, 0f, 360f, false, Offset(inset, inset), arcSize, style = stroke)
+                drawArc(
+                    accentColor,
+                    -90f,
+                    360f * scrubbedPercent,
+                    false,
+                    Offset(inset, inset),
+                    arcSize,
+                    style = stroke,
+                )
+            } else {
+                val stroke =
+                    Stroke(
+                        width = 4.dp.toPx(),
+                        cap = StrokeCap.Round,
+                        pathEffect =
+                            PathEffect.dashPathEffect(
+                                intervals = floatArrayOf(1.dp.toPx(), 6.dp.toPx()),
+                                phase = 0f,
+                            ),
+                    )
+                drawArc(
+                    ShipColors.hairline,
+                    0f,
+                    360f,
+                    false,
+                    Offset(inset, inset),
+                    arcSize,
+                    style = stroke,
+                )
             }
         }
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy((-12).dp)
+            verticalArrangement = Arrangement.spacedBy((-12).dp),
         ) {
             Text(
                 text = text,
@@ -89,7 +116,7 @@ fun DaysRing(
                 color = textColor.copy(alpha = 0.5f),
                 // Below the type ramp's floor: nothing larger fits inside the ring.
                 fontSize = 8.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
             )
         }
     }
@@ -98,12 +125,5 @@ fun DaysRing(
 @Preview
 @Composable
 private fun Preview_DaysRing() {
-    ShipPreview {
-        FlowRow {
-            (0..8).reversed().forEach {
-                DaysRing(it)
-            }
-        }
-    }
+    ShipPreview { FlowRow { (0..8).reversed().forEach { DaysRing(it) } } }
 }
-

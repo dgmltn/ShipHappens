@@ -17,24 +17,18 @@ interface ParcelDao {
     @Query("SELECT * FROM parcels WHERE id = :id")
     suspend fun getById(id: String): ParcelWithEvents?
 
-    @Query("SELECT * FROM parcels WHERE isArchived = 0")
-    suspend fun allActive(): List<ParcelEntity>
+    @Query("SELECT * FROM parcels WHERE isArchived = 0") suspend fun allActive(): List<ParcelEntity>
 
-    @Query("SELECT normalizedTracking FROM parcels")
-    suspend fun normalizedNumbers(): List<String>
+    @Query("SELECT normalizedTracking FROM parcels") suspend fun normalizedNumbers(): List<String>
 
-    @Upsert
-    suspend fun upsertParcel(p: ParcelEntity)
+    @Upsert suspend fun upsertParcel(p: ParcelEntity)
 
     @Query("DELETE FROM tracking_events WHERE parcelId = :parcelId")
     suspend fun deleteEvents(parcelId: String)
 
-    @Insert
-    suspend fun insertEvents(events: List<TrackingEventEntity>)
+    @Insert suspend fun insertEvents(events: List<TrackingEventEntity>)
 
-    @Transaction
-    @Query(DELETE_DUPLICATE_EVENTS)
-    suspend fun deleteDuplicateEvents()
+    @Transaction @Query(DELETE_DUPLICATE_EVENTS) suspend fun deleteDuplicateEvents()
 
     suspend fun replaceEvents(parcelId: String, events: List<TrackingEventEntity>) {
         deleteEvents(parcelId)
@@ -50,8 +44,7 @@ interface ParcelDao {
     @Query("UPDATE parcels SET isArchived = 0, archivedAt = NULL WHERE id = :id")
     suspend fun restore(id: String)
 
-    @Query("DELETE FROM parcels WHERE id = :id")
-    suspend fun deleteParcel(id: String)
+    @Query("DELETE FROM parcels WHERE id = :id") suspend fun deleteParcel(id: String)
 }
 
 /** Keeps the first stored copy of each scan a parcel holds more than once. */

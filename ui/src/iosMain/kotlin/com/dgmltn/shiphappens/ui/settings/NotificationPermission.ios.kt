@@ -15,9 +15,14 @@ actual fun rememberNotificationPermissionController(): NotificationPermissionCon
     var granted by remember { mutableStateOf(false) }
     return remember {
         object : NotificationPermissionController {
-            override val isGranted: Boolean get() = granted
+            override val isGranted: Boolean
+                get() = granted
+
             override fun request(onResult: (Boolean) -> Unit) {
-                val options = UNAuthorizationOptionAlert or UNAuthorizationOptionSound or UNAuthorizationOptionBadge
+                val options =
+                    UNAuthorizationOptionAlert or
+                        UNAuthorizationOptionSound or
+                        UNAuthorizationOptionBadge
                 UNUserNotificationCenter.currentNotificationCenter()
                     .requestAuthorizationWithOptions(options) { allowed, _ ->
                         granted = allowed

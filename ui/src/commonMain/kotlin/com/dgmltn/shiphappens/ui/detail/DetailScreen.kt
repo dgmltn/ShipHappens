@@ -16,9 +16,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -41,11 +41,11 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dgmltn.shiphappens.design.*
-import com.dgmltn.shiphappens.ui.components.DelayNote
 import com.dgmltn.shiphappens.ui.StatusBarIconsForHeader
-import androidx.compose.ui.tooling.preview.Preview
+import com.dgmltn.shiphappens.ui.components.DelayNote
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -70,28 +70,59 @@ fun DetailContent(
     Column(Modifier.fillMaxSize().background(ShipColors.bg)) {
         // Carrier-colored header
         Column(
-            Modifier.fillMaxWidth().background(accent)
+            Modifier.fillMaxWidth()
+                .background(accent)
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
-                .padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 24.dp),
+                .padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = 24.dp)
         ) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text("‹ Back", color = Color.White, style = ShipTheme.typography.labelStrong,
-                    modifier = Modifier.clip(RoundedCornerShape(11.dp)).background(Color.White.copy(alpha = .16f))
-                        .clickable(onClick = onBack).padding(horizontal = 14.dp, vertical = 8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "‹ Back",
+                    color = Color.White,
+                    style = ShipTheme.typography.labelStrong,
+                    modifier =
+                        Modifier.clip(RoundedCornerShape(11.dp))
+                            .background(Color.White.copy(alpha = .16f))
+                            .clickable(onClick = onBack)
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     if (state.refreshing) {
-                        CircularProgressIndicator(Modifier.size(12.dp), color = Color.White.copy(alpha = .9f), strokeWidth = 1.5.dp)
+                        CircularProgressIndicator(
+                            Modifier.size(12.dp),
+                            color = Color.White.copy(alpha = .9f),
+                            strokeWidth = 1.5.dp,
+                        )
                     }
-                    Text(state.carrierLabel, color = Color.White.copy(alpha = .9f), style = ShipTheme.typography.captionStrong)
+                    Text(
+                        state.carrierLabel,
+                        color = Color.White.copy(alpha = .9f),
+                        style = ShipTheme.typography.captionStrong,
+                    )
                 }
             }
             Spacer(Modifier.height(20.dp))
             EditableTitle(state.name, onRename)
             Spacer(Modifier.height(9.dp))
-            Text(state.headline, color = Color.White.copy(alpha = .92f), style = ShipTheme.typography.bodyStrong)
+            Text(
+                state.headline,
+                color = Color.White.copy(alpha = .92f),
+                style = ShipTheme.typography.bodyStrong,
+            )
         }
 
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 34.dp)) {
+        Column(
+            Modifier.fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 34.dp)
+        ) {
             DetailCard {
                 CardLabel(state.windowLabel)
                 Text(state.windowText, color = ShipColors.ink, style = ShipTheme.typography.heading)
@@ -104,16 +135,34 @@ fun DetailContent(
             }
             Spacer(Modifier.height(14.dp))
             // Map card: the parcel's scanned stops when any resolved, otherwise a decorative pin.
-            Box(Modifier.fillMaxWidth().height(152.dp).clip(RoundedCornerShape(18.dp))
-                .background(Color(0xFFEEECE6)).border(1.dp, ShipColors.hairline, RoundedCornerShape(18.dp))) {
+            Box(
+                Modifier.fillMaxWidth()
+                    .height(152.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(Color(0xFFEEECE6))
+                    .border(1.dp, ShipColors.hairline, RoundedCornerShape(18.dp))
+            ) {
                 val route = state.route
                 if (route != null) {
                     RouteMap(route, accent, state.locationText)
                 } else {
-                    Box(Modifier.align(Alignment.Center).size(20.dp).clip(CircleShape).background(accent))
-                    Text(state.locationText ?: "package location", color = ShipColors.muted, style = ShipTheme.typography.caption,
-                        modifier = Modifier.align(Alignment.BottomStart).padding(12.dp)
-                            .clip(RoundedCornerShape(6.dp)).background(Color.White.copy(alpha = .72f)).padding(horizontal = 7.dp, vertical = 3.dp))
+                    Box(
+                        Modifier.align(Alignment.Center)
+                            .size(20.dp)
+                            .clip(CircleShape)
+                            .background(accent)
+                    )
+                    Text(
+                        state.locationText ?: "package location",
+                        color = ShipColors.muted,
+                        style = ShipTheme.typography.caption,
+                        modifier =
+                            Modifier.align(Alignment.BottomStart)
+                                .padding(12.dp)
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(Color.White.copy(alpha = .72f))
+                                .padding(horizontal = 7.dp, vertical = 3.dp),
+                    )
                 }
             }
             Spacer(Modifier.height(14.dp))
@@ -124,31 +173,76 @@ fun DetailContent(
                     // IntrinsicSize.Min + weight(1f) stretches the connector to exactly meet the
                     // next dot, however tall the text column gets — no fixed-height gaps.
                     Row(Modifier.height(IntrinsicSize.Min)) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.width(14.dp).fillMaxHeight()) {
-                            val dotColor = when (step.state) {
-                                StepState.DONE -> accent
-                                StepState.CURRENT -> Color.White
-                                StepState.TODO -> ShipColors.hairlineStrong
-                            }
-                            Box(Modifier.size(13.dp).clip(CircleShape).background(dotColor)
-                                .then(if (step.state == StepState.CURRENT) Modifier.border(3.dp, accent, CircleShape) else Modifier))
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.width(14.dp).fillMaxHeight(),
+                        ) {
+                            val dotColor =
+                                when (step.state) {
+                                    StepState.DONE -> accent
+                                    StepState.CURRENT -> Color.White
+                                    StepState.TODO -> ShipColors.hairlineStrong
+                                }
+                            Box(
+                                Modifier.size(13.dp)
+                                    .clip(CircleShape)
+                                    .background(dotColor)
+                                    .then(
+                                        if (step.state == StepState.CURRENT)
+                                            Modifier.border(3.dp, accent, CircleShape)
+                                        else Modifier
+                                    )
+                            )
                             if (i < state.timeline.lastIndex) {
-                                Box(Modifier.width(2.dp).weight(1f)
-                                    .background(if (step.state == StepState.TODO) ShipColors.segmentBg else accent))
+                                Box(
+                                    Modifier.width(2.dp)
+                                        .weight(1f)
+                                        .background(
+                                            if (step.state == StepState.TODO) ShipColors.segmentBg
+                                            else accent
+                                        )
+                                )
                             }
                         }
                         Spacer(Modifier.width(14.dp))
                         Column(
-                            if (i < state.timeline.lastIndex) Modifier.heightIn(min = 45.dp).padding(bottom = 4.dp)
+                            if (i < state.timeline.lastIndex)
+                                Modifier.heightIn(min = 45.dp).padding(bottom = 4.dp)
                             else Modifier.padding(bottom = 4.dp)
                         ) {
-                            Text(step.label, style = ShipTheme.typography.labelStrong,
-                                color = if (step.state == StepState.TODO) Color(0xFFB4AFA5) else ShipColors.ink)
-                            step.time?.let { Text(it, style = ShipTheme.typography.caption, color = ShipColors.faint) }
+                            Text(
+                                step.label,
+                                style = ShipTheme.typography.labelStrong,
+                                color =
+                                    if (step.state == StepState.TODO) Color(0xFFB4AFA5)
+                                    else ShipColors.ink,
+                            )
+                            step.time?.let {
+                                Text(
+                                    it,
+                                    style = ShipTheme.typography.caption,
+                                    color = ShipColors.faint,
+                                )
+                            }
                             step.scans.forEach { scan ->
-                                Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Text(scan.text, style = ShipTheme.typography.caption, color = ShipColors.muted, modifier = Modifier.weight(1f, fill = false))
-                                    scan.carrier?.let { Text(it, style = ShipTheme.typography.captionStrong, color = ShipColors.faint) }
+                                Row(
+                                    Modifier.padding(top = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    Text(
+                                        scan.text,
+                                        style = ShipTheme.typography.caption,
+                                        color = ShipColors.muted,
+                                        modifier = Modifier.weight(1f, fill = false),
+                                    )
+                                    scan.carrier?.let {
+                                        Text(
+                                            it,
+                                            style = ShipTheme.typography.captionStrong,
+                                            color = ShipColors.faint,
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -180,12 +274,20 @@ fun DetailContent(
             state.webCarrierName?.let { name ->
                 Spacer(Modifier.height(14.dp))
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(ShipColors.card)
+                    Modifier.fillMaxWidth()
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(ShipColors.card)
                         .border(1.dp, ShipColors.hairline, RoundedCornerShape(18.dp))
-                        .clickable(onClick = onOpenWeb).padding(horizontal = 18.dp, vertical = 16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
+                        .clickable(onClick = onOpenWeb)
+                        .padding(horizontal = 18.dp, vertical = 16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("More details on $name", color = ShipColors.ink, style = ShipTheme.typography.labelStrong)
+                    Text(
+                        "More details on $name",
+                        color = ShipColors.ink,
+                        style = ShipTheme.typography.labelStrong,
+                    )
                     Text("›", color = ShipColors.faint, style = ShipTheme.typography.body)
                 }
             }
@@ -202,16 +304,19 @@ private fun TrackingNumberText(number: String) {
     @Suppress("DEPRECATION") val clipboard = LocalClipboardManager.current
     val haptics = LocalHapticFeedback.current
     Text(
-        number, color = ShipColors.ink, style = ShipTheme.typography.mono,
-        modifier = Modifier.combinedClickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = null,
-            onClick = {},
-            onLongClick = {
-                clipboard.setText(AnnotatedString(number))
-                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-            },
-        ),
+        number,
+        color = ShipColors.ink,
+        style = ShipTheme.typography.mono,
+        modifier =
+            Modifier.combinedClickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = {},
+                onLongClick = {
+                    clipboard.setText(AnnotatedString(number))
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                },
+            ),
     )
 }
 
@@ -221,8 +326,8 @@ private val titleTextStyle: TextStyle
 
 /**
  * The header title, renamed in place by tapping it. The draft lives here rather than in
- * [DetailUiState] so a refresh landing mid-edit can't overwrite what is being typed; a commit
- * hands the text up and the new name arrives back through the parcel flow like every other field.
+ * [DetailUiState] so a refresh landing mid-edit can't overwrite what is being typed; a commit hands
+ * the text up and the new name arrives back through the parcel flow like every other field.
  */
 @Composable
 private fun EditableTitle(name: String, onRename: (String) -> Unit, modifier: Modifier = Modifier) {
@@ -233,7 +338,10 @@ private fun EditableTitle(name: String, onRename: (String) -> Unit, modifier: Mo
         TitleField(
             value = draft,
             onValueChange = { draft = it },
-            onCommit = { onRename(draft.text); editing = false },
+            onCommit = {
+                onRename(draft.text)
+                editing = false
+            },
             onCancel = { editing = false },
             modifier = modifier,
         )
@@ -254,7 +362,10 @@ private fun EditableTitle(name: String, onRename: (String) -> Unit, modifier: Mo
 @Composable
 private fun TitleText(name: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Row(
-        modifier.clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick).padding(vertical = 2.dp),
+        modifier
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -288,7 +399,10 @@ private fun TitleField(
     // would write the name twice.
     var resolved by remember { mutableStateOf(false) }
     fun resolve(action: () -> Unit) {
-        if (!resolved) { resolved = true; action() }
+        if (!resolved) {
+            resolved = true
+            action()
+        }
     }
 
     BackHandler { resolve(onCancel) }
@@ -301,24 +415,31 @@ private fun TitleField(
         cursorBrush = SolidColor(Color.White),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
         keyboardActions = KeyboardActions(onDone = { resolve(onCommit) }),
-        modifier = modifier.fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            // No horizontal padding: the text keeps the exact x it had idle, so opening the
-            // editor lights up a highlight behind the title rather than nudging it sideways.
-            .background(Color.White.copy(alpha = .16f))
-            .padding(vertical = 2.dp)
-            .focusRequester(focusRequester)
-            .onFocusChanged {
-                if (it.isFocused) everFocused = true else if (everFocused) resolve(onCommit)
-            },
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                // No horizontal padding: the text keeps the exact x it had idle, so opening the
+                // editor lights up a highlight behind the title rather than nudging it sideways.
+                .background(Color.White.copy(alpha = .16f))
+                .padding(vertical = 2.dp)
+                .focusRequester(focusRequester)
+                .onFocusChanged {
+                    if (it.isFocused) everFocused = true else if (everFocused) resolve(onCommit)
+                },
     )
 }
 
 @Composable
 private fun DetailCard(content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(ShipColors.card)
-        .border(1.dp, ShipColors.hairline, RoundedCornerShape(18.dp)).padding(horizontal = 18.dp, vertical = 16.dp),
-        content = content)
+    Column(
+        Modifier.fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(ShipColors.card)
+            .border(1.dp, ShipColors.hairline, RoundedCornerShape(18.dp))
+            .padding(horizontal = 18.dp, vertical = 16.dp),
+        content = content,
+    )
 }
 
 @Composable
@@ -326,12 +447,12 @@ private fun CardLabel(text: String) {
     SectionLabel(text, Modifier.padding(bottom = 6.dp))
 }
 
-/** Both title states render white-on-accent, so the previews supply a carrier header behind them. */
+/**
+ * Both title states render white-on-accent, so the previews supply a carrier header behind them.
+ */
 @Composable
 private fun TitlePreviewFrame(content: @Composable () -> Unit) {
-    ShipTheme {
-        Box(Modifier.background(colorFromHex("#1E3A8F")).padding(20.dp)) { content() }
-    }
+    ShipTheme { Box(Modifier.background(colorFromHex("#1E3A8F")).padding(20.dp)) { content() } }
 }
 
 @Preview
@@ -353,7 +474,9 @@ private fun Preview_TitleField_Editing() {
         TitleField(
             // Select-all is what the tap actually seeds, so the preview shows the real entry state.
             value = TextFieldValue("Baseball cap", selection = TextRange(0, "Baseball cap".length)),
-            onValueChange = {}, onCommit = {}, onCancel = {},
+            onValueChange = {},
+            onCommit = {},
+            onCancel = {},
         )
     }
 }
@@ -374,14 +497,19 @@ private fun Preview_DetailContent_InTransit() {
                 windowText = "Sun, Jul 13 · by 8:00 PM",
                 locationText = "Memphis, TN",
                 trackingNumber = "1ZW463200377332024",
-                timeline = listOf(
-                    TimelineStepUi("Label created", "Wed, Jul 9", StepState.DONE),
-                    TimelineStepUi("Shipped", "Thu, Jul 10", StepState.DONE),
-                    TimelineStepUi("In transit", "Fri, Jul 11 · latest update", StepState.CURRENT),
-                    TimelineStepUi("Out for delivery", null, StepState.TODO),
-                    TimelineStepUi("Delivered", null, StepState.TODO),
-                ),
-            ),
+                timeline =
+                    listOf(
+                        TimelineStepUi("Label created", "Wed, Jul 9", StepState.DONE),
+                        TimelineStepUi("Shipped", "Thu, Jul 10", StepState.DONE),
+                        TimelineStepUi(
+                            "In transit",
+                            "Fri, Jul 11 · latest update",
+                            StepState.CURRENT,
+                        ),
+                        TimelineStepUi("Out for delivery", null, StepState.TODO),
+                        TimelineStepUi("Delivered", null, StepState.TODO),
+                    ),
+            )
         )
     }
 }
@@ -401,15 +529,20 @@ private fun Preview_DetailContent_WantsPhoneDigits() {
                 windowLabel = "Estimated delivery",
                 windowText = "—",
                 trackingNumber = "SWX123456789012345678",
-                timeline = listOf(
-                    TimelineStepUi("Label created", null, StepState.DONE),
-                    TimelineStepUi("Shipped", null, StepState.DONE),
-                    TimelineStepUi("In transit", null, StepState.DONE),
-                    TimelineStepUi("Out for delivery", "Fri, Dec 11 · latest update", StepState.CURRENT),
-                    TimelineStepUi("Delivered", null, StepState.TODO),
-                ),
+                timeline =
+                    listOf(
+                        TimelineStepUi("Label created", null, StepState.DONE),
+                        TimelineStepUi("Shipped", null, StepState.DONE),
+                        TimelineStepUi("In transit", null, StepState.DONE),
+                        TimelineStepUi(
+                            "Out for delivery",
+                            "Fri, Dec 11 · latest update",
+                            StepState.CURRENT,
+                        ),
+                        TimelineStepUi("Delivered", null, StepState.TODO),
+                    ),
                 phoneDigits = PhoneDigitsUi(carrierName = "SwiftX", rejected = false),
-            ),
+            )
         )
     }
 }
@@ -431,18 +564,39 @@ private fun Preview_DetailContent_Handoff() {
                 windowText = "Fri, Oct 23 · 12:45 – 4:45 PM",
                 locationText = "Vista, US",
                 trackingNumber = "112-0087174-7649828",
-                timeline = listOf(
-                    TimelineStepUi("Label created", "Wed, Oct 21", StepState.DONE),
-                    TimelineStepUi("Shipped", "Thu, Oct 22", StepState.DONE, listOf(ScanUi("Departed San Bernardino, CA · Thu, Oct 22", null))),
-                    TimelineStepUi("In transit", "Fri, Oct 23", StepState.DONE, listOf(
-                        ScanUi("Arrived Vista, US · Fri, Oct 23", null),
-                        ScanUi("Processed Vista, US · Fri, Oct 23", "Amazon Logistics"),
-                    )),
-                    TimelineStepUi("Out for delivery", "Fri, Oct 23 · latest update", StepState.CURRENT, listOf(ScanUi("Out for delivery, Vista, US · Fri, Oct 23", "Amazon Logistics"))),
-                    TimelineStepUi("Delivered", null, StepState.TODO),
-                ),
+                timeline =
+                    listOf(
+                        TimelineStepUi("Label created", "Wed, Oct 21", StepState.DONE),
+                        TimelineStepUi(
+                            "Shipped",
+                            "Thu, Oct 22",
+                            StepState.DONE,
+                            listOf(ScanUi("Departed San Bernardino, CA · Thu, Oct 22", null)),
+                        ),
+                        TimelineStepUi(
+                            "In transit",
+                            "Fri, Oct 23",
+                            StepState.DONE,
+                            listOf(
+                                ScanUi("Arrived Vista, US · Fri, Oct 23", null),
+                                ScanUi("Processed Vista, US · Fri, Oct 23", "Amazon Logistics"),
+                            ),
+                        ),
+                        TimelineStepUi(
+                            "Out for delivery",
+                            "Fri, Oct 23 · latest update",
+                            StepState.CURRENT,
+                            listOf(
+                                ScanUi(
+                                    "Out for delivery, Vista, US · Fri, Oct 23",
+                                    "Amazon Logistics",
+                                )
+                            ),
+                        ),
+                        TimelineStepUi("Delivered", null, StepState.TODO),
+                    ),
                 webCarrierName = "Amazon",
-            ),
+            )
         )
     }
 }
@@ -465,14 +619,19 @@ private fun Preview_DetailContent_Delayed() {
                 delayNote = "Due to weather, your package is delayed by one business day.",
                 locationText = "Houston, TX",
                 trackingNumber = "1ZX9Y8Z70311111111",
-                timeline = listOf(
-                    TimelineStepUi("Label created", "Tue, Aug 25", StepState.DONE),
-                    TimelineStepUi("Shipped", "Tue, Aug 25", StepState.DONE),
-                    TimelineStepUi("In transit", "Fri, Aug 28 · latest update", StepState.CURRENT),
-                    TimelineStepUi("Out for delivery", null, StepState.TODO),
-                    TimelineStepUi("Delivered", null, StepState.TODO),
-                ),
-            ),
+                timeline =
+                    listOf(
+                        TimelineStepUi("Label created", "Tue, Aug 25", StepState.DONE),
+                        TimelineStepUi("Shipped", "Tue, Aug 25", StepState.DONE),
+                        TimelineStepUi(
+                            "In transit",
+                            "Fri, Aug 28 · latest update",
+                            StepState.CURRENT,
+                        ),
+                        TimelineStepUi("Out for delivery", null, StepState.TODO),
+                        TimelineStepUi("Delivered", null, StepState.TODO),
+                    ),
+            )
         )
     }
 }
@@ -494,14 +653,19 @@ private fun Preview_DetailContent_Refreshing() {
                 locationText = "On vehicle for delivery",
                 trackingNumber = "FX 8823 0199 4422",
                 refreshing = true,
-                timeline = listOf(
-                    TimelineStepUi("Label created", "Tue, Jul 8", StepState.DONE),
-                    TimelineStepUi("Shipped", "Wed, Jul 9", StepState.DONE),
-                    TimelineStepUi("In transit", "Thu, Jul 10", StepState.DONE),
-                    TimelineStepUi("Out for delivery", "Fri, Jul 11 · latest update", StepState.CURRENT),
-                    TimelineStepUi("Delivered", null, StepState.TODO),
-                ),
-            ),
+                timeline =
+                    listOf(
+                        TimelineStepUi("Label created", "Tue, Jul 8", StepState.DONE),
+                        TimelineStepUi("Shipped", "Wed, Jul 9", StepState.DONE),
+                        TimelineStepUi("In transit", "Thu, Jul 10", StepState.DONE),
+                        TimelineStepUi(
+                            "Out for delivery",
+                            "Fri, Jul 11 · latest update",
+                            StepState.CURRENT,
+                        ),
+                        TimelineStepUi("Delivered", null, StepState.TODO),
+                    ),
+            )
         )
     }
 }
@@ -522,14 +686,15 @@ private fun Preview_DetailContent_Delivered() {
                 windowText = "Wed, Jul 9 · 2:14 PM",
                 locationText = "Front porch",
                 trackingNumber = "9400 1118 9922 3197 4284",
-                timeline = listOf(
-                    TimelineStepUi("Label created", "Sat, Jul 5", StepState.DONE),
-                    TimelineStepUi("Shipped", "Sun, Jul 6", StepState.DONE),
-                    TimelineStepUi("In transit", "Mon, Jul 7", StepState.DONE),
-                    TimelineStepUi("Out for delivery", "Wed, Jul 9", StepState.DONE),
-                    TimelineStepUi("Delivered", "Wed, Jul 9 · 2:14 PM", StepState.DONE),
-                ),
-            ),
+                timeline =
+                    listOf(
+                        TimelineStepUi("Label created", "Sat, Jul 5", StepState.DONE),
+                        TimelineStepUi("Shipped", "Sun, Jul 6", StepState.DONE),
+                        TimelineStepUi("In transit", "Mon, Jul 7", StepState.DONE),
+                        TimelineStepUi("Out for delivery", "Wed, Jul 9", StepState.DONE),
+                        TimelineStepUi("Delivered", "Wed, Jul 9 · 2:14 PM", StepState.DONE),
+                    ),
+            )
         )
     }
 }

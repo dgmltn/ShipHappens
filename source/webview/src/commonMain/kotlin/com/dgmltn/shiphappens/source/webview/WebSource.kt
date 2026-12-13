@@ -1,7 +1,7 @@
 package com.dgmltn.shiphappens.source.webview
 
-import com.dgmltn.shiphappens.domain.TrackingSnapshot
 import com.dgmltn.shiphappens.domain.Carrier
+import com.dgmltn.shiphappens.domain.TrackingSnapshot
 import com.dgmltn.shiphappens.domain.normalizeTracking
 import com.dgmltn.shiphappens.source.api.FailureReason
 import com.dgmltn.shiphappens.source.api.SourceDescriptor
@@ -18,58 +18,88 @@ interface WebCapableSource {
 }
 
 /**
- * A TrackingSource whose data comes from driving the carrier's own website. Everything derives
- * from the [webSpec] recipe: identity from the carrier, detection from the carrier's number
- * pattern, scraping from the spec. No credential fields — auth is an optional cookie session
- * established in the login WebView.
+ * A TrackingSource whose data comes from driving the carrier's own website. Everything derives from
+ * the [webSpec] recipe: identity from the carrier, detection from the carrier's number pattern,
+ * scraping from the spec. No credential fields — auth is an optional cookie session established in
+ * the login WebView.
  */
 class WebSource(
     override val webSpec: WebProviderSpec,
     private val scraper: WebScraper,
 ) : TrackingSource, WebCapableSource {
 
-    override val descriptor = SourceDescriptor(
-        id = webSpec.sourceId,
-        displayName = webSpec.carrier.displayName,
-        accentColorHex = webSpec.carrier.accentColorHex,
-        implemented = scraper.isAvailable,
-    )
+    override val descriptor =
+        SourceDescriptor(
+            id = webSpec.sourceId,
+            displayName = webSpec.carrier.displayName,
+            accentColorHex = webSpec.carrier.accentColorHex,
+            implemented = scraper.isAvailable,
+        )
 
     override fun detectCarrier(trackingNumber: String): Carrier? =
         webSpec.carrier.takeIf { it.claims(normalizeTracking(trackingNumber)) }
 
-    override suspend fun track(trackingNumber: String, carrier: Carrier?, phoneLast4: String?): SourceResult<TrackingSnapshot> {
+    override suspend fun track(
+        trackingNumber: String,
+        carrier: Carrier?,
+        phoneLast4: String?,
+    ): SourceResult<TrackingSnapshot> {
         val name = webSpec.carrier.displayName
         if (!scraper.isAvailable) {
-            return SourceResult.Failure(FailureReason.UNKNOWN, "$name web tracking isn't available on this platform yet")
+            return SourceResult.Failure(
+                FailureReason.UNKNOWN,
+                "$name web tracking isn't available on this platform yet",
+            )
         }
         return when (val result = scraper.scrape(webSpec, trackingNumber, phoneLast4)) {
             is ScrapeResult.Payloads -> {
                 val router = PayloadRouter(webSpec)
                 val routed = result.payloads.map(router::route)
                 val apiFlags = result.payloads.map { router.kindOf(it) == "api" }
-                // A goto hop's embedded coarse tracking is the designed fallback when the hop's target
-                // page never produced a rich extraction (design spec §1) — and it outranks the error
-                // ladder because the page that emitted it was already past login and order lookup. It
-                // also backfills a rich result that landed on an impoverished tracker page (UNKNOWN,
+                // A goto hop's embedded coarse tracking is the designed fallback when the hop's
+                // target
+                // page never produced a rich extraction (design spec §1) — and it outranks the
+                // error
+                // ladder because the page that emitted it was already past login and order lookup.
+                // It
+                // also backfills a rich result that landed on an impoverished tracker page
+                // (UNKNOWN,
                 // no ETA), so that page can't blank an ETA the order page already knew.
                 val coarse = routed.firstCoarseTracking()
-                (routed.richestApiTracking(apiFlags) ?: routed.firstRichTracking())
-                    ?.let { return SourceResult.Success(it.backfilledFrom(coarse)) }
-                coarse?.let { return SourceResult.Success(it) }
+                (routed.richestApiTracking(apiFlags) ?: routed.firstRichTracking())?.let {
+                    return SourceResult.Success(it.backfilledFrom(coarse))
+                }
+                coarse?.let {
+                    return SourceResult.Success(it)
+                }
                 when {
                     routed.has<RouteResult.LoginWall>() ->
-                        SourceResult.Failure(FailureReason.AUTH, "Sign in to $name in Settings, then refresh")
+                        SourceResult.Failure(
+                            FailureReason.AUTH,
+                            "Sign in to $name in Settings, then refresh",
+                        )
                     routed.has<RouteResult.Challenge>() ->
-                        SourceResult.Failure(FailureReason.RATE_LIMITED, "$name wants a human check — open More details to continue")
+                        SourceResult.Failure(
+                            FailureReason.RATE_LIMITED,
+                            "$name wants a human check — open More details to continue",
+                        )
                     routed.has<RouteResult.NotFound>() ->
-                        SourceResult.Failure(FailureReason.NOT_FOUND, "$name doesn't recognize this number")
-                    else -> SourceResult.Failure(FailureReason.UNKNOWN, "Couldn't read tracking data from $name")
+                        SourceResult.Failure(
+                            FailureReason.NOT_FOUND,
+                            "$name doesn't recognize this number",
+                        )
+                    else ->
+                        SourceResult.Failure(
+                            FailureReason.UNKNOWN,
+                            "Couldn't read tracking data from $name",
+                        )
                 }
             }
             is ScrapeResult.LoadError -> SourceResult.Failure(FailureReason.NETWORK, result.message)
-            ScrapeResult.Timeout -> SourceResult.Failure(FailureReason.NETWORK, "Timed out loading $name")
-            ScrapeResult.Unavailable -> SourceResult.Failure(FailureReason.UNKNOWN, "$name web tracking unavailable")
+            ScrapeResult.Timeout ->
+                SourceResult.Failure(FailureReason.NETWORK, "Timed out loading $name")
+            ScrapeResult.Unavailable ->
+                SourceResult.Failure(FailureReason.UNKNOWN, "$name web tracking unavailable")
         }
     }
 }
@@ -92,9 +122,9 @@ fun webSourceModule(spec: WebProviderSpec): Module = module {
  */
 
 /**
- * Of the trackings read from captured API responses, the one with the most events, the first
- * on a tie. A page can ask its API twice, the second time with more to go on (SwiftX, once given
- * the recipient's phone digits), and the fuller answer is the one to keep.
+ * Of the trackings read from captured API responses, the one with the most events, the first on a
+ * tie. A page can ask its API twice, the second time with more to go on (SwiftX, once given the
+ * recipient's phone digits), and the fuller answer is the one to keep.
  */
 private fun List<RouteResult>.richestApiTracking(apiFlags: List<Boolean>): TrackingSnapshot? {
     var best: TrackingSnapshot? = null

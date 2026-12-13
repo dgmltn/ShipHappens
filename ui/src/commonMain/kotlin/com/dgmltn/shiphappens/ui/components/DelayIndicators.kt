@@ -17,14 +17,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dgmltn.shiphappens.design.ShipColors
-import com.dgmltn.shiphappens.design.ShipTheme
 import com.dgmltn.shiphappens.design.ShipPreview
+import com.dgmltn.shiphappens.design.ShipTheme
 
 /**
  * The delay modifier's two presentations. A delay is orthogonal to the tracking stage — a package
@@ -32,8 +31,8 @@ import com.dgmltn.shiphappens.design.ShipPreview
  *
  * The home card gets [DelayIcon] alone, matching the bare-icon idiom `sourceless` already uses on
  * that row: a labelled chip there was measured squeezing "In transit" down to "In tr..." on a
- * 720px-wide device, and the stage text is the thing that must stay readable. The full wording
- * and the carrier's explanation live on the detail screen, in [DelayNote].
+ * 720px-wide device, and the stage text is the thing that must stay readable. The full wording and
+ * the carrier's explanation live on the detail screen, in [DelayNote].
  */
 
 /** Warning triangle, drawn to match the app's thin hairline strokes (cf. ProhibitionIcon). */
@@ -43,7 +42,8 @@ fun DelayIcon(
     contentDescription: String?,
     modifier: Modifier = Modifier,
 ) {
-    val semantics = if (contentDescription == null) Modifier
+    val semantics =
+        if (contentDescription == null) Modifier
         else Modifier.semantics { this.contentDescription = contentDescription }
     Canvas(modifier.size(16.dp).then(semantics)) {
         val stroke = 1.5.dp.toPx()
@@ -70,9 +70,9 @@ fun DelayIcon(
 }
 
 /**
- * The detail screen's delay block: the "Delayed" heading plus the carrier's own explanation.
- * [note] is the carrier's sentence; when it adds nothing beyond the heading (some carriers only
- * repeat their status headline, e.g. UPS's "On the Way: Delayed"), only the heading renders.
+ * The detail screen's delay block: the "Delayed" heading plus the carrier's own explanation. [note]
+ * is the carrier's sentence; when it adds nothing beyond the heading (some carriers only repeat
+ * their status headline, e.g. UPS's "On the Way: Delayed"), only the heading renders.
  */
 @Composable
 fun DelayNote(note: String, modifier: Modifier = Modifier) {
@@ -101,9 +101,7 @@ fun DelayNote(note: String, modifier: Modifier = Modifier) {
 @Preview
 @Composable
 private fun Preview_DelayNote_WithReason() {
-    ShipPreview {
-        DelayNote("Due to weather, your package is delayed by one business day.")
-    }
+    ShipPreview { DelayNote("Due to weather, your package is delayed by one business day.") }
 }
 
 @Preview
@@ -117,7 +115,10 @@ private fun Preview_DelayNote_HeadingOnly() {
 @Composable
 private fun Preview_DelayIcon() {
     ShipPreview {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             DelayIcon(tint = ShipColors.delayed, contentDescription = null)
             DelayIcon(tint = ShipColors.muted, contentDescription = null)
         }

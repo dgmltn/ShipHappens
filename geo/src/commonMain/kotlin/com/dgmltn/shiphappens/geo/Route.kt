@@ -12,9 +12,9 @@ data class RouteStop(
 )
 
 /**
- * Carriers log several scans per hub (arrived, departed, processed), so consecutive scans at
- * one place are one stop. A later return to the same hub is a separate stop — the route really
- * did double back. Scans with no usable location don't break a stop apart.
+ * Carriers log several scans per hub (arrived, departed, processed), so consecutive scans at one
+ * place are one stop. A later return to the same hub is a separate stop — the route really did
+ * double back. Scans with no usable location don't break a stop apart.
  */
 fun buildRoute(events: List<TrackingEvent>, coords: Map<String, LatLng>): List<RouteStop> {
     val stops = ArrayList<RouteStop>()
@@ -36,6 +36,9 @@ fun displayPlace(raw: String): String {
     val key = PlaceKey.normalize(raw) ?: return raw.trim()
     return key.split(", ").joinToString(", ") { part ->
         if (part.length == 2 && part.all(Char::isLetter)) part
-        else part.lowercase().split(' ').joinToString(" ") { w -> w.replaceFirstChar(Char::titlecase) }
+        else
+            part.lowercase().split(' ').joinToString(" ") { w ->
+                w.replaceFirstChar(Char::titlecase)
+            }
     }
 }

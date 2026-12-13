@@ -1,11 +1,13 @@
 package com.dgmltn.shiphappens.geo
 
 /** Sorted, immutable key → coordinate table decoded from `places.bin`. */
-class PlacesTable private constructor(
+class PlacesTable
+private constructor(
     private val keys: Array<ByteArray>,
     private val coords: FloatArray, // lat0, lng0, lat1, lng1, …
 ) {
-    val size: Int get() = keys.size
+    val size: Int
+        get() = keys.size
 
     fun lookup(key: String): LatLng? {
         val needle = key.encodeToByteArray()
@@ -35,7 +37,11 @@ class PlacesTable private constructor(
         val found = ArrayList<CityCandidate>()
         var i = lo
         while (i < keys.size && keys[i].startsWith(prefix)) {
-            found += CityCandidate(keys[i].decodeToString(), LatLng(coords[i * 2].toDouble(), coords[i * 2 + 1].toDouble()))
+            found +=
+                CityCandidate(
+                    keys[i].decodeToString(),
+                    LatLng(coords[i * 2].toDouble(), coords[i * 2 + 1].toDouble()),
+                )
             i++
         }
         return found
@@ -57,15 +63,17 @@ class PlacesTable private constructor(
             require(r.int() == 1) { "unsupported places version" }
             val count = r.int()
             require(count >= 0) { "negative count" }
-            // Each entry is at least a 2-byte length plus two floats, so a lying count can't over-allocate.
+            // Each entry is at least a 2-byte length plus two floats, so a lying count can't
+            // over-allocate.
             require(count <= r.remaining / MIN_ENTRY_BYTES) { "count $count exceeds asset size" }
             val coords = FloatArray(count * 2)
-            val keys = Array(count) { i ->
-                r.bytes(r.ushort()).also {
-                    coords[i * 2] = r.float()
-                    coords[i * 2 + 1] = r.float()
+            val keys =
+                Array(count) { i ->
+                    r.bytes(r.ushort()).also {
+                        coords[i * 2] = r.float()
+                        coords[i * 2 + 1] = r.float()
+                    }
                 }
-            }
             return PlacesTable(keys, coords)
         }
     }

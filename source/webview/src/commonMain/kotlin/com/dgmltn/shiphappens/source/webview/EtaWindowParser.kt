@@ -9,10 +9,11 @@ data class EtaWindow(val start: LocalTime?, val end: LocalTime?)
 // "8 AM to 12 PM", "between 9:45 AM and 1:45 PM" (USPS's "Out for Delivery" phrasing). The end
 // meridiem is mandatory: a bare "3 - 5" is ambiguous, and guessing it would show the user a
 // window the carrier never quoted.
-private val RANGE = Regex(
-    """(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to|and)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)""",
-    RegexOption.IGNORE_CASE,
-)
+private val RANGE =
+    Regex(
+        """(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*(?:-|–|—|to|and)\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)""",
+        RegexOption.IGNORE_CASE,
+    )
 
 // "by 10 PM" — a lone cutoff, which is an open-ended window.
 private val CUTOFF = Regex("""\bby\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)""", RegexOption.IGNORE_CASE)
@@ -20,16 +21,18 @@ private val CUTOFF = Regex("""\bby\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)""", RegexO
 // The two window shapes [parseEtaWindow] understands, for extraction from a noisy banner: a
 // range ("10:35 AM - 2:35 PM", "between 9:45am and 1:45pm") or a lone cutoff ("by 8:00 PM").
 // "by end of day" carries no time and is no window.
-private val WINDOW_RANGE = Regex(
-    """(?:between\s+)?\d{1,2}(?::\d{2})?\s*(?:am|pm)?\s*(?:-|–|—|to|and)\s*\d{1,2}(?::\d{2})?\s*(?:am|pm)""",
-    RegexOption.IGNORE_CASE,
-)
-private val WINDOW_CUTOFF = Regex("""\bby\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)""", RegexOption.IGNORE_CASE)
+private val WINDOW_RANGE =
+    Regex(
+        """(?:between\s+)?\d{1,2}(?::\d{2})?\s*(?:am|pm)?\s*(?:-|–|—|to|and)\s*\d{1,2}(?::\d{2})?\s*(?:am|pm)""",
+        RegexOption.IGNORE_CASE,
+    )
+private val WINDOW_CUTOFF =
+    Regex("""\bby\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)""", RegexOption.IGNORE_CASE)
 
 /**
- * The delivery-window phrase as quoted on the page (fed to [parseEtaWindow] downstream), or
- * null when the text carries none — extracted verbatim so surrounding tooltip/date copy never
- * reaches the parser.
+ * The delivery-window phrase as quoted on the page (fed to [parseEtaWindow] downstream), or null
+ * when the text carries none — extracted verbatim so surrounding tooltip/date copy never reaches
+ * the parser.
  */
 fun findEtaWindowText(text: String?): String? {
     if (text.isNullOrBlank()) return null
@@ -63,10 +66,11 @@ private fun time(hour: String, minute: String, meridiem: String): LocalTime? {
     val h = hour.toIntOrNull() ?: return null
     val min = if (minute.isEmpty()) 0 else minute.toIntOrNull() ?: return null
     if (h !in 1..12 || min !in 0..59) return null
-    val h24 = when {
-        meridiem.equals("pm", ignoreCase = true) && h != 12 -> h + 12
-        meridiem.equals("am", ignoreCase = true) && h == 12 -> 0
-        else -> h
-    }
+    val h24 =
+        when {
+            meridiem.equals("pm", ignoreCase = true) && h != 12 -> h + 12
+            meridiem.equals("am", ignoreCase = true) && h == 12 -> 0
+            else -> h
+        }
     return LocalTime(h24, min)
 }

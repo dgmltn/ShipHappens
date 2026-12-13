@@ -47,31 +47,42 @@ class WebDetailViewModel(
     private val pageLoading = MutableStateFlow(true)
 
     val state: StateFlow<WebDetailUiState> =
-        combine(repository.observeParcel(parcelId), settings.settings, pageLoading) { parcel, appSettings, loading ->
-            val spec = parcel?.let { p -> webSources.firstOrNull { it.webSpec.carrier.code == p.carrier.code }?.webSpec }
-            if (parcel == null || spec == null) WebDetailUiState()
-            else WebDetailUiState(
-                loaded = true,
-                url = spec.trackingUrl(parcel.normalizedTracking),
-                carrierName = spec.carrier.displayName,
-                accentHex = parcel.carrier.accentHex(),
-                spec = spec,
-                showLoginHint = appSettings.sourceConfigs[spec.sourceId]?.values?.get("loggedIn") != "true",
-                pageLoading = loading,
-            )
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WebDetailUiState())
+        combine(repository.observeParcel(parcelId), settings.settings, pageLoading) {
+                parcel,
+                appSettings,
+                loading ->
+                val spec = parcel?.let { p ->
+                    webSources.firstOrNull { it.webSpec.carrier.code == p.carrier.code }?.webSpec
+                }
+                if (parcel == null || spec == null) WebDetailUiState()
+                else
+                    WebDetailUiState(
+                        loaded = true,
+                        url = spec.trackingUrl(parcel.normalizedTracking),
+                        carrierName = spec.carrier.displayName,
+                        accentHex = parcel.carrier.accentHex(),
+                        spec = spec,
+                        showLoginHint =
+                            appSettings.sourceConfigs[spec.sourceId]?.values?.get("loggedIn") !=
+                                "true",
+                        pageLoading = loading,
+                    )
+            }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WebDetailUiState())
 
     /**
-     * Scrape-on-view: every Tracking payload the page produces is persisted immediately.
-     * Returns the write Job (null for non-tracking payloads) so tests can await the write;
-     * UI call sites coerce the reference to Unit.
+     * Scrape-on-view: every Tracking payload the page produces is persisted immediately. Returns
+     * the write Job (null for non-tracking payloads) so tests can await the write; UI call sites
+     * coerce the reference to Unit.
      */
     fun onPayload(json: String): Job? {
         val spec = state.value.spec ?: return null
         val routed = PayloadRouter(spec).route(json)
         if (routed !is RouteResult.Tracking) return null
         return viewModelScope.launch {
-            applyMutex.withLock { repository.applySnapshot(parcelId, routed.snapshot, spec.sourceId) }
+            applyMutex.withLock {
+                repository.applySnapshot(parcelId, routed.snapshot, spec.sourceId)
+            }
         }
     }
 
@@ -82,14 +93,17 @@ class WebDetailViewModel(
     fun onEvent(event: PageEvent): Job? {
         when (event) {
             is PageEvent.Started -> pageLoading.value = true
-            is PageEvent.Finished, is PageEvent.LoadFailed -> pageLoading.value = false
+            is PageEvent.Finished,
+            is PageEvent.LoadFailed -> pageLoading.value = false
             is PageEvent.LoggedIn -> Unit
         }
         val spec = state.value.spec ?: return null
         if (event is PageEvent.LoggedIn && event.loggedIn && state.value.showLoginHint) {
             return viewModelScope.launch {
-                settings.updateSourceConfig(spec.sourceId) { it.copy(values = it.values + ("loggedIn" to "true")) }
-                cookieJar.flush()  // force cookie persistence so the session survives process death
+                settings.updateSourceConfig(spec.sourceId) {
+                    it.copy(values = it.values + ("loggedIn" to "true"))
+                }
+                cookieJar.flush() // force cookie persistence so the session survives process death
             }
         }
         return null

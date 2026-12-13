@@ -36,10 +36,7 @@ fun WebDetailScreen(parcelId: String, onBack: () -> Unit) {
     val uriHandler = LocalUriHandler.current
     StatusBarIconsForHeader(accent)
 
-    Column(Modifier
-        .fillMaxSize()
-        .background(ShipColors.bg)
-    ) {
+    Column(Modifier.fillMaxSize().background(ShipColors.bg)) {
         WebDetailHeader(
             carrierName = s.carrierName,
             accent = accent,
@@ -51,8 +48,12 @@ fun WebDetailScreen(parcelId: String, onBack: () -> Unit) {
         if (s.showLoginHint) {
             Text(
                 "Sign in on this page for delivery photos and precise windows — Ship Happens remembers the session.",
-                color = ShipColors.muted, style = ShipTheme.typography.caption,
-                modifier = Modifier.fillMaxWidth().background(ShipColors.card).padding(horizontal = 18.dp, vertical = 10.dp),
+                color = ShipColors.muted,
+                style = ShipTheme.typography.caption,
+                modifier =
+                    Modifier.fillMaxWidth()
+                        .background(ShipColors.card)
+                        .padding(horizontal = 18.dp, vertical = 10.dp),
             )
         }
         val spec = s.spec
@@ -69,8 +70,8 @@ fun WebDetailScreen(parcelId: String, onBack: () -> Unit) {
 }
 
 /**
- * Accent-colored top bar: "‹ Back" on the left, carrier name plus an open-in-browser action on
- * the right, and an indeterminate progress strip along the bottom edge while [loading].
+ * Accent-colored top bar: "‹ Back" on the left, carrier name plus an open-in-browser action on the
+ * right, and an indeterminate progress strip along the bottom edge while [loading].
  * [onOpenInBrowser] null hides the action (nothing to open yet).
  */
 @Composable
@@ -86,20 +87,39 @@ fun WebDetailHeader(
             Modifier.fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
                 .padding(start = 20.dp, end = 12.dp, top = 9.dp, bottom = 9.dp),
-            horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("‹ Back", color = Color.White, style = ShipTheme.typography.labelStrong,
-                modifier = Modifier.clip(RoundedCornerShape(11.dp)).background(Color.White.copy(alpha = .16f))
-                    .clickable(onClick = onBack).padding(horizontal = 14.dp, vertical = 8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(carrierName, color = Color.White.copy(alpha = .9f), style = ShipTheme.typography.captionStrong)
+            Text(
+                "‹ Back",
+                color = Color.White,
+                style = ShipTheme.typography.labelStrong,
+                modifier =
+                    Modifier.clip(RoundedCornerShape(11.dp))
+                        .background(Color.White.copy(alpha = .16f))
+                        .clickable(onClick = onBack)
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    carrierName,
+                    color = Color.White.copy(alpha = .9f),
+                    style = ShipTheme.typography.captionStrong,
+                )
                 if (onOpenInBrowser != null) {
                     Icon(
                         painterResource(Res.drawable.ic_open_in_new),
                         contentDescription = "Open in browser",
                         tint = Color.White.copy(alpha = .9f),
                         // 44dp tap target around a 24dp glyph; the circle clip bounds the ripple.
-                        modifier = Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onOpenInBrowser).padding(10.dp),
+                        modifier =
+                            Modifier.size(44.dp)
+                                .clip(CircleShape)
+                                .clickable(onClick = onOpenInBrowser)
+                                .padding(10.dp),
                     )
                 }
             }
@@ -121,7 +141,13 @@ fun WebDetailHeader(
 @Composable
 private fun Preview_WebDetailHeader() {
     ShipTheme {
-        WebDetailHeader(carrierName = "Amazon", accent = colorFromHex("#FF9900"), loading = false, onBack = {}, onOpenInBrowser = {})
+        WebDetailHeader(
+            carrierName = "Amazon",
+            accent = colorFromHex("#FF9900"),
+            loading = false,
+            onBack = {},
+            onOpenInBrowser = {},
+        )
     }
 }
 
@@ -129,7 +155,13 @@ private fun Preview_WebDetailHeader() {
 @Composable
 private fun Preview_WebDetailHeader_Loading() {
     ShipTheme {
-        WebDetailHeader(carrierName = "UPS", accent = colorFromHex("#5A3A21"), loading = true, onBack = {}, onOpenInBrowser = {})
+        WebDetailHeader(
+            carrierName = "UPS",
+            accent = colorFromHex("#5A3A21"),
+            loading = true,
+            onBack = {},
+            onOpenInBrowser = {},
+        )
     }
 }
 
@@ -137,6 +169,12 @@ private fun Preview_WebDetailHeader_Loading() {
 @Composable
 private fun Preview_WebDetailHeader_NotLoaded() {
     ShipTheme {
-        WebDetailHeader(carrierName = "", accent = colorFromHex("#17150F"), loading = true, onBack = {}, onOpenInBrowser = null)
+        WebDetailHeader(
+            carrierName = "",
+            accent = colorFromHex("#17150F"),
+            loading = true,
+            onBack = {},
+            onOpenInBrowser = null,
+        )
     }
 }

@@ -19,9 +19,15 @@ interface ScrapeTracer {
     /** The politeness throttle short-circuited this scrape with a cached result — no page load. */
     fun cacheHit(sourceId: String, url: String) {}
 
-    /** The WebView session was configured: which API URL patterns are being captured, and whether
-     *  document-start script injection is supported on this device. */
-    fun sessionConfigured(sourceId: String, apiUrlPatterns: List<String>, documentStartInjection: Boolean) {}
+    /**
+     * The WebView session was configured: which API URL patterns are being captured, and whether
+     * document-start script injection is supported on this device.
+     */
+    fun sessionConfigured(
+        sourceId: String,
+        apiUrlPatterns: List<String>,
+        documentStartInjection: Boolean,
+    ) {}
 
     /** The page finished loading. Not guaranteed to fire on heavy SPAs. */
     fun pageFinished(sourceId: String, url: String) {}
@@ -32,11 +38,15 @@ interface ScrapeTracer {
     /** The logged-in probe evaluated. */
     fun loginState(sourceId: String, loggedIn: Boolean) {}
 
-    /** A page-internal API response matching the provider's patterns was captured. [body] is the
-     *  raw JSON — the authoritative tracking data, and what you reverse-engineer a parser from. */
+    /**
+     * A page-internal API response matching the provider's patterns was captured. [body] is the raw
+     * JSON — the authoritative tracking data, and what you reverse-engineer a parser from.
+     */
     fun apiCaptured(sourceId: String, url: String?, body: String) {}
 
-    /** The DOM extraction runner posted its result (the canonical extraction JSON, or page:empty). */
+    /**
+     * The DOM extraction runner posted its result (the canonical extraction JSON, or page:empty).
+     */
     fun domResult(sourceId: String, resultJson: String) {}
 
     /** A bridge payload could not be decoded. */
@@ -45,8 +55,10 @@ interface ScrapeTracer {
     /** The main frame failed to load. */
     fun pageLoadFailed(sourceId: String, message: String?) {}
 
-    /** The scrape finished; [summary] is a human-readable outcome (payload count, routed result,
-     *  timeout, whether it was cached). */
+    /**
+     * The scrape finished; [summary] is a human-readable outcome (payload count, routed result,
+     * timeout, whether it was cached).
+     */
     fun scrapeFinished(sourceId: String, summary: String) {}
 }
 

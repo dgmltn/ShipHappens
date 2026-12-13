@@ -46,7 +46,8 @@ fun chooseCities(
     val anchors = known + chosen.values.map { it.at }
     if (anchors.isNotEmpty()) {
         for (city in ambiguous) {
-            chosen[city] = candidates.getValue(city).minBy { c -> anchors.minOf { it.distanceKm(c.at) } }
+            chosen[city] =
+                candidates.getValue(city).minBy { c -> anchors.minOf { it.distanceKm(c.at) } }
         }
     } else if (ambiguous.isNotEmpty() && (home != null || ambiguous.size >= 2)) {
         chosen += shortestCombination(ambiguous, candidates, end = home)
@@ -63,7 +64,8 @@ private fun shortestCombination(
 ): Map<String, CityCandidate> {
     val options = cities.map { candidates.getValue(it) }
     val combinations = options.fold(1L) { n, o -> n * o.size }
-    val picks = if (combinations <= MAX_COMBINATIONS) bestOfAll(options, end) else greedy(options, end)
+    val picks =
+        if (combinations <= MAX_COMBINATIONS) bestOfAll(options, end) else greedy(options, end)
     return cities.zip(picks).toMap()
 }
 
@@ -88,18 +90,29 @@ private fun bestOfAll(options: List<List<CityCandidate>>, end: LatLng?): List<Ci
     return best
 }
 
-/** Each stop nearest the previous pick; the first takes whichever candidate starts the shortest such chain. */
+/**
+ * Each stop nearest the previous pick; the first takes whichever candidate starts the shortest such
+ * chain.
+ */
 private fun greedy(options: List<List<CityCandidate>>, end: LatLng?): List<CityCandidate> =
-    options.first().map { start ->
-        options.drop(1).fold(listOf(start)) { path, next -> path + next.minBy { path.last().at.distanceKm(it.at) } }
-    }.minBy { path ->
-        path.zipWithNext().sumOf { (a, b) -> a.at.distanceKm(b.at) } + (end?.let { path.last().at.distanceKm(it) } ?: 0.0)
-    }
+    options
+        .first()
+        .map { start ->
+            options.drop(1).fold(listOf(start)) { path, next ->
+                path + next.minBy { path.last().at.distanceKm(it.at) }
+            }
+        }
+        .minBy { path ->
+            path.zipWithNext().sumOf { (a, b) -> a.at.distanceKm(b.at) } +
+                (end?.let { path.last().at.distanceKm(it) } ?: 0.0)
+        }
 
 internal fun LatLng.distanceKm(other: LatLng): Double {
     fun rad(d: Double) = d * PI / 180.0
     val dLat = rad(other.lat - lat)
     val dLng = rad(other.lng - lng)
-    val h = sin(dLat / 2) * sin(dLat / 2) + cos(rad(lat)) * cos(rad(other.lat)) * sin(dLng / 2) * sin(dLng / 2)
+    val h =
+        sin(dLat / 2) * sin(dLat / 2) +
+            cos(rad(lat)) * cos(rad(other.lat)) * sin(dLng / 2) * sin(dLng / 2)
     return 2 * 6371.0 * asin(sqrt(h))
 }

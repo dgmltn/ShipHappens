@@ -14,7 +14,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
-import org.koin.dsl.bind
 import org.koin.dsl.module
 
 const val PLATFORM_GEOCODER = "platformGeocoder"
@@ -36,5 +35,8 @@ val dataModule = module {
     single { DailyRefreshRunner(get(), get(), get(), get()) }
 }
 
-/** Provides DataStore<Preferences>, ShipHappensDb, ClipboardReader, StatusNotifier, DailyRefreshScheduler per platform. */
+/**
+ * Provides DataStore<Preferences>, ShipHappensDb, ClipboardReader, StatusNotifier,
+ * DailyRefreshScheduler per platform.
+ */
 expect fun platformDataModule(): Module

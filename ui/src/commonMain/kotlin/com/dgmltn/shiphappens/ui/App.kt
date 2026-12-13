@@ -7,13 +7,13 @@ import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
+import com.dgmltn.shiphappens.design.ShipTheme
 import com.dgmltn.shiphappens.ui.detail.DetailScreen
 import com.dgmltn.shiphappens.ui.list.ListScreen
 import com.dgmltn.shiphappens.ui.navigation.*
 import com.dgmltn.shiphappens.ui.settings.SettingsScreen
 import com.dgmltn.shiphappens.ui.web.WebDetailScreen
 import com.dgmltn.shiphappens.ui.web.WebLoginScreen
-import com.dgmltn.shiphappens.design.ShipTheme
 
 // Navigation 3 API-drift note: the installed runtime (1.1.4) only exposes an unconfigured
 // `rememberNavBackStack(vararg NavKey)` overload from androidMain (RememberNavBackStack.android.kt,
@@ -41,29 +41,34 @@ fun App(deepLink: DeepLink? = null, onDeepLinkHandled: () -> Unit = {}) {
         NavDisplay(
             backStack = backStack,
             onBack = { backStack.removeLastOrNull() },
-            entryProvider = entryProvider {
-                entry<ListRoute> {
-                    ListScreen(
-                        onOpenDetail = { id -> backStack.add(DetailRoute(id)) },
-                        onOpenSettings = { backStack.add(SettingsRoute) },
-                    )
-                }
-                entry<DetailRoute> { route ->
-                    DetailScreen(
-                        route.parcelId,
-                        onBack = { backStack.removeLastOrNull() },
-                        onOpenWeb = { backStack.add(WebDetailRoute(route.parcelId)) },
-                    )
-                }
-                entry<WebDetailRoute> { route -> WebDetailScreen(route.parcelId, onBack = { backStack.removeLastOrNull() }) }
-                entry<SettingsRoute> {
-                    SettingsScreen(
-                        onBack = { backStack.removeLastOrNull() },
-                        onOpenLogin = { sourceId -> backStack.add(WebLoginRoute(sourceId)) },
-                    )
-                }
-                entry<WebLoginRoute> { route -> WebLoginScreen(route.sourceId, onBack = { backStack.removeLastOrNull() }) }
-            },
+            entryProvider =
+                entryProvider {
+                    entry<ListRoute> {
+                        ListScreen(
+                            onOpenDetail = { id -> backStack.add(DetailRoute(id)) },
+                            onOpenSettings = { backStack.add(SettingsRoute) },
+                        )
+                    }
+                    entry<DetailRoute> { route ->
+                        DetailScreen(
+                            route.parcelId,
+                            onBack = { backStack.removeLastOrNull() },
+                            onOpenWeb = { backStack.add(WebDetailRoute(route.parcelId)) },
+                        )
+                    }
+                    entry<WebDetailRoute> { route ->
+                        WebDetailScreen(route.parcelId, onBack = { backStack.removeLastOrNull() })
+                    }
+                    entry<SettingsRoute> {
+                        SettingsScreen(
+                            onBack = { backStack.removeLastOrNull() },
+                            onOpenLogin = { sourceId -> backStack.add(WebLoginRoute(sourceId)) },
+                        )
+                    }
+                    entry<WebLoginRoute> { route ->
+                        WebLoginScreen(route.sourceId, onBack = { backStack.removeLastOrNull() })
+                    }
+                },
         )
     }
 }
